@@ -1,5 +1,6 @@
 "use client"
 
+import { apiUrl as getApiUrl } from "@/lib/api-client"
 import { useState, useEffect, useRef } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
@@ -64,15 +65,6 @@ interface RouteInfo {
   distance: { text: string; value: number }
   duration: { text: string; value: number }
   route_map_url?: string
-}
-
-// Define or import this helper function
-const getApiUrl = (path: string): string => {
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"
-  // Ensure baseUrl does not end with /api, then add /api
-  const cleanBase = baseUrl.replace(/\/$/, "").replace(/\/api$/, "") + "/api"
-  const cleanPath = path.startsWith("/") ? path.substring(1) : path
-  return `${cleanBase}/${cleanPath}`
 }
 
 export default function TicketsPage() {

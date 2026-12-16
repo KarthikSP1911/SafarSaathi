@@ -1,5 +1,6 @@
 "use client"
 
+import { apiUrl as getApiUrl } from "@/lib/api-client"
 import { useState, useEffect, useRef } from "react"
 import { motion } from "framer-motion"
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
@@ -40,16 +41,6 @@ const SafetyMap = dynamic(
   }
 );
 // --- End Dynamic Map Component ---
-
-// Define or import this helper function
-const getApiUrl = (path: string): string => {
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
-  // Remove any trailing slashes from baseUrl
-  const cleanBase = baseUrl.replace(/\/+$/, '');
-  // Ensure path doesn't start with slash
-  const cleanPath = path.startsWith('/') ? path.substring(1) : path;
-  return `${cleanBase}/api/${cleanPath}`;
-}
 
 export default function SafetyPage() {
   const [userReports, setUserReports] = useState<UserReport[]>([])
@@ -174,7 +165,7 @@ export default function SafetyPage() {
     setReportLoading(true)
     
     // Debug log the API URL
-    const apiUrl = getApiUrl('safety/report');
+    const apiUrl = getApiUrl('safety/reports');
     console.log("Submitting report to:", apiUrl);
     
     try {

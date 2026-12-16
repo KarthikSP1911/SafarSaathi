@@ -1,5 +1,6 @@
 "use client"
 
+import { apiUrl as getApiUrl } from "@/lib/api-client"
 import { useState, useEffect, useRef } from "react"
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
@@ -25,15 +26,6 @@ export default function ARGuidePage() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const { toast } = useToast()
   
-  // Helper function to get API URL
-  const getApiUrl = (path: string): string => {
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'
-    // Remove any trailing slashes from baseUrl
-    const cleanBase = baseUrl.replace(/\/+$/, '')
-    // Ensure path doesn't start with slash
-    const cleanPath = path.startsWith('/') ? path.substring(1) : path
-    return `${cleanBase}/api/${cleanPath}`
-  }
   
   // Start camera
   const startCamera = async () => {

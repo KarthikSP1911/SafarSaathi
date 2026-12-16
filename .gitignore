@@ -26,3 +26,6 @@ logs/
 *.swp
 .DS_Store
 Thumbs.db
+
+# Embedded local database
+.pglite/

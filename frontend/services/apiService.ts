@@ -3,8 +3,6 @@
  * Handles all backend API communications with optimized search endpoints
  */
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
-
 export interface SearchResult {
   place: {
     name: string;
@@ -47,7 +45,7 @@ export interface SearchPerformanceStats {
  * Main API service class
  */
 export class APIService {
-  private static baseUrl = API_BASE_URL;
+  private static baseUrl = ""; // same-origin route handlers
 
   /**
    * Health check endpoint
@@ -154,26 +152,7 @@ export class APIService {
     if (options?.limit) params.append('limit', options.limit.toString());
     if (options?.radius) params.append('radius', options.radius.toString());
 
-    const response = await fetch(`${this.baseUrl}/api/nearby?${params}`);
-    return response.json();
-  }
-
-  /**
-   * Book travel ticket
-   */
-  static async bookTravel(data: {
-    user_id?: string;
-    destination: string;
-    departure_date: string;
-    passengers: number;
-  }): Promise<any> {
-    const response = await fetch(`${this.baseUrl}/api/book_travel`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(data),
-    });
+    const response = await fetch(`${this.baseUrl}/api/nearby_places?${params}`);
     return response.json();
   }
 
@@ -198,7 +177,6 @@ export function useAPIService() {
     recordUserInteraction: APIService.recordUserInteraction,
     getAutocomplete: APIService.getAutocomplete,
     findNearby: APIService.findNearby,
-    bookTravel: APIService.bookTravel,
     getUser: APIService.getUser,
   };
 }

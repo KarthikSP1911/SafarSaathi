@@ -50,8 +50,8 @@ interface Trip {
   timestamp: string;
 }
 
-// BASE_URL for your Flask API (set NEXT_PUBLIC_API_URL in .env to e.g. http://localhost:5000)
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL || "";
+
+import { apiUrl } from "@/lib/api-client";
 
 // Carbon Offset component
 export default function CarbonOffset() {
@@ -123,7 +123,7 @@ export default function CarbonOffset() {
         shopping_usd: parseFloat(formData.shopping_usd) || 0
       };
 
-      const response = await fetch(`${BASE_URL}/api/carbon/calculate`, {
+      const response = await fetch(apiUrl("carbon/calculate"), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -149,7 +149,7 @@ export default function CarbonOffset() {
   // Fetch user summary
   const fetchUserSummary = async (id: string) => {
     try {
-      const response = await fetch(`${BASE_URL}/api/carbon/user/${id}/summary`);
+      const response = await fetch(apiUrl(`carbon/user/${encodeURIComponent(id)}/summary`));
       if (!response.ok) {
         const errJson = await response.json().catch(() => ({}));
         throw new Error(errJson.error || 'Failed to fetch summary');

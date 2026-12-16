@@ -1,5 +1,6 @@
 "use client"
 
+import { apiUrl as getApiUrl } from "@/lib/api-client"
 import { useState, useEffect, useRef } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
@@ -37,14 +38,6 @@ export default function ARGuidePage() {
     setIsMounted(true)
     return () => setIsMounted(false)
   }, [])
-
-  // Helper function to get API URL
-  const getApiUrl = (path: string): string => {
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"
-    const cleanBase = baseUrl.replace(/\/+$/, "")
-    const cleanPath = path.startsWith("/") ? path.substring(1) : path
-    return `${cleanBase}/${cleanPath}`
-  }
 
   // Check for camera support and available devices
   const checkCameraSupport = async () => {

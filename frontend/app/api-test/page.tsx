@@ -254,7 +254,7 @@ export default function APITestPage() {
             <div><code className="bg-gray-100 px-2 py-1 rounded">GET /api/search_performance</code> - Performance statistics</div>
             <div><code className="bg-gray-100 px-2 py-1 rounded">POST /api/user_interaction</code> - Record user interactions</div>
             <div><code className="bg-gray-100 px-2 py-1 rounded">GET /api/autocomplete</code> - Autocomplete suggestions</div>
-            <div><code className="bg-gray-100 px-2 py-1 rounded">GET /api/nearby</code> - Find nearby places</div>
+            <div><code className="bg-gray-100 px-2 py-1 rounded">GET /api/nearby_places</code> - Find nearby places</div>
           </div>
         </CardContent>
       </Card>

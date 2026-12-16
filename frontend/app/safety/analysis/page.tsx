@@ -1,21 +1,12 @@
 "use client"
 
+import { apiUrl as getApiUrl } from "@/lib/api-client"
 import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Loader2, AlertTriangle, Shield, Info, MessageSquareWarning, Globe } from 'lucide-react';
 import Link from "next/link";
 import { motion } from "framer-motion";
-
-// Update the getApiUrl function to match the fix in safety/page.tsx
-const getApiUrl = (path: string): string => {
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
-  // Remove any trailing slashes from baseUrl
-  const cleanBase = baseUrl.replace(/\/+$/, '');
-  // Ensure path doesn't start with slash
-  const cleanPath = path.startsWith('/') ? path.substring(1) : path;
-  return `${cleanBase}/api/${cleanPath}`;
-}
 
 interface SafetyStats {
   pickpocketing: number;

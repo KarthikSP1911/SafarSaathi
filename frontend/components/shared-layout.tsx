@@ -1,5 +1,6 @@
 "use client"
 
+import { apiUrl } from "@/lib/api-client"
 import { useState, useEffect } from "react"
 import { usePathname } from "next/navigation"
 import Navbar from "@/components/navbar"
@@ -48,7 +49,7 @@ export default function SharedLayout({ children, showNavbar = true }: SharedLayo
 
   const fetchUserPoints = async (username: string) => {
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/users/${username}`)
+      const response = await fetch(apiUrl(`users/${username}`))
       if (response.ok) {
         const userData = await response.json()
         setPoints(userData.points || 0)

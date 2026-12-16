@@ -32,7 +32,7 @@ import {
 } from "lucide-react"
 import { getCookie, deleteCookie } from "cookies-next"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { getApiUrl } from "@/utils/api"
+import { apiUrl as getApiUrl } from "@/lib/api-client"
 
 interface UserProfile {
   username?: string

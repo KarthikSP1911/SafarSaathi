@@ -1,5 +1,6 @@
 "use client"
 
+import { apiUrl as getApiUrl } from "@/lib/api-client"
 import type React from "react"
 
 import { useState, useEffect } from "react"
@@ -13,15 +14,6 @@ import { Textarea } from "@/components/ui/textarea"
 import { ArrowLeft, MapPin, Loader2, CheckCircle, AlertCircle, Globe } from "lucide-react"
 import Link from "next/link"
 import { setCookie, getCookie } from "cookies-next"
-
-// Define or import this helper function
-const getApiUrl = (path: string): string => {
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"
-  // Ensure baseUrl does not end with /api, then add /api
-  const cleanBase = baseUrl.replace(/\/$/, "").replace(/\/api$/, "") + "/api"
-  const cleanPath = path.startsWith("/") ? path.substring(1) : path
-  return `${cleanBase}/${cleanPath}`
-}
 
 export default function PreferencesPage() {
   const router = useRouter()
