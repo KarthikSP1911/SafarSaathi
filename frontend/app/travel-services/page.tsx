@@ -28,9 +28,10 @@ import {
   Globe,
 } from "lucide-react"
 import Link from "next/link"
+import { apiUrl } from "@/lib/api-client"
 
-// Base API URL - adjust as needed
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api"
+const RETIRED_TABS = ["amadeus-flights", "locations", "activities", "poi", "checkin", "purpose", "packages"]
+const SIMULATED_TABS = ["car-rental", "transfers"]
 
 export default function TravelServices() {
   const [activeTab, setActiveTab] = useState("flights")
@@ -43,36 +44,9 @@ export default function TravelServices() {
   const flightForm = useForm()
   const routesForm = useForm()
   const airlinesForm = useForm()
-  const amadeusFlightForm = useForm()
-  const locationSearchForm = useForm()
   const hotelSearchForm = useForm()
-  const activitiesForm = useForm()
-  const poiForm = useForm()
-  const checkinLinksForm = useForm()
-  const tripPurposeForm = useForm()
   const carRentalForm = useForm()
   const transferForm = useForm()
-  const connectionPackageForm = useForm()
-
-  // Airport search results for autocomplete functionality
-  const [airports, setAirports] = useState<any[]>([])
-  const [searchingAirport, setSearchingAirport] = useState(false)
-
-  const searchAirports = async (keyword: string) => {
-    if (!keyword || keyword.length < 2) return
-
-    setSearchingAirport(true)
-    try {
-      const response = await axios.get(`${API_BASE_URL}/amadeus_location_search`, {
-        params: { keyword },
-      })
-      setAirports(response.data)
-    } catch (err) {
-      console.error("Error searching airports:", err)
-    } finally {
-      setSearchingAirport(false)
-    }
-  }
 
   // Handle API requests
   const fetchData = async (endpoint: string, params: any) => {
@@ -80,7 +54,7 @@ export default function TravelServices() {
     setError(null)
 
     try {
-      const response = await axios.get(`${API_BASE_URL}/${endpoint}`, { params })
+      const response = await axios.get(apiUrl(endpoint), { params })
       setResults(response.data)
       return response.data
     } catch (err: any) {
@@ -121,23 +95,6 @@ export default function TravelServices() {
     })
   })
 
-  // Amadeus flight search
-  const handleAmadeusFlightSearch = amadeusFlightForm.handleSubmit(async (data) => {
-    await fetchData("amadeus_flight_search", {
-      origin: data.origin,
-      destination: data.destination,
-      departure_date: data.departureDate,
-      adults: data.adults || 1,
-    })
-  })
-
-  // Location search
-  const handleLocationSearch = locationSearchForm.handleSubmit(async (data) => {
-    await fetchData("amadeus_location_search", {
-      keyword: data.keyword,
-    })
-  })
-
   // Hotel search
   const handleHotelSearch = hotelSearchForm.handleSubmit(async (data) => {
     await fetchData("serpapi_hotel_search", {
@@ -146,40 +103,6 @@ export default function TravelServices() {
       check_out_date: data.checkOutDate,
       adults: data.adults || 2,
       currency: data.currency || "USD",
-    })
-  })
-
-  // Activities search
-  const handleActivitiesSearch = activitiesForm.handleSubmit(async (data) => {
-    await fetchData("amadeus_activities", {
-      latitude: data.latitude,
-      longitude: data.longitude,
-      radius: data.radius || 20,
-    })
-  })
-
-  // Points of interest search
-  const handlePOISearch = poiForm.handleSubmit(async (data) => {
-    await fetchData("amadeus_points_of_interest", {
-      latitude: data.latitude,
-      longitude: data.longitude,
-    })
-  })
-
-  // Check-in links search
-  const handleCheckinLinksSearch = checkinLinksForm.handleSubmit(async (data) => {
-    await fetchData("amadeus_checkin_links", {
-      airline_code: data.airlineCode,
-    })
-  })
-
-  // Trip purpose prediction
-  const handleTripPurposeSearch = tripPurposeForm.handleSubmit(async (data) => {
-    await fetchData("amadeus_trip_purpose", {
-      origin: data.origin,
-      destination: data.destination,
-      departure_date: data.departureDate,
-      return_date: data.returnDate,
     })
   })
 
@@ -203,17 +126,6 @@ export default function TravelServices() {
       drop_off_location: data.dropOffLocation,
       date: data.date,
       time: data.time,
-      currency_code: data.currencyCode || "USD",
-    })
-  })
-
-  // Connection package search
-  const handleConnectionPackageSearch = connectionPackageForm.handleSubmit(async (data) => {
-    await fetchData("amadeus_connection_package", {
-      origin: data.origin,
-      destination: data.destination,
-      departure_date: data.departureDate,
-      adults: data.adults || 1,
       currency_code: data.currencyCode || "USD",
     })
   })
@@ -306,7 +218,11 @@ export default function TravelServices() {
                   {serviceCategories.map((category) => (
                     <button
                       key={category.id}
-                      onClick={() => setActiveTab(category.id)}
+                      onClick={() => {
+                        setActiveTab(category.id)
+                        setResults(null)
+                        setError(null)
+                      }}
                       className={`flex items-center gap-3 p-3 text-left transition-colors ${
                         activeTab === category.id
                           ? "bg-amber-50 text-amber-800 border-l-4 border-amber-600"
@@ -349,6 +265,18 @@ export default function TravelServices() {
                     exit={{ opacity: 0, y: -20 }}
                     transition={{ duration: 0.3 }}
                   >
+                    {RETIRED_TABS.includes(activeTab) && (
+                      <div className="p-4 bg-amber-50 border border-amber-200 rounded text-stone-700">
+                        This service is unavailable. It ran on the Amadeus Self-Service APIs, which were shut down on
+                        17 July 2026.
+                      </div>
+                    )}
+                    {SIMULATED_TABS.includes(activeTab) && (
+                      <p className="mb-4 text-sm font-medium text-amber-800">
+                        Simulated: these results are sample data, not live offers.
+                      </p>
+                    )}
+
                     {/* Flight Search (Aviation Stack) */}
                     {activeTab === "flights" && (
                       <div>
@@ -527,107 +455,6 @@ export default function TravelServices() {
                       </div>
                     )}
 
-                    {/* Amadeus Flight Search */}
-                    {activeTab === "amadeus-flights" && (
-                      <div>
-                        <h2 className="text-2xl font-semibold mb-4 text-amber-900">Amadeus Flight Search</h2>
-                        <form onSubmit={handleAmadeusFlightSearch} className="space-y-4">
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div className="space-y-2">
-                              <Label className="text-stone-700">Origin (IATA Code)</Label>
-                              <Input
-                                {...amadeusFlightForm.register("origin")}
-                                placeholder="e.g. JFK"
-                                required
-                                className="border-amber-200 focus-visible:ring-amber-500"
-                              />
-                            </div>
-                            <div className="space-y-2">
-                              <Label className="text-stone-700">Destination (IATA Code)</Label>
-                              <Input
-                                {...amadeusFlightForm.register("destination")}
-                                placeholder="e.g. LAX"
-                                required
-                                className="border-amber-200 focus-visible:ring-amber-500"
-                              />
-                            </div>
-                            <div className="space-y-2">
-                              <Label className="text-stone-700">Departure Date</Label>
-                              <Input
-                                type="date"
-                                {...amadeusFlightForm.register("departureDate")}
-                                required
-                                className="border-amber-200 focus-visible:ring-amber-500"
-                              />
-                            </div>
-                            <div className="space-y-2">
-                              <Label className="text-stone-700">Number of Adults</Label>
-                              <Input
-                                type="number"
-                                {...amadeusFlightForm.register("adults")}
-                                placeholder="1"
-                                defaultValue={1}
-                                min={1}
-                                className="border-amber-200 focus-visible:ring-amber-500"
-                              />
-                            </div>
-                          </div>
-                          <Button
-                            type="submit"
-                            className="bg-amber-700 hover:bg-amber-800 text-white"
-                            disabled={loading}
-                          >
-                            {loading ? (
-                              <>
-                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                Searching...
-                              </>
-                            ) : (
-                              <>
-                                <Search className="mr-2 h-4 w-4" />
-                                Search Flights
-                              </>
-                            )}
-                          </Button>
-                        </form>
-                      </div>
-                    )}
-
-                    {/* Location Search */}
-                    {activeTab === "locations" && (
-                      <div>
-                        <h2 className="text-2xl font-semibold mb-4 text-amber-900">Airport & City Search</h2>
-                        <form onSubmit={handleLocationSearch} className="space-y-4">
-                          <div className="space-y-2">
-                            <Label className="text-stone-700">Keyword</Label>
-                            <Input
-                              {...locationSearchForm.register("keyword")}
-                              placeholder="e.g. Paris, New York, JFK"
-                              required
-                              className="border-amber-200 focus-visible:ring-amber-500"
-                            />
-                          </div>
-                          <Button
-                            type="submit"
-                            className="bg-amber-700 hover:bg-amber-800 text-white"
-                            disabled={loading}
-                          >
-                            {loading ? (
-                              <>
-                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                Searching...
-                              </>
-                            ) : (
-                              <>
-                                <Search className="mr-2 h-4 w-4" />
-                                Search Locations
-                              </>
-                            )}
-                          </Button>
-                        </form>
-                      </div>
-                    )}
-
                     {/* Hotel Search */}
                     {activeTab === "hotels" && (
                       <div>
@@ -705,207 +532,6 @@ export default function TravelServices() {
                               <>
                                 <Search className="mr-2 h-4 w-4" />
                                 Search Hotels
-                              </>
-                            )}
-                          </Button>
-                        </form>
-                      </div>
-                    )}
-
-                    {/* Activities Search */}
-                    {activeTab === "activities" && (
-                      <div>
-                        <h2 className="text-2xl font-semibold mb-4 text-amber-900">Activities Search</h2>
-                        <form onSubmit={handleActivitiesSearch} className="space-y-4">
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div className="space-y-2">
-                              <Label className="text-stone-700">Latitude</Label>
-                              <Input
-                                {...activitiesForm.register("latitude")}
-                                placeholder="e.g. 48.8566"
-                                required
-                                className="border-amber-200 focus-visible:ring-amber-500"
-                              />
-                            </div>
-                            <div className="space-y-2">
-                              <Label className="text-stone-700">Longitude</Label>
-                              <Input
-                                {...activitiesForm.register("longitude")}
-                                placeholder="e.g. 2.3522"
-                                required
-                                className="border-amber-200 focus-visible:ring-amber-500"
-                              />
-                            </div>
-                            <div className="space-y-2">
-                              <Label className="text-stone-700">Radius (km)</Label>
-                              <Input
-                                type="number"
-                                {...activitiesForm.register("radius")}
-                                placeholder="20"
-                                defaultValue={20}
-                                className="border-amber-200 focus-visible:ring-amber-500"
-                              />
-                            </div>
-                          </div>
-                          <Button
-                            type="submit"
-                            className="bg-amber-700 hover:bg-amber-800 text-white"
-                            disabled={loading}
-                          >
-                            {loading ? (
-                              <>
-                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                Searching...
-                              </>
-                            ) : (
-                              <>
-                                <Search className="mr-2 h-4 w-4" />
-                                Search Activities
-                              </>
-                            )}
-                          </Button>
-                        </form>
-                      </div>
-                    )}
-
-                    {/* Points of Interest Search */}
-                    {activeTab === "poi" && (
-                      <div>
-                        <h2 className="text-2xl font-semibold mb-4 text-amber-900">Points of Interest</h2>
-                        <form onSubmit={handlePOISearch} className="space-y-4">
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div className="space-y-2">
-                              <Label className="text-stone-700">Latitude</Label>
-                              <Input
-                                {...poiForm.register("latitude")}
-                                placeholder="e.g. 48.8566"
-                                required
-                                className="border-amber-200 focus-visible:ring-amber-500"
-                              />
-                            </div>
-                            <div className="space-y-2">
-                              <Label className="text-stone-700">Longitude</Label>
-                              <Input
-                                {...poiForm.register("longitude")}
-                                placeholder="e.g. 2.3522"
-                                required
-                                className="border-amber-200 focus-visible:ring-amber-500"
-                              />
-                            </div>
-                          </div>
-                          <Button
-                            type="submit"
-                            className="bg-amber-700 hover:bg-amber-800 text-white"
-                            disabled={loading}
-                          >
-                            {loading ? (
-                              <>
-                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                Searching...
-                              </>
-                            ) : (
-                              <>
-                                <Search className="mr-2 h-4 w-4" />
-                                Search Points of Interest
-                              </>
-                            )}
-                          </Button>
-                        </form>
-                      </div>
-                    )}
-
-                    {/* Check-in Links Search */}
-                    {activeTab === "checkin" && (
-                      <div>
-                        <h2 className="text-2xl font-semibold mb-4 text-amber-900">Airline Check-in Links</h2>
-                        <form onSubmit={handleCheckinLinksSearch} className="space-y-4">
-                          <div className="space-y-2">
-                            <Label className="text-stone-700">Airline Code</Label>
-                            <Input
-                              {...checkinLinksForm.register("airlineCode")}
-                              placeholder="e.g. AA"
-                              required
-                              className="border-amber-200 focus-visible:ring-amber-500"
-                            />
-                          </div>
-                          <Button
-                            type="submit"
-                            className="bg-amber-700 hover:bg-amber-800 text-white"
-                            disabled={loading}
-                          >
-                            {loading ? (
-                              <>
-                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                Searching...
-                              </>
-                            ) : (
-                              <>
-                                <Search className="mr-2 h-4 w-4" />
-                                Get Check-in Links
-                              </>
-                            )}
-                          </Button>
-                        </form>
-                      </div>
-                    )}
-
-                    {/* Trip Purpose Prediction */}
-                    {activeTab === "purpose" && (
-                      <div>
-                        <h2 className="text-2xl font-semibold mb-4 text-amber-900">Trip Purpose Prediction</h2>
-                        <form onSubmit={handleTripPurposeSearch} className="space-y-4">
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div className="space-y-2">
-                              <Label className="text-stone-700">Origin (IATA Code)</Label>
-                              <Input
-                                {...tripPurposeForm.register("origin")}
-                                placeholder="e.g. JFK"
-                                required
-                                className="border-amber-200 focus-visible:ring-amber-500"
-                              />
-                            </div>
-                            <div className="space-y-2">
-                              <Label className="text-stone-700">Destination (IATA Code)</Label>
-                              <Input
-                                {...tripPurposeForm.register("destination")}
-                                placeholder="e.g. LAX"
-                                required
-                                className="border-amber-200 focus-visible:ring-amber-500"
-                              />
-                            </div>
-                            <div className="space-y-2">
-                              <Label className="text-stone-700">Departure Date</Label>
-                              <Input
-                                type="date"
-                                {...tripPurposeForm.register("departureDate")}
-                                required
-                                className="border-amber-200 focus-visible:ring-amber-500"
-                              />
-                            </div>
-                            <div className="space-y-2">
-                              <Label className="text-stone-700">Return Date</Label>
-                              <Input
-                                type="date"
-                                {...tripPurposeForm.register("returnDate")}
-                                required
-                                className="border-amber-200 focus-visible:ring-amber-500"
-                              />
-                            </div>
-                          </div>
-                          <Button
-                            type="submit"
-                            className="bg-amber-700 hover:bg-amber-800 text-white"
-                            disabled={loading}
-                          >
-                            {loading ? (
-                              <>
-                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                Predicting...
-                              </>
-                            ) : (
-                              <>
-                                <Search className="mr-2 h-4 w-4" />
-                                Predict Trip Purpose
                               </>
                             )}
                           </Button>
@@ -1076,82 +702,6 @@ export default function TravelServices() {
                       </div>
                     )}
 
-                    {/* Connection Packages */}
-                    {activeTab === "packages" && (
-                      <div>
-                        <h2 className="text-2xl font-semibold mb-4 text-amber-900">
-                          Connection Packages (Flight + Transfer)
-                        </h2>
-                        <form onSubmit={handleConnectionPackageSearch} className="space-y-4">
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div className="space-y-2">
-                              <Label className="text-stone-700">Origin (IATA Code)</Label>
-                              <Input
-                                {...connectionPackageForm.register("origin")}
-                                placeholder="e.g. JFK"
-                                required
-                                className="border-amber-200 focus-visible:ring-amber-500"
-                              />
-                            </div>
-                            <div className="space-y-2">
-                              <Label className="text-stone-700">Destination (IATA Code)</Label>
-                              <Input
-                                {...connectionPackageForm.register("destination")}
-                                placeholder="e.g. LAX"
-                                required
-                                className="border-amber-200 focus-visible:ring-amber-500"
-                              />
-                            </div>
-                            <div className="space-y-2">
-                              <Label className="text-stone-700">Departure Date</Label>
-                              <Input
-                                type="date"
-                                {...connectionPackageForm.register("departureDate")}
-                                required
-                                className="border-amber-200 focus-visible:ring-amber-500"
-                              />
-                            </div>
-                            <div className="space-y-2">
-                              <Label className="text-stone-700">Number of Adults</Label>
-                              <Input
-                                type="number"
-                                {...connectionPackageForm.register("adults")}
-                                placeholder="1"
-                                defaultValue={1}
-                                min={1}
-                                className="border-amber-200 focus-visible:ring-amber-500"
-                              />
-                            </div>
-                            <div className="space-y-2">
-                              <Label className="text-stone-700">Currency Code</Label>
-                              <Input
-                                {...connectionPackageForm.register("currencyCode")}
-                                placeholder="USD"
-                                defaultValue="USD"
-                                className="border-amber-200 focus-visible:ring-amber-500"
-                              />
-                            </div>
-                          </div>
-                          <Button
-                            type="submit"
-                            className="bg-amber-700 hover:bg-amber-800 text-white"
-                            disabled={loading}
-                          >
-                            {loading ? (
-                              <>
-                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                Searching...
-                              </>
-                            ) : (
-                              <>
-                                <Search className="mr-2 h-4 w-4" />
-                                Search Connection Packages
-                              </>
-                            )}
-                          </Button>
-                        </form>
-                      </div>
-                    )}
                   </motion.div>
                 </AnimatePresence>
 
