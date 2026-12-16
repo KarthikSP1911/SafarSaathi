@@ -362,7 +362,7 @@ export default function DevTrackerPage() {
 
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle className="text-2xl font-semibold text-blue-600">Create New Group</CardTitle>
+          <CardTitle className="text-2xl font-semibold text-teal-600">Create New Group</CardTitle>
           <CardDescription>
             Set up a new group to start managing shared expenses and activities.
           </CardDescription>
@@ -393,7 +393,7 @@ export default function DevTrackerPage() {
                 className="mt-1"
               />
             </div>
-            <Button type="submit" className="w-full bg-blue-500 hover:bg-blue-600 text-white">
+            <Button type="submit" className="w-full bg-teal-500 hover:bg-teal-600 text-white">
               Create Group
             </Button>
           </form>
@@ -417,7 +417,7 @@ export default function DevTrackerPage() {
                     transition={{ type: "spring", stiffness: 120 }}
                   >
                     <div>
-                      <h3 className="text-lg font-semibold text-blue-700">{group.name}</h3>
+                      <h3 className="text-lg font-semibold text-teal-700">{group.name}</h3>
                       <p className="text-sm text-gray-500">
                         Budget: ${group.total_budget.toFixed(2)} | Remaining: ${group.remaining_budget.toFixed(2)}
                       </p>
@@ -425,7 +425,7 @@ export default function DevTrackerPage() {
                     <Button
                       variant="outline"
                       onClick={() => openGroupDetailsModal(group.id)}
-                      className="text-blue-500 hover:text-blue-700 hover:bg-blue-50/50"
+                      className="text-teal-500 hover:text-teal-700 hover:bg-teal-50/50"
                     >
                       View Details
                     </Button>
@@ -683,7 +683,7 @@ export default function DevTrackerPage() {
                             </SelectContent>
                           </Select>
                         </div>
-                        <Button type="submit" className="w-full bg-indigo-500 hover:bg-indigo-600 text-white">
+                        <Button type="submit" className="w-full bg-emerald-500 hover:bg-emerald-600 text-white">
                           Add Activity
                         </Button>
                       </form>

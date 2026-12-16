@@ -171,7 +171,7 @@ export default function CarbonOffset() {
 
   // Function to render emission value with appropriate color
   const renderEmissionValue = (value: number) => {
-    let colorClass = "text-amber-600";
+    let colorClass = "text-emerald-600";
     if (value > 100) colorClass = "text-red-600";
     else if (value < 50) colorClass = "text-green-600";
     
@@ -194,7 +194,7 @@ export default function CarbonOffset() {
 
   return (
     <div className="container mx-auto py-8 px-4">
-      <h1 className="text-3xl font-bold text-amber-900 mb-6">Carbon Footprint Calculator</h1>
+      <h1 className="text-3xl font-bold text-emerald-900 mb-6">Carbon Footprint Calculator</h1>
       <p className="text-stone-700 mb-8">
         Track and offset your travel carbon footprint. Understand the environmental impact of your journeys
         and get AI-powered suggestions to reduce or offset your emissions.
@@ -209,10 +209,10 @@ export default function CarbonOffset() {
         <TabsContent value="calculate">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Input Form */}
-            <Card className="shadow-md border-amber-100">
-              <CardHeader className="bg-gradient-to-r from-amber-500 to-amber-600 text-white">
+            <Card className="shadow-md border-emerald-100">
+              <CardHeader className="bg-gradient-to-r from-emerald-500 to-emerald-600 text-white">
                 <CardTitle>Trip Details</CardTitle>
-                <CardDescription className="text-amber-100">
+                <CardDescription className="text-emerald-100">
                   Enter details about your trip to calculate its carbon footprint
                 </CardDescription>
               </CardHeader>
@@ -243,7 +243,7 @@ export default function CarbonOffset() {
                           placeholder="e.g. JFK, DEL"
                           value={formData.origin_airport}
                           onChange={(e) => handleChange("origin_airport", e.target.value)}
-                          className="border-amber-200 focus-visible:ring-amber-500"
+                          className="border-emerald-200 focus-visible:ring-emerald-500"
                         />
                       </div>
                       <div className="space-y-2">
@@ -253,7 +253,7 @@ export default function CarbonOffset() {
                           placeholder="e.g. LHR, BOM"
                           value={formData.destination_airport}
                           onChange={(e) => handleChange("destination_airport", e.target.value)}
-                          className="border-amber-200 focus-visible:ring-amber-500"
+                          className="border-emerald-200 focus-visible:ring-emerald-500"
                         />
                       </div>
                       <div className="col-span-2 mt-1">
@@ -273,7 +273,7 @@ export default function CarbonOffset() {
                       min="0"
                       value={formData.distance}
                       onChange={(e) => handleChange("distance", e.target.value)}
-                      className="border-amber-200 focus-visible:ring-amber-500"
+                      className="border-emerald-200 focus-visible:ring-emerald-500"
                     />
                     <p className="text-xs text-stone-500">
                       {formData.mode === "flight" 
@@ -291,7 +291,7 @@ export default function CarbonOffset() {
                         min="0"
                         value={formData.nights}
                         onChange={(e) => handleChange("nights", e.target.value)}
-                        className="border-amber-200 focus-visible:ring-amber-500"
+                        className="border-emerald-200 focus-visible:ring-emerald-500"
                       />
                     </div>
                     <div className="space-y-2">
@@ -302,7 +302,7 @@ export default function CarbonOffset() {
                         min="1"
                         value={formData.days}
                         onChange={(e) => handleChange("days", e.target.value)}
-                        className="border-amber-200 focus-visible:ring-amber-500"
+                        className="border-emerald-200 focus-visible:ring-emerald-500"
                       />
                     </div>
                   </div>
@@ -317,7 +317,7 @@ export default function CarbonOffset() {
                         max="10"
                         value={formData.meals_per_day}
                         onChange={(e) => handleChange("meals_per_day", e.target.value)}
-                        className="border-amber-200 focus-visible:ring-amber-500"
+                        className="border-emerald-200 focus-visible:ring-emerald-500"
                       />
                     </div>
                     <div className="space-y-2">
@@ -328,7 +328,7 @@ export default function CarbonOffset() {
                         min="0"
                         value={formData.activities}
                         onChange={(e) => handleChange("activities", e.target.value)}
-                        className="border-amber-200 focus-visible:ring-amber-500"
+                        className="border-emerald-200 focus-visible:ring-emerald-500"
                       />
                     </div>
                   </div>
@@ -341,14 +341,14 @@ export default function CarbonOffset() {
                       min="0"
                       value={formData.shopping_usd}
                       onChange={(e) => handleChange("shopping_usd", e.target.value)}
-                      className="border-amber-200 focus-visible:ring-amber-500"
+                      className="border-emerald-200 focus-visible:ring-emerald-500"
                     />
                   </div>
                 </CardContent>
-                <CardFooter className="bg-amber-50 border-t border-amber-100">
+                <CardFooter className="bg-emerald-50 border-t border-emerald-100">
                   <Button 
                     type="submit" 
-                    className="w-full bg-amber-600 hover:bg-amber-700 text-white"
+                    className="w-full bg-emerald-600 hover:bg-emerald-700 text-white"
                     disabled={loading}
                   >
                     {loading ? "Calculating..." : "Calculate Carbon Footprint"}
@@ -367,7 +367,7 @@ export default function CarbonOffset() {
               )}
 
               {tripData && (
-                <Card className="shadow-md border-amber-100">
+                <Card className="shadow-md border-emerald-100">
                   <CardHeader className="bg-gradient-to-r from-green-600 to-green-700 text-white">
                     <CardTitle className="flex items-center gap-2">
                       <Leaf className="h-5 w-5" />
@@ -380,7 +380,7 @@ export default function CarbonOffset() {
                   <CardContent className="pt-6 space-y-6">
                     <div className="text-center mb-4">
                       <p className="text-sm text-stone-600 mb-1">Total Carbon Emissions</p>
-                      <p className="text-4xl font-bold text-amber-700">
+                      <p className="text-4xl font-bold text-emerald-700">
                         {tripData.trip_emissions.total_emission.toFixed(2)} 
                         <span className="text-lg ml-1">kg CO₂e</span>
                       </p>
@@ -455,15 +455,15 @@ export default function CarbonOffset() {
               )}
 
               {tripData && (
-                <Card className="shadow-md border-amber-100">
-                  <CardHeader className="bg-gradient-to-r from-blue-600 to-blue-700 text-white">
+                <Card className="shadow-md border-emerald-100">
+                  <CardHeader className="bg-gradient-to-r from-teal-600 to-teal-700 text-white">
                     <CardTitle>AI Recommendations</CardTitle>
-                    <CardDescription className="text-blue-100">
+                    <CardDescription className="text-teal-100">
                       Smart suggestions to reduce your carbon impact
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="pt-6">
-                    <div className="bg-blue-50 border border-blue-100 rounded-md p-4 text-stone-700">
+                    <div className="bg-teal-50 border border-teal-100 rounded-md p-4 text-stone-700">
                       {tripData.ai_summary.split('\n').map((line, i) => (
                         <p key={i} className={line.trim().startsWith('•') || line.trim().startsWith('-') ? 'ml-4 mt-2' : 'mb-2'}>
                           {line}
@@ -491,10 +491,10 @@ export default function CarbonOffset() {
         </TabsContent>
 
         <TabsContent value="history">
-          <Card className="shadow-md border-amber-100">
-            <CardHeader className="bg-gradient-to-r from-purple-600 to-purple-700 text-white">
+          <Card className="shadow-md border-emerald-100">
+            <CardHeader className="bg-gradient-to-r from-green-600 to-green-700 text-white">
               <CardTitle>Your Carbon Footprint History</CardTitle>
-              <CardDescription className="text-purple-100">
+              <CardDescription className="text-green-100">
                 {userSummary ? (
                   <span>
                     You have recorded {userSummary.trip_count} trips with a total of{" "}
@@ -508,7 +508,7 @@ export default function CarbonOffset() {
             <CardContent className="pt-6">
               {userSummary && userSummary.trip_count > 0 ? (
                 <div className="space-y-8">
-                  <div className="bg-purple-50 border border-purple-100 rounded-md p-4">
+                  <div className="bg-green-50 border border-green-100 rounded-md p-4">
                     <h3 className="font-semibold mb-2 flex items-center gap-2">
                       <CheckCircle className="h-5 w-5 text-green-600" />
                       AI Summary
@@ -557,9 +557,9 @@ export default function CarbonOffset() {
                         
                         <div className="flex justify-between items-center">
                           <div className="text-xs flex items-center gap-1.5">
-                            <div className="bg-amber-100 w-3 h-3 rounded-full"></div>
+                            <div className="bg-emerald-100 w-3 h-3 rounded-full"></div>
                             <span>Transport: {trip.emissions_breakdown.transport_emission.toFixed(1)} kg</span>
-                            <div className="bg-amber-200 w-3 h-3 rounded-full ml-2"></div>
+                            <div className="bg-emerald-200 w-3 h-3 rounded-full ml-2"></div>
                             <span>Other: {(
                               trip.emissions_breakdown.accommodation_emission +
                               trip.emissions_breakdown.food_emission +
@@ -567,7 +567,7 @@ export default function CarbonOffset() {
                               trip.emissions_breakdown.shopping_emission
                             ).toFixed(1)} kg</span>
                           </div>
-                          <span className="font-semibold text-amber-700">
+                          <span className="font-semibold text-emerald-700">
                             {trip.emissions_breakdown.total_emission.toFixed(1)} kg CO₂e
                           </span>
                         </div>

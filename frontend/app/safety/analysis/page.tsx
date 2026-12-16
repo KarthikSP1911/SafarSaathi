@@ -20,9 +20,9 @@ interface SafetyStats {
 
 const statDetails = {
   pickpocketing: { icon: AlertTriangle, color: "text-red-600", label: "Pickpocketing" },
-  scam: { icon: AlertTriangle, color: "text-orange-600", label: "Scams" },
-  harassment: { icon: AlertTriangle, color: "text-purple-600", label: "Harassment" },
-  health: { icon: Info, color: "text-blue-600", label: "Health/Safety Concerns" },
+  scam: { icon: AlertTriangle, color: "text-green-600", label: "Scams" },
+  harassment: { icon: AlertTriangle, color: "text-green-600", label: "Harassment" },
+  health: { icon: Info, color: "text-teal-600", label: "Health/Safety Concerns" },
   transportation: { icon: Info, color: "text-cyan-600", label: "Transportation Issues" }, // Assuming this might be added later
   safe_locker: { icon: Shield, color: "text-green-600", label: "Safe Locker Info" },
   tip: { icon: MessageSquareWarning, color: "text-gray-600", label: "General Tips" },
@@ -68,22 +68,22 @@ export default function SafetyAnalysisPage() {
   const totalReports = Object.values(stats).reduce((sum, count) => sum + (count ?? 0), 0);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-stone-50 to-amber-50">
-      <header className="bg-white/80 backdrop-blur-sm border-b border-amber-100 sticky top-0 z-10">
+    <div className="min-h-screen bg-gradient-to-b from-stone-50 to-emerald-50">
+      <header className="bg-white/80 backdrop-blur-sm border-b border-emerald-100 sticky top-0 z-10">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Globe className="h-6 w-6 text-amber-700" />
-            <span className="font-semibold text-amber-900">HeritEdge</span>
+            <Globe className="h-6 w-6 text-emerald-700" />
+            <span className="font-semibold text-emerald-900">GreenTrail</span>
           </div>
 
           <div className="flex items-center gap-4">
-            <Link href="/destinations" className="text-amber-800 hover:text-amber-600 text-sm font-medium">
+            <Link href="/destinations" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
               Destinations
             </Link>
-            <Link href="/experiences" className="text-amber-800 hover:text-amber-600 text-sm font-medium">
+            <Link href="/experiences" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
               Experiences
             </Link>
-            <Link href="/dashboard" className="text-amber-800 hover:text-amber-600 text-sm font-medium">
+            <Link href="/dashboard" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
               Dashboard
             </Link>
           </div>
@@ -103,15 +103,15 @@ export default function SafetyAnalysisPage() {
               <p className="text-stone-600 mt-1">Statistical breakdown of community safety reports</p>
             </div>
             <Link href="/safety">
-              <Button className="bg-amber-700 hover:bg-amber-800 text-white">
+              <Button className="bg-emerald-700 hover:bg-emerald-800 text-white">
                 <ArrowLeft className="h-4 w-4 mr-2" />
                 Back to Safety Map
               </Button>
             </Link>
           </div>
 
-          <Card className="shadow-lg border border-amber-200">
-            <CardHeader className="bg-gradient-to-r from-amber-600 to-amber-700 text-white p-4">
+          <Card className="shadow-lg border border-emerald-200">
+            <CardHeader className="bg-gradient-to-r from-emerald-600 to-emerald-700 text-white p-4">
               <CardTitle className="flex items-center gap-2">
                 <Shield className="h-5 w-5" />
                 Safety Report Statistics
@@ -120,7 +120,7 @@ export default function SafetyAnalysisPage() {
             <CardContent className="p-6">
               {loading ? (
                 <div className="flex justify-center items-center py-12">
-                  <Loader2 className="h-10 w-10 animate-spin text-amber-600" />
+                  <Loader2 className="h-10 w-10 animate-spin text-emerald-600" />
                   <p className="ml-3 text-stone-600">Loading statistics...</p>
                 </div>
               ) : error ? (
@@ -130,7 +130,7 @@ export default function SafetyAnalysisPage() {
                 </div>
               ) : totalReports === 0 ? (
                 <div className="text-center py-12 text-stone-500">
-                  <Shield className="h-12 w-12 mx-auto mb-3 text-amber-300" />
+                  <Shield className="h-12 w-12 mx-auto mb-3 text-emerald-300" />
                   <p>No safety reports have been submitted yet.</p>
                 </div>
               ) : (
@@ -139,13 +139,13 @@ export default function SafetyAnalysisPage() {
                     const count = stats[key as keyof SafetyStats] ?? 0;
                     const Icon = detail.icon;
                     return (
-                      <Card key={key} className="text-center hover:shadow-md transition-shadow border border-amber-100">
+                      <Card key={key} className="text-center hover:shadow-md transition-shadow border border-emerald-100">
                         <CardHeader className="pb-2">
                           <Icon className={`h-8 w-8 mx-auto mb-2 ${detail.color}`} />
                           <CardTitle className="text-lg text-stone-800">{detail.label}</CardTitle>
                         </CardHeader>
                         <CardContent>
-                          <p className="text-3xl font-bold text-amber-700">{count}</p>
+                          <p className="text-3xl font-bold text-emerald-700">{count}</p>
                           <p className="text-sm text-stone-500">
                             {totalReports > 0 ? `${((count / totalReports) * 100).toFixed(1)}%` : '0%'} of reports
                           </p>
@@ -154,12 +154,12 @@ export default function SafetyAnalysisPage() {
                     );
                   })}
                   {/* Total Reports Card */}
-                  <Card className="text-center bg-amber-50 sm:col-span-2 lg:col-span-3 border border-amber-200">
+                  <Card className="text-center bg-emerald-50 sm:col-span-2 lg:col-span-3 border border-emerald-200">
                     <CardHeader className="pb-2">
                       <CardTitle className="text-lg text-stone-800">Total Reports</CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-4xl font-bold text-amber-700">{totalReports}</p>
+                      <p className="text-4xl font-bold text-emerald-700">{totalReports}</p>
                     </CardContent>
                   </Card>
                 </div>
@@ -169,11 +169,11 @@ export default function SafetyAnalysisPage() {
 
           {/* Additional Information Section */}
           <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Card className="border border-amber-200 hover:shadow-md transition-shadow">
+            <Card className="border border-emerald-200 hover:shadow-md transition-shadow">
               <CardContent className="p-6">
                 <div className="flex flex-col">
-                  <div className="bg-amber-100 p-3 rounded-full w-12 h-12 flex items-center justify-center mb-4">
-                    <Info className="h-6 w-6 text-amber-700" />
+                  <div className="bg-emerald-100 p-3 rounded-full w-12 h-12 flex items-center justify-center mb-4">
+                    <Info className="h-6 w-6 text-emerald-700" />
                   </div>
                   <h3 className="font-medium text-stone-800 text-lg mb-2">Understanding the Data</h3>
                   <p className="text-stone-600 text-sm mb-4">
@@ -186,11 +186,11 @@ export default function SafetyAnalysisPage() {
               </CardContent>
             </Card>
             
-            <Card className="border border-amber-200 hover:shadow-md transition-shadow">
+            <Card className="border border-emerald-200 hover:shadow-md transition-shadow">
               <CardContent className="p-6">
                 <div className="flex flex-col">
-                  <div className="bg-amber-100 p-3 rounded-full w-12 h-12 flex items-center justify-center mb-4">
-                    <Shield className="h-6 w-6 text-amber-700" />
+                  <div className="bg-emerald-100 p-3 rounded-full w-12 h-12 flex items-center justify-center mb-4">
+                    <Shield className="h-6 w-6 text-emerald-700" />
                   </div>
                   <h3 className="font-medium text-stone-800 text-lg mb-2">Safety Recommendations</h3>
                   <p className="text-stone-600 text-sm mb-4">
@@ -210,13 +210,13 @@ export default function SafetyAnalysisPage() {
       </div>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-amber-200 py-6 mt-12">
+      <footer className="bg-white border-t border-emerald-200 py-6 mt-12">
         <div className="container mx-auto px-4 text-center">
           <div className="flex items-center justify-center mb-4">
-            <Globe className="h-5 w-5 text-amber-700 mr-2" />
-            <span className="text-lg font-semibold text-stone-800">HeritEdge</span>
+            <Globe className="h-5 w-5 text-emerald-700 mr-2" />
+            <span className="text-lg font-semibold text-stone-800">GreenTrail</span>
           </div>
-          <p className="text-stone-600 text-sm">© {new Date().getFullYear()} HeritEdge. All rights reserved.</p>
+          <p className="text-stone-600 text-sm">© {new Date().getFullYear()} GreenTrail. All rights reserved.</p>
         </div>
       </footer>
     </div>

@@ -26,14 +26,14 @@ export default function SafetyInfoCard({
   // Determine safety level based on score
   const getSafetyLevel = () => {
     if (safetyScore >= 4) return { level: "High", color: "bg-green-100 text-green-800 border-green-200" }
-    if (safetyScore >= 3) return { level: "Medium", color: "bg-amber-100 text-amber-800 border-amber-200" }
+    if (safetyScore >= 3) return { level: "Medium", color: "bg-emerald-100 text-emerald-800 border-emerald-200" }
     return { level: "Low", color: "bg-red-100 text-red-800 border-red-200" }
   }
 
   const safetyLevel = getSafetyLevel()
 
   return (
-    <Card className="bg-gradient-to-r from-amber-600 to-amber-700 border-0 text-white mt-4 overflow-hidden">
+    <Card className="bg-gradient-to-r from-emerald-600 to-emerald-700 border-0 text-white mt-4 overflow-hidden">
       <CardHeader className="pb-2">
         <CardTitle className="text-lg flex items-center gap-2">
           <Shield className="h-5 w-5" />

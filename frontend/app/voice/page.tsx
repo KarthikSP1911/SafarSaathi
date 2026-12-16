@@ -81,23 +81,23 @@ export default function Home() {
             case 'idle': return 'bg-green-500';
             case 'connected': return 'bg-green-500';
             case 'recording': return 'bg-red-500';
-            case 'processing': return 'bg-amber-500';
+            case 'processing': return 'bg-emerald-500';
             case 'error': return 'bg-red-600';
             default: return 'bg-gray-500';
         }
     };
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-orange-50 to-amber-100 p-4 flex flex-col items-center">
+        <div className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 p-4 flex flex-col items-center">
             <div className="w-full max-w-md bg-white rounded-2xl shadow-xl overflow-hidden">
                 {/* Header */}
-                <div className="bg-gradient-to-r from-orange-500 to-amber-600 p-6 text-white">
+                <div className="bg-gradient-to-r from-green-500 to-emerald-600 p-6 text-white">
                     <h1 className="text-2xl font-bold text-center">Travel Guide Voice Chatbot</h1>
-                    <p className="text-orange-100 text-center text-sm mt-1">Ask me anything about your travel destination</p>
+                    <p className="text-green-100 text-center text-sm mt-1">Ask me anything about your travel destination</p>
                 </div>
                 
                 {/* Messages */}
-                <div className="h-96 overflow-y-auto p-4 bg-orange-50">
+                <div className="h-96 overflow-y-auto p-4 bg-green-50">
                     <AnimatePresence>
                         {messages.length === 0 ? (
                             <motion.div 
@@ -105,8 +105,8 @@ export default function Home() {
                                 animate={{ opacity: 1 }}
                                 className="flex flex-col items-center justify-center h-full text-center text-gray-500"
                             >
-                                <div className="w-16 h-16 rounded-full bg-orange-100 flex items-center justify-center mb-3">
-                                    <Mic className="w-8 h-8 text-orange-500" />
+                                <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mb-3">
+                                    <Mic className="w-8 h-8 text-green-500" />
                                 </div>
                                 <p>Tap the microphone button to start asking questions about your travel destination</p>
                             </motion.div>
@@ -121,8 +121,8 @@ export default function Home() {
                                 >
                                     <div className={`p-3 rounded-2xl ${
                                         msg.isUser 
-                                            ? 'bg-orange-500 text-white rounded-tr-none' 
-                                            : 'bg-white border border-orange-200 rounded-tl-none'
+                                            ? 'bg-green-500 text-white rounded-tr-none' 
+                                            : 'bg-white border border-green-200 rounded-tl-none'
                                     }`}>
                                         {msg.text}
                                     </div>
@@ -134,7 +134,7 @@ export default function Home() {
                 </div>
                 
                 {/* Controls */}
-                <div className="p-4 border-t border-orange-100 bg-white">
+                <div className="p-4 border-t border-green-100 bg-white">
                     <div className="flex items-center justify-between">
                         <div className="flex items-center">
                             <div className={`w-3 h-3 rounded-full mr-2 ${getStatusColor()}`}></div>
@@ -147,7 +147,7 @@ export default function Home() {
                             className={`w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-colors ${
                                 isRecording 
                                     ? 'bg-red-500 hover:bg-red-600' 
-                                    : 'bg-orange-500 hover:bg-orange-600'
+                                    : 'bg-green-500 hover:bg-green-600'
                             }`}
                             disabled={status === 'processing'}
                         >

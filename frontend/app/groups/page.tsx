@@ -390,7 +390,7 @@ export default function GroupExpensesPage() {
                         </div>
                         <div>
                           <p className="text-xs text-gray-500">Total Spent</p>
-                          <p className="text-lg font-semibold text-orange-600">₹{selectedGroup.total_spent.toFixed(2)}</p>
+                          <p className="text-lg font-semibold text-green-600">₹{selectedGroup.total_spent.toFixed(2)}</p>
                         </div>
                         <div>
                           <p className="text-xs text-gray-500">Remaining</p>
@@ -488,7 +488,7 @@ export default function GroupExpensesPage() {
                                 </form>
                               </DialogContent>
                             </Dialog>
-                             {selectedGroup.members.length === 0 && <p className="text-sm text-orange-600 mb-2">Add members to the group before adding expenses.</p>}
+                             {selectedGroup.members.length === 0 && <p className="text-sm text-green-600 mb-2">Add members to the group before adding expenses.</p>}
                             {selectedGroup.expenses.length > 0 ? (
                               <Table>
                                 <TableHeader><TableRow><TableHead>Description</TableHead><TableHead>Amount</TableHead><TableHead>Paid By</TableHead><TableHead>Date</TableHead><TableHead>Status</TableHead></TableRow></TableHeader>

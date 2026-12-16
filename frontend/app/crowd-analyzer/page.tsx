@@ -101,7 +101,7 @@ export default function CrowdAnalyzer() {
       case "low":
         return <Badge className="bg-green-500 hover:bg-green-600">Low Crowd</Badge>
       case "medium":
-        return <Badge className="bg-amber-500 hover:bg-amber-600">Medium Crowd</Badge>
+        return <Badge className="bg-emerald-500 hover:bg-emerald-600">Medium Crowd</Badge>
       case "high":
         return <Badge className="bg-red-500 hover:bg-red-600">High Crowd</Badge>
       default:
@@ -117,22 +117,22 @@ export default function CrowdAnalyzer() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-stone-50 to-amber-50">
-      <header className="bg-white/80 backdrop-blur-sm border-b border-amber-100 sticky top-0 z-10">
+    <div className="min-h-screen bg-gradient-to-b from-stone-50 to-emerald-50">
+      <header className="bg-white/80 backdrop-blur-sm border-b border-emerald-100 sticky top-0 z-10">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Globe className="h-6 w-6 text-amber-700" />
-            <span className="font-semibold text-amber-900">HeritEdge</span>
+            <Globe className="h-6 w-6 text-emerald-700" />
+            <span className="font-semibold text-emerald-900">GreenTrail</span>
           </div>
 
           <div className="flex items-center gap-4">
-            <Link href="/destinations" className="text-amber-800 hover:text-amber-600 text-sm font-medium">
+            <Link href="/destinations" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
               Destinations
             </Link>
-            <Link href="/experiences" className="text-amber-800 hover:text-amber-600 text-sm font-medium">
+            <Link href="/experiences" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
               Experiences
             </Link>
-            <Link href="/dashboard" className="text-amber-800 hover:text-amber-600 text-sm font-medium">
+            <Link href="/dashboard" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
               Dashboard
             </Link>
           </div>
@@ -146,8 +146,8 @@ export default function CrowdAnalyzer() {
           manually.
         </p>
 
-        <Card className="mb-8 border border-amber-200 shadow-md">
-          <CardHeader className="bg-gradient-to-r from-amber-600 to-amber-700 text-white">
+        <Card className="mb-8 border border-emerald-200 shadow-md">
+          <CardHeader className="bg-gradient-to-r from-emerald-600 to-emerald-700 text-white">
             <CardTitle>Location Input</CardTitle>
             <CardDescription className="text-white/90">
               Enter latitude and longitude or use your current location
@@ -162,7 +162,7 @@ export default function CrowdAnalyzer() {
                   placeholder="e.g. 28.6139"
                   value={latitude}
                   onChange={(e) => setLatitude(e.target.value)}
-                  className="border-amber-200 focus-visible:ring-amber-500"
+                  className="border-emerald-200 focus-visible:ring-emerald-500"
                 />
               </div>
               <div className="flex-1">
@@ -172,17 +172,17 @@ export default function CrowdAnalyzer() {
                   placeholder="e.g. 77.2090"
                   value={longitude}
                   onChange={(e) => setLongitude(e.target.value)}
-                  className="border-amber-200 focus-visible:ring-amber-500"
+                  className="border-emerald-200 focus-visible:ring-emerald-500"
                 />
               </div>
             </div>
           </CardContent>
-          <CardFooter className="flex justify-between border-t border-amber-100 bg-amber-50/50">
+          <CardFooter className="flex justify-between border-t border-emerald-100 bg-emerald-50/50">
             <Button
               variant="outline"
               onClick={getCurrentLocation}
               disabled={loading}
-              className="border-amber-200 text-amber-700 hover:bg-amber-100 hover:text-amber-800"
+              className="border-emerald-200 text-emerald-700 hover:bg-emerald-100 hover:text-emerald-800"
             >
               {loading ? (
                 <>
@@ -199,7 +199,7 @@ export default function CrowdAnalyzer() {
             <Button
               onClick={analyzeCrowd}
               disabled={loading || !latitude || !longitude}
-              className="bg-amber-700 hover:bg-amber-800 text-white"
+              className="bg-emerald-700 hover:bg-emerald-800 text-white"
             >
               {loading ? (
                 <>
@@ -223,8 +223,8 @@ export default function CrowdAnalyzer() {
         )}
 
         {crowdData && (
-          <Card className="border border-amber-200 shadow-md">
-            <CardHeader className="bg-gradient-to-r from-amber-600 to-amber-700 text-white border-b border-amber-800">
+          <Card className="border border-emerald-200 shadow-md">
+            <CardHeader className="bg-gradient-to-r from-emerald-600 to-emerald-700 text-white border-b border-emerald-800">
               <div className="flex justify-between items-center">
                 <CardTitle>Crowd Analysis Results</CardTitle>
                 {getStatusBadge(crowdData.status)}
@@ -240,7 +240,7 @@ export default function CrowdAnalyzer() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-4">
                   <div>
-                    <h3 className="text-lg font-medium text-amber-900">Location Details</h3>
+                    <h3 className="text-lg font-medium text-emerald-900">Location Details</h3>
                     <p className="text-sm text-stone-600">
                       Coordinates: {latitude}, {longitude}
                     </p>
@@ -248,12 +248,12 @@ export default function CrowdAnalyzer() {
                   </div>
 
                   <div>
-                    <h3 className="text-lg font-medium flex items-center text-amber-900">
-                      <Users className="h-5 w-5 mr-2 text-amber-700" />
+                    <h3 className="text-lg font-medium flex items-center text-emerald-900">
+                      <Users className="h-5 w-5 mr-2 text-emerald-700" />
                       Crowd Density
                     </h3>
                     <div className="mt-2">
-                      <div className="text-3xl font-bold text-amber-700">{crowdData.device_count}</div>
+                      <div className="text-3xl font-bold text-emerald-700">{crowdData.device_count}</div>
                       <p className="text-sm text-stone-600">Active devices detected within the radius</p>
                       {crowdData.incident_count > 0 && (
                         <p className="text-sm text-red-600 mt-1">
@@ -266,11 +266,11 @@ export default function CrowdAnalyzer() {
                   {/* Incidents section - only show if there are incidents */}
                   {crowdData.top_incidents && crowdData.top_incidents.length > 0 && (
                     <div>
-                      <h3 className="text-lg font-medium text-amber-900">Traffic Incidents</h3>
+                      <h3 className="text-lg font-medium text-emerald-900">Traffic Incidents</h3>
                       <ul className="space-y-2 mt-2">
                         {crowdData.top_incidents.map((incident, index) => (
-                          <li key={index} className="text-sm p-2 border border-amber-200 rounded bg-amber-50">
-                            <div className="font-medium text-amber-900">{incident.description}</div>
+                          <li key={index} className="text-sm p-2 border border-emerald-200 rounded bg-emerald-50">
+                            <div className="font-medium text-emerald-900">{incident.description}</div>
                             <div className="text-xs text-stone-600">
                               Severity: {incident.severity}/4 •{" "}
                               {incident.time ? formatTimestamp(incident.time) : "No time data"}
@@ -282,7 +282,7 @@ export default function CrowdAnalyzer() {
                   )}
 
                   <div>
-                    <h3 className="text-lg font-medium text-amber-900">Recommendations</h3>
+                    <h3 className="text-lg font-medium text-emerald-900">Recommendations</h3>
                     <ul className="list-disc list-inside text-sm text-stone-600 space-y-1 mt-2">
                       {crowdData.status === "low" && (
                         <>
@@ -311,8 +311,8 @@ export default function CrowdAnalyzer() {
                 </div>
 
                 <div>
-                  <h3 className="text-lg font-medium mb-2 text-amber-900">Area Map</h3>
-                  <div className="relative h-[300px] w-full rounded-lg overflow-hidden border border-amber-200 bg-amber-50">
+                  <h3 className="text-lg font-medium mb-2 text-emerald-900">Area Map</h3>
+                  <div className="relative h-[300px] w-full rounded-lg overflow-hidden border border-emerald-200 bg-emerald-50">
                     {crowdData.map_url ? (
                       <>
                         <Image
@@ -332,7 +332,7 @@ export default function CrowdAnalyzer() {
                         />
                         {!mapLoaded && (
                           <div className="absolute inset-0 flex items-center justify-center">
-                            <Loader2 className="h-8 w-8 animate-spin text-amber-600" />
+                            <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
                           </div>
                         )}
                       </>
@@ -351,13 +351,13 @@ export default function CrowdAnalyzer() {
       </div>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-amber-200 py-6 mt-12">
+      <footer className="bg-white border-t border-emerald-200 py-6 mt-12">
         <div className="container mx-auto px-4 text-center">
           <div className="flex items-center justify-center mb-4">
-            <Globe className="h-5 w-5 text-amber-700 mr-2" />
-            <span className="text-lg font-semibold text-stone-800">HeritEdge</span>
+            <Globe className="h-5 w-5 text-emerald-700 mr-2" />
+            <span className="text-lg font-semibold text-stone-800">GreenTrail</span>
           </div>
-          <p className="text-stone-600 text-sm">© {new Date().getFullYear()} HeritEdge. All rights reserved.</p>
+          <p className="text-stone-600 text-sm">© {new Date().getFullYear()} GreenTrail. All rights reserved.</p>
         </div>
       </footer>
     </div>

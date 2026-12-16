@@ -37,7 +37,7 @@ const SafetyMap = dynamic(
   () => import('@/components/SafetyMap'),
   {
     ssr: false,
-    loading: () => <div className="flex justify-center items-center h-[75vh]"><Loader2 className="h-8 w-8 animate-spin text-amber-600" /> <p className="ml-2">Loading Map...</p></div>
+    loading: () => <div className="flex justify-center items-center h-[75vh]"><Loader2 className="h-8 w-8 animate-spin text-emerald-600" /> <p className="ml-2">Loading Map...</p></div>
   }
 );
 // --- End Dynamic Map Component ---
@@ -239,9 +239,9 @@ export default function SafetyPage() {
   const getReportTypeIcon = (type: string) => {
     switch (type.toLowerCase()) {
       case 'pickpocketing': return <AlertTriangle className="h-4 w-4 text-red-500" />;
-      case 'scam': return <AlertTriangle className="h-4 w-4 text-orange-500" />;
-      case 'harassment': return <AlertTriangle className="h-4 w-4 text-purple-500" />;
-      case 'health': return <Info className="h-4 w-4 text-blue-500" />;
+      case 'scam': return <AlertTriangle className="h-4 w-4 text-green-500" />;
+      case 'harassment': return <AlertTriangle className="h-4 w-4 text-green-500" />;
+      case 'health': return <Info className="h-4 w-4 text-teal-500" />;
       case 'transportation': return <Info className="h-4 w-4 text-cyan-500" />;
       case 'safe_locker': return <Shield className="h-4 w-4 text-green-500" />;
       case 'tip': return <Info className="h-4 w-4 text-gray-500" />;
@@ -270,27 +270,27 @@ export default function SafetyPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-stone-50 to-amber-50">
-      <header className="bg-white/80 backdrop-blur-sm border-b border-amber-100 sticky top-0 z-10">
+    <div className="min-h-screen bg-gradient-to-b from-stone-50 to-emerald-50">
+      <header className="bg-white/80 backdrop-blur-sm border-b border-emerald-100 sticky top-0 z-10">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Globe className="h-6 w-6 text-amber-700" />
-            <span className="font-semibold text-amber-900">HeritEdge</span>
+            <Globe className="h-6 w-6 text-emerald-700" />
+            <span className="font-semibold text-emerald-900">GreenTrail</span>
           </div>
 
           <div className="flex items-center gap-4">
-            <Link href="/destinations" className="text-amber-800 hover:text-amber-600 text-sm font-medium">
+            <Link href="/destinations" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
               Destinations
             </Link>
-            <Link href="/experiences" className="text-amber-800 hover:text-amber-600 text-sm font-medium">
+            <Link href="/experiences" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
               Experiences
             </Link>
-            <Link href="/dashboard" className="text-amber-800 hover:text-amber-600 text-sm font-medium">
+            <Link href="/dashboard" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
               Dashboard
             </Link>
-            <div className="flex items-center gap-1 bg-amber-100 px-3 py-1 rounded-full">
-              <UserCircle className="h-4 w-4 text-amber-700" />
-              <span className="text-xs font-medium text-amber-800">{points} points</span>
+            <div className="flex items-center gap-1 bg-emerald-100 px-3 py-1 rounded-full">
+              <UserCircle className="h-4 w-4 text-emerald-700" />
+              <span className="text-xs font-medium text-emerald-800">{points} points</span>
             </div>
           </div>
         </div>
@@ -310,13 +310,13 @@ export default function SafetyPage() {
             </div>
             <div className="flex gap-3">
               <Link href="/safety/analysis">
-                <Button variant="outline" className="border-amber-300 text-amber-700 hover:bg-amber-100">
+                <Button variant="outline" className="border-emerald-300 text-emerald-700 hover:bg-emerald-100">
                   <BarChart2 className="h-4 w-4 mr-2" />
                   Safety Analysis
                 </Button>
               </Link>
               <Link href="/dashboard">
-                <Button className="bg-amber-700 hover:bg-amber-800 text-white">
+                <Button className="bg-emerald-700 hover:bg-emerald-800 text-white">
                   <ArrowLeft className="h-4 w-4 mr-2" />
                   Back to Dashboard
                 </Button>
@@ -324,14 +324,14 @@ export default function SafetyPage() {
             </div>
           </div>
 
-          <Card className="shadow-lg overflow-hidden border border-amber-200 relative">
-            <CardHeader className="bg-gradient-to-r from-amber-600 to-amber-700 text-white p-4">
+          <Card className="shadow-lg overflow-hidden border border-emerald-200 relative">
+            <CardHeader className="bg-gradient-to-r from-emerald-600 to-emerald-700 text-white p-4">
               <div className="flex justify-between items-center">
                 <CardTitle className="flex items-center gap-2 text-lg">
                   <Shield className="h-5 w-5" />
                   Safety Reports
                 </CardTitle>
-                <Badge className="bg-white text-amber-800">
+                <Badge className="bg-white text-emerald-800">
                   {mapReports.length} {mapReports.length === 1 ? 'Report' : 'Reports'}
                 </Badge>
               </div>
@@ -340,9 +340,9 @@ export default function SafetyPage() {
             {/* Map View is now the main content */}
             <CardContent className="p-0 relative">
               {loading ? (
-                <div className="flex justify-center items-center h-[75vh] bg-amber-50">
-                  <Loader2 className="h-12 w-12 animate-spin text-amber-600" />
-                  <p className="ml-3 text-amber-800">Loading safety map...</p>
+                <div className="flex justify-center items-center h-[75vh] bg-emerald-50">
+                  <Loader2 className="h-12 w-12 animate-spin text-emerald-600" />
+                  <p className="ml-3 text-emerald-800">Loading safety map...</p>
                 </div>
               ) : (
                 <SafetyMap reports={mapReports} onMapClick={handleMapClick} />
@@ -363,7 +363,7 @@ export default function SafetyPage() {
                     setShowReportForm(true);
                   }}
                   size="lg"
-                  className="absolute bottom-4 right-4 z-[1000] rounded-full shadow-lg bg-amber-600 hover:bg-amber-700 h-14 w-14 p-0"
+                  className="absolute bottom-4 right-4 z-[1000] rounded-full shadow-lg bg-emerald-600 hover:bg-emerald-700 h-14 w-14 p-0"
                   disabled={!username}
                   title={!username ? "Set username in Preferences" : "Add Safety Report"}
                 >
@@ -378,7 +378,7 @@ export default function SafetyPage() {
                 initial={{ opacity: 0, y: 50 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 50 }}
-                className="absolute bottom-0 left-0 right-0 z-[1001] bg-white border-t border-amber-200 shadow-lg p-4 rounded-t-lg"
+                className="absolute bottom-0 left-0 right-0 z-[1001] bg-white border-t border-emerald-200 shadow-lg p-4 rounded-t-lg"
               >
                 {(() => {
                   console.log("Rendering report form", { newReportCoords });
@@ -391,7 +391,7 @@ export default function SafetyPage() {
                       variant="ghost" 
                       size="sm" 
                       onClick={() => { setShowReportForm(false); setNewReportCoords(null); }} 
-                      className="p-1 h-auto text-amber-700 hover:bg-amber-50"
+                      className="p-1 h-auto text-emerald-700 hover:bg-emerald-50"
                     >
                       <X className="h-5 w-5" />
                     </Button>
@@ -402,7 +402,7 @@ export default function SafetyPage() {
                       Reporting for: Lat: {newReportCoords.lat.toFixed(4)}, Lng: {newReportCoords.lng.toFixed(4)}
                     </p>
                   ) : (
-                    <p className="text-sm text-amber-700 bg-amber-50 p-2 rounded border border-amber-200">
+                    <p className="text-sm text-emerald-700 bg-emerald-50 p-2 rounded border border-emerald-200">
                       Please click on the map to select a location.
                     </p>
                   )}
@@ -417,7 +417,7 @@ export default function SafetyPage() {
                         name="report-type"
                       >
                         <SelectTrigger 
-                          className="border-amber-200 focus-visible:ring-amber-500 w-full"
+                          className="border-emerald-200 focus-visible:ring-emerald-500 w-full"
                           id="report-type"
                           aria-label="Select report type"
                         >
@@ -441,7 +441,7 @@ export default function SafetyPage() {
                         value={reportDescription}
                         onChange={(e) => setReportDescription(e.target.value)}
                         placeholder="Describe the incident or tip..."
-                        className="border-amber-200 focus-visible:ring-amber-500 h-[80px]" 
+                        className="border-emerald-200 focus-visible:ring-emerald-500 h-[80px]" 
                         required
                         disabled={reportLoading}
                       />
@@ -450,7 +450,7 @@ export default function SafetyPage() {
                   <Button
                     type="submit"
                     disabled={reportLoading || !reportDescription.trim() || !newReportCoords || !username || !reportType}
-                    className="w-full bg-amber-600 hover:bg-amber-700 text-white"
+                    className="w-full bg-emerald-600 hover:bg-emerald-700 text-white"
                   >
                     {reportLoading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
                     Submit Report
@@ -459,9 +459,9 @@ export default function SafetyPage() {
               </motion.div>
             )}
 
-            <CardFooter className="bg-amber-50 border-t border-amber-100 p-4">
-              <div className="flex items-center text-sm text-amber-800">
-                <Info className="h-4 w-4 mr-2 text-amber-600" />
+            <CardFooter className="bg-emerald-50 border-t border-emerald-100 p-4">
+              <div className="flex items-center text-sm text-emerald-800">
+                <Info className="h-4 w-4 mr-2 text-emerald-600" />
                 Click on the map to add a safety report. Your contributions help keep fellow travelers safe.
               </div>
             </CardFooter>
@@ -471,16 +471,16 @@ export default function SafetyPage() {
           <div className="mt-8">
             <h2 className="text-xl font-semibold text-stone-800 mb-4">Recommended Features</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <Card className="border border-amber-200 hover:shadow-md transition-shadow">
+              <Card className="border border-emerald-200 hover:shadow-md transition-shadow">
                 <CardContent className="p-6">
                   <div className="flex flex-col items-center text-center">
-                    <div className="bg-amber-100 p-3 rounded-full mb-4">
-                      <MessageSquareWarning className="h-6 w-6 text-amber-700" />
+                    <div className="bg-emerald-100 p-3 rounded-full mb-4">
+                      <MessageSquareWarning className="h-6 w-6 text-emerald-700" />
                     </div>
                     <h3 className="font-medium text-stone-800 mb-2">Ask AI Assistant</h3>
                     <p className="text-stone-600 text-sm mb-4">Get personalized safety tips for any destination from our AI travel assistant.</p>
                     <Link href="/chatbot">
-                      <Button variant="outline" className="border-amber-200 text-amber-700 hover:bg-amber-50">
+                      <Button variant="outline" className="border-emerald-200 text-emerald-700 hover:bg-emerald-50">
                         Chat Now
                       </Button>
                     </Link>
@@ -488,16 +488,16 @@ export default function SafetyPage() {
                 </CardContent>
               </Card>
               
-              <Card className="border border-amber-200 hover:shadow-md transition-shadow">
+              <Card className="border border-emerald-200 hover:shadow-md transition-shadow">
                 <CardContent className="p-6">
                   <div className="flex flex-col items-center text-center">
-                    <div className="bg-amber-100 p-3 rounded-full mb-4">
-                      <BarChart2 className="h-6 w-6 text-amber-700" />
+                    <div className="bg-emerald-100 p-3 rounded-full mb-4">
+                      <BarChart2 className="h-6 w-6 text-emerald-700" />
                     </div>
                     <h3 className="font-medium text-stone-800 mb-2">Safety Analysis</h3>
                     <p className="text-stone-600 text-sm mb-4">View detailed safety statistics and trends for popular destinations.</p>
                     <Link href="/safety/analysis">
-                      <Button variant="outline" className="border-amber-200 text-amber-700 hover:bg-amber-50">
+                      <Button variant="outline" className="border-emerald-200 text-emerald-700 hover:bg-emerald-50">
                         View Analysis
                       </Button>
                     </Link>
@@ -505,15 +505,15 @@ export default function SafetyPage() {
                 </CardContent>
               </Card>
               
-              <Card className="border border-amber-200 hover:shadow-md transition-shadow">
+              <Card className="border border-emerald-200 hover:shadow-md transition-shadow">
                 <CardContent className="p-6">
                   <div className="flex flex-col items-center text-center">
-                    <div className="bg-amber-100 p-3 rounded-full mb-4">
-                      <Map className="h-6 w-6 text-amber-700" />
+                    <div className="bg-emerald-100 p-3 rounded-full mb-4">
+                      <Map className="h-6 w-6 text-emerald-700" />
                     </div>
                     <h3 className="font-medium text-stone-800 mb-2">Offline Maps</h3>
                     <p className="text-stone-600 text-sm mb-4">Download safety maps for offline use during your travels.</p>
-                    <Button variant="outline" className="border-amber-200 text-amber-700 hover:bg-amber-50">
+                    <Button variant="outline" className="border-emerald-200 text-emerald-700 hover:bg-emerald-50">
                       Coming Soon
                     </Button>
                   </div>
@@ -525,13 +525,13 @@ export default function SafetyPage() {
       </div>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-amber-200 py-6 mt-12">
+      <footer className="bg-white border-t border-emerald-200 py-6 mt-12">
         <div className="container mx-auto px-4 text-center">
           <div className="flex items-center justify-center mb-4">
-            <Globe className="h-5 w-5 text-amber-700 mr-2" />
-            <span className="text-lg font-semibold text-stone-800">HeritEdge</span>
+            <Globe className="h-5 w-5 text-emerald-700 mr-2" />
+            <span className="text-lg font-semibold text-stone-800">GreenTrail</span>
           </div>
-          <p className="text-stone-600 text-sm">© {new Date().getFullYear()} HeritEdge. All rights reserved.</p>
+          <p className="text-stone-600 text-sm">© {new Date().getFullYear()} GreenTrail. All rights reserved.</p>
         </div>
       </footer>
     </div>

@@ -647,22 +647,22 @@ export default function PreferencesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-stone-50 to-amber-50">
-      <header className="bg-white/80 backdrop-blur-sm border-b border-amber-100 sticky top-0 z-10">
+    <div className="min-h-screen bg-gradient-to-b from-stone-50 to-emerald-50">
+      <header className="bg-white/80 backdrop-blur-sm border-b border-emerald-100 sticky top-0 z-10">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Globe className="h-6 w-6 text-amber-700" />
-            <span className="font-semibold text-amber-900">HeritEdge</span>
+            <Globe className="h-6 w-6 text-emerald-700" />
+            <span className="font-semibold text-emerald-900">GreenTrail</span>
           </div>
 
           <div className="flex items-center gap-4">
-            <Link href="/destinations" className="text-amber-800 hover:text-amber-600 text-sm font-medium">
+            <Link href="/destinations" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
               Destinations
             </Link>
-            <Link href="/experiences" className="text-amber-800 hover:text-amber-600 text-sm font-medium">
+            <Link href="/experiences" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
               Experiences
             </Link>
-            <Link href="/dashboard" className="text-amber-800 hover:text-amber-600 text-sm font-medium">
+            <Link href="/dashboard" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
               Dashboard
             </Link>
           </div>
@@ -677,17 +677,17 @@ export default function PreferencesPage() {
               <p className="text-stone-600 mt-1">Customize your travel experience</p>
             </div>
             <Link href={redirectPath}>
-              <Button className="bg-amber-700 hover:bg-amber-800 text-white">
+              <Button className="bg-emerald-700 hover:bg-emerald-800 text-white">
                 <ArrowLeft className="h-4 w-4 mr-2" />
                 Back
               </Button>
             </Link>
           </div>
 
-          <Card className="shadow-lg border border-amber-200">
-            <CardHeader className="bg-gradient-to-r from-amber-600 to-amber-700 text-white">
+          <Card className="shadow-lg border border-emerald-200">
+            <CardHeader className="bg-gradient-to-r from-emerald-600 to-emerald-700 text-white">
               <CardTitle className="text-xl">Personal Settings</CardTitle>
-              <CardDescription className="text-amber-100">
+              <CardDescription className="text-emerald-100">
                 Set your username and home location to use all features
               </CardDescription>
             </CardHeader>
@@ -695,7 +695,7 @@ export default function PreferencesPage() {
               <CardContent className="space-y-6 p-6">
                 <div className="space-y-2">
                   <Label htmlFor="username" className="text-stone-700">
-                    Your Username <span className="text-amber-500">*</span>
+                    Your Username <span className="text-emerald-500">*</span>
                   </Label>
                   <Input
                     id="username"
@@ -704,7 +704,7 @@ export default function PreferencesPage() {
                     placeholder="Choose a username (required)"
                     required
                     disabled={isSubmitting}
-                    className="border-amber-200 focus-visible:ring-amber-500"
+                    className="border-emerald-200 focus-visible:ring-emerald-500"
                   />
                 </div>
 
@@ -721,7 +721,7 @@ export default function PreferencesPage() {
                       onChange={(e) => handleChange("budget", e.target.value)}
                       disabled={isSubmitting}
                       placeholder="Enter your budget (e.g., 30000)"
-                      className="border-amber-200 focus-visible:ring-amber-500"
+                      className="border-emerald-200 focus-visible:ring-emerald-500"
                     />
                   </div>
                   <div className="space-y-2">
@@ -735,7 +735,7 @@ export default function PreferencesPage() {
                       value={formData.group_size}
                       onChange={(e) => handleChange("group_size", e.target.value)}
                       disabled={isSubmitting}
-                      className="border-amber-200 focus-visible:ring-amber-500"
+                      className="border-emerald-200 focus-visible:ring-emerald-500"
                     />
                   </div>
                 </div>
@@ -750,10 +750,10 @@ export default function PreferencesPage() {
                       onValueChange={(value) => handleChange("group_type", value)}
                       disabled={isSubmitting}
                     >
-                      <SelectTrigger className="border-amber-200 focus-visible:ring-amber-500">
+                      <SelectTrigger className="border-emerald-200 focus-visible:ring-emerald-500">
                         <SelectValue placeholder="Select group type" />
                       </SelectTrigger>
-                      <SelectContent className="bg-white border-amber-200">
+                      <SelectContent className="bg-white border-emerald-200">
                         <SelectItem value="solo">Solo</SelectItem>
                         <SelectItem value="couple">Couple</SelectItem>
                         <SelectItem value="family">Family</SelectItem>
@@ -771,10 +771,10 @@ export default function PreferencesPage() {
                       onValueChange={(value) => handleChange("currency", value)}
                       disabled={isSubmitting}
                     >
-                      <SelectTrigger className="border-amber-200 focus-visible:ring-amber-500">
+                      <SelectTrigger className="border-emerald-200 focus-visible:ring-emerald-500">
                         <SelectValue placeholder="Select currency" />
                       </SelectTrigger>
-                      <SelectContent className="bg-white border-amber-200">
+                      <SelectContent className="bg-white border-emerald-200">
                         <SelectItem value="USD">USD (US Dollar)</SelectItem>
                         <SelectItem value="EUR">EUR (Euro)</SelectItem>
                         <SelectItem value="GBP">GBP (British Pound)</SelectItem>
@@ -795,13 +795,13 @@ export default function PreferencesPage() {
                     onChange={(e) => handleChange("interests", e.target.value)}
                     placeholder="e.g., culture, food, sightseeing, adventure, relaxation"
                     disabled={isSubmitting}
-                    className="border-amber-200 focus-visible:ring-amber-500"
+                    className="border-emerald-200 focus-visible:ring-emerald-500"
                   />
                 </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="home_location" className="text-stone-700">
-                    Home Location <span className="text-amber-500">*</span>
+                    Home Location <span className="text-emerald-500">*</span>
                   </Label>
                   <div className="flex gap-2">
                     <Input
@@ -810,7 +810,7 @@ export default function PreferencesPage() {
                       onChange={(e) => handleChange("home_location", e.target.value)}
                       placeholder="Type address or click detect button (required)"
                       required
-                      className="flex-1 border-amber-200 focus-visible:ring-amber-500"
+                      className="flex-1 border-emerald-200 focus-visible:ring-emerald-500"
                       disabled={isSubmitting || isDetectingLocation}
                     />
                     <Button
@@ -820,7 +820,7 @@ export default function PreferencesPage() {
                       onClick={detectCurrentLocation}
                       disabled={isDetectingLocation || isSubmitting}
                       title="Detect current location"
-                      className="border-amber-200 text-amber-700 hover:bg-amber-50"
+                      className="border-emerald-200 text-emerald-700 hover:bg-emerald-50"
                     >
                       {isDetectingLocation ? (
                         <Loader2 className="h-4 w-4 animate-spin" />
@@ -864,7 +864,7 @@ export default function PreferencesPage() {
                       onChange={(e) => handleChange("travel_dates", e.target.value)}
                       placeholder="e.g., June 2023 or flexible"
                       disabled={isSubmitting}
-                      className="border-amber-200 focus-visible:ring-amber-500"
+                      className="border-emerald-200 focus-visible:ring-emerald-500"
                     />
                   </div>
                   <div className="space-y-2">
@@ -877,7 +877,7 @@ export default function PreferencesPage() {
                       onChange={(e) => handleChange("default_location", e.target.value)}
                       placeholder="e.g., Paris, France"
                       disabled={isSubmitting}
-                      className="border-amber-200 focus-visible:ring-amber-500"
+                      className="border-emerald-200 focus-visible:ring-emerald-500"
                     />
                   </div>
                 </div>
@@ -897,10 +897,10 @@ export default function PreferencesPage() {
                 )}
               </CardContent>
 
-              <CardFooter className="border-t border-amber-100 p-6 bg-amber-50">
+              <CardFooter className="border-t border-emerald-100 p-6 bg-emerald-50">
                 <Button
                   type="submit"
-                  className="w-full bg-amber-700 hover:bg-amber-800 text-white"
+                  className="w-full bg-emerald-700 hover:bg-emerald-800 text-white"
                   disabled={isSubmitting}
                 >
                   {isSubmitting ? (
@@ -917,11 +917,11 @@ export default function PreferencesPage() {
           </Card>
 
           {/* Additional Information Card */}
-          <Card className="mt-6 border border-amber-200 shadow-md">
+          <Card className="mt-6 border border-emerald-200 shadow-md">
             <CardContent className="p-6">
               <div className="flex items-start gap-4">
-                <div className="bg-amber-100 p-3 rounded-full">
-                  <Globe className="h-6 w-6 text-amber-700" />
+                <div className="bg-emerald-100 p-3 rounded-full">
+                  <Globe className="h-6 w-6 text-emerald-700" />
                 </div>
                 <div>
                   <h3 className="font-medium text-lg text-stone-800 mb-2">Why Set Preferences?</h3>
@@ -938,13 +938,13 @@ export default function PreferencesPage() {
       </div>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-amber-200 py-6 mt-12">
+      <footer className="bg-white border-t border-emerald-200 py-6 mt-12">
         <div className="container mx-auto px-4 text-center">
           <div className="flex items-center justify-center mb-4">
-            <Globe className="h-5 w-5 text-amber-700 mr-2" />
-            <span className="text-lg font-semibold text-stone-800">HeritEdge</span>
+            <Globe className="h-5 w-5 text-emerald-700 mr-2" />
+            <span className="text-lg font-semibold text-stone-800">GreenTrail</span>
           </div>
-          <p className="text-stone-600 text-sm">© {new Date().getFullYear()} HeritEdge. All rights reserved.</p>
+          <p className="text-stone-600 text-sm">© {new Date().getFullYear()} GreenTrail. All rights reserved.</p>
         </div>
       </footer>
     </div>

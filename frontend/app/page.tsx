@@ -76,9 +76,9 @@ export default function HomePage() {
     {
       title: "AI Travel Assistant",
       description: "Get personalized recommendations and instant answers",
-      icon: <MessageSquare className="h-8 w-8 text-amber-700" />,
-      color: "bg-gradient-to-br from-amber-50 to-amber-100 border-amber-200",
-      textColor: "text-amber-800",
+      icon: <MessageSquare className="h-8 w-8 text-emerald-700" />,
+      color: "bg-gradient-to-br from-emerald-50 to-emerald-100 border-emerald-200",
+      textColor: "text-emerald-800",
       link: "/chatbot",
     },
     {
@@ -101,9 +101,9 @@ export default function HomePage() {
     {
       title: "Ticket Booking",
       description: "Book attraction tickets with dynamic pricing",
-      icon: <Ticket className="h-8 w-8 text-orange-700" />,
-      color: "bg-gradient-to-br from-orange-50 to-orange-100 border-orange-200",
-      textColor: "text-orange-800",
+      icon: <Ticket className="h-8 w-8 text-green-700" />,
+      color: "bg-gradient-to-br from-green-50 to-green-100 border-green-200",
+      textColor: "text-green-800",
       link: "/tickets",
     },
     {
@@ -175,43 +175,43 @@ export default function HomePage() {
   if (!mounted) return null
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-stone-50 to-amber-50">
+    <div className="min-h-screen bg-gradient-to-b from-stone-50 to-emerald-50">
       {/* Header */}
-      <header className="bg-white/80 backdrop-blur-sm border-b border-amber-100 sticky top-0 z-10">
+      <header className="bg-white/80 backdrop-blur-sm border-b border-emerald-100 sticky top-0 z-10">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Globe className="h-6 w-6 text-amber-700" />
-            <span className="font-semibold text-amber-900">HeritEdge</span>
+            <Globe className="h-6 w-6 text-emerald-700" />
+            <span className="font-semibold text-emerald-900">GreenTrail</span>
           </div>
 
           {/* Mobile menu button */}
-          <button className="md:hidden text-amber-800" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+          <button className="md:hidden text-emerald-800" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
             <Menu className="h-6 w-6" />
           </button>
 
           {/* Desktop navigation */}
           <div className="hidden md:flex items-center gap-6">
-            <Link href="/destinations" className="text-amber-800 hover:text-amber-600 text-sm font-medium">
+            <Link href="/destinations" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
               Destinations
             </Link>
-            <Link href="/experiences" className="text-amber-800 hover:text-amber-600 text-sm font-medium">
+            <Link href="/experiences" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
               Experiences
             </Link>
-            <Link href="/about" className="text-amber-800 hover:text-amber-600 text-sm font-medium">
+            <Link href="/about" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
               About
             </Link>
             <Button
               variant="outline"
               size="sm"
               onClick={() => router.push("/preferences")}
-              className="text-amber-700 border-amber-200 hover:bg-amber-50"
+              className="text-emerald-700 border-emerald-200 hover:bg-emerald-50"
             >
               Preferences
             </Button>
             <Button
               size="sm"
               onClick={() => router.push("/dashboard")}
-              className="bg-amber-700 hover:bg-amber-800 text-white"
+              className="bg-emerald-700 hover:bg-emerald-800 text-white"
             >
               Dashboard
             </Button>
@@ -224,26 +224,26 @@ export default function HomePage() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="md:hidden bg-white border-b border-amber-100 py-3"
+            className="md:hidden bg-white border-b border-emerald-100 py-3"
           >
             <div className="container mx-auto px-4 flex flex-col space-y-3">
               <Link
                 href="/destinations"
-                className="text-amber-800 hover:text-amber-600 text-sm font-medium py-2"
+                className="text-emerald-800 hover:text-emerald-600 text-sm font-medium py-2"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Destinations
               </Link>
               <Link
                 href="/experiences"
-                className="text-amber-800 hover:text-amber-600 text-sm font-medium py-2"
+                className="text-emerald-800 hover:text-emerald-600 text-sm font-medium py-2"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Experiences
               </Link>
               <Link
                 href="/about"
-                className="text-amber-800 hover:text-amber-600 text-sm font-medium py-2"
+                className="text-emerald-800 hover:text-emerald-600 text-sm font-medium py-2"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 About
@@ -256,7 +256,7 @@ export default function HomePage() {
                     router.push("/preferences")
                     setMobileMenuOpen(false)
                   }}
-                  className="text-amber-700 border-amber-200 hover:bg-amber-50 flex-1"
+                  className="text-emerald-700 border-emerald-200 hover:bg-emerald-50 flex-1"
                 >
                   Preferences
                 </Button>
@@ -266,7 +266,7 @@ export default function HomePage() {
                     router.push("/dashboard")
                     setMobileMenuOpen(false)
                   }}
-                  className="bg-amber-700 hover:bg-amber-800 text-white flex-1"
+                  className="bg-emerald-700 hover:bg-emerald-800 text-white flex-1"
                 >
                   Dashboard
                 </Button>
@@ -286,9 +286,9 @@ export default function HomePage() {
               transition={{ duration: 0.6 }}
               className="order-2 md:order-1"
             >
-              <Badge className="mb-4 bg-amber-100 text-amber-800 hover:bg-amber-200 border-none">Explore with AI</Badge>
+              <Badge className="mb-4 bg-emerald-100 text-emerald-800 hover:bg-emerald-200 border-none">Explore with AI</Badge>
               <h1 className="text-4xl md:text-5xl font-bold text-stone-800 mb-4 leading-tight">
-                Your Journey, <span className="text-amber-700">Reimagined</span>
+                Your Journey, <span className="text-emerald-700">Reimagined</span>
               </h1>
               <p className="text-lg text-stone-600 mb-6 max-w-xl">
                 Discover hidden gems, local secrets, and personalized adventures with our AI travel companion that knows
@@ -298,7 +298,7 @@ export default function HomePage() {
                 <Button
                   size="lg"
                   onClick={() => router.push("/dashboard")}
-                  className="bg-amber-700 hover:bg-amber-800 text-white rounded-full px-8"
+                  className="bg-emerald-700 hover:bg-emerald-800 text-white rounded-full px-8"
                 >
                   Start Exploring
                 </Button>
@@ -306,7 +306,7 @@ export default function HomePage() {
                   size="lg"
                   variant="outline"
                   onClick={() => router.push("/preferences")}
-                  className="border-amber-300 text-amber-700 hover:bg-amber-100 rounded-full px-8"
+                  className="border-emerald-300 text-emerald-700 hover:bg-emerald-100 rounded-full px-8"
                 >
                   How It Works
                 </Button>
@@ -324,7 +324,7 @@ export default function HomePage() {
                   <div className="font-medium text-stone-800">10k+ Happy Travelers</div>
                   <div className="flex mt-1">
                     {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="h-4 w-4 text-amber-500 fill-amber-500" />
+                      <Star key={i} className="h-4 w-4 text-emerald-500 fill-emerald-500" />
                     ))}
                   </div>
                 </div>
@@ -335,15 +335,15 @@ export default function HomePage() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="bg-white rounded-2xl shadow-lg border border-amber-200 overflow-hidden order-1 md:order-2"
+              className="bg-white rounded-2xl shadow-lg border border-emerald-200 overflow-hidden order-1 md:order-2"
             >
-              <div className="bg-gradient-to-r from-amber-50 to-amber-100 p-3 border-b border-amber-200 flex items-center">
+              <div className="bg-gradient-to-r from-emerald-50 to-emerald-100 p-3 border-b border-emerald-200 flex items-center">
                 <div className="flex space-x-1.5 ml-1">
-                  <div className="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
+                  <div className="w-2.5 h-2.5 rounded-full bg-emerald-400"></div>
                   <div className="w-2.5 h-2.5 rounded-full bg-lime-400"></div>
                   <div className="w-2.5 h-2.5 rounded-full bg-emerald-400"></div>
                 </div>
-                <div className="text-amber-800 mx-auto pr-6 text-sm font-medium">Travel Companion</div>
+                <div className="text-emerald-800 mx-auto pr-6 text-sm font-medium">Travel Companion</div>
               </div>
 
               <div className="p-4 space-y-4">
@@ -351,7 +351,7 @@ export default function HomePage() {
                   <div
                     key={index}
                     className={`${
-                      msg.sender === "assistant" ? "bg-amber-50 text-stone-800" : "bg-amber-600 text-white"
+                      msg.sender === "assistant" ? "bg-emerald-50 text-stone-800" : "bg-emerald-600 text-white"
                     } p-3 rounded-2xl max-w-[80%] ${msg.sender === "assistant" ? "mr-auto" : "ml-auto"}`}
                   >
                     {msg.message}
@@ -359,11 +359,11 @@ export default function HomePage() {
                 ))}
               </div>
 
-              <div className="flex gap-2 p-4 border-t border-amber-100">
-                <Button className="bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs px-3 py-1 h-auto rounded-full">
+              <div className="flex gap-2 p-4 border-t border-emerald-100">
+                <Button className="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs px-3 py-1 h-auto rounded-full">
                   Hotel recommendations
                 </Button>
-                <Button className="bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs px-3 py-1 h-auto rounded-full">
+                <Button className="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs px-3 py-1 h-auto rounded-full">
                   Things to do
                 </Button>
               </div>
@@ -448,15 +448,15 @@ export default function HomePage() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
               >
-                <Card className="overflow-hidden border-amber-200 group">
+                <Card className="overflow-hidden border-emerald-200 group">
                   <div className="relative h-48 overflow-hidden">
                     <img
                       src={destination.image || "/placeholder.svg"}
                       alt={destination.name}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
-                    <div className="absolute top-3 right-3 bg-white/80 backdrop-blur-sm rounded-full px-2 py-1 text-xs font-medium text-amber-800 flex items-center">
-                      <Star className="h-3 w-3 text-amber-500 fill-amber-500 mr-1" />
+                    <div className="absolute top-3 right-3 bg-white/80 backdrop-blur-sm rounded-full px-2 py-1 text-xs font-medium text-emerald-800 flex items-center">
+                      <Star className="h-3 w-3 text-emerald-500 fill-emerald-500 mr-1" />
                       {destination.rating}
                     </div>
                     <div className="absolute bottom-3 left-3 bg-white/80 backdrop-blur-sm rounded-full px-2 py-1 text-xs font-medium text-stone-700">
@@ -469,7 +469,7 @@ export default function HomePage() {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="w-full border-amber-200 text-amber-700 hover:bg-amber-50"
+                      className="w-full border-emerald-200 text-emerald-700 hover:bg-emerald-50"
                     >
                       Explore Destination
                     </Button>
@@ -482,7 +482,7 @@ export default function HomePage() {
 
         {/* Call to Action */}
         <section className="mb-16">
-          <Card className="bg-gradient-to-r from-amber-600 to-amber-700 border-none shadow-lg overflow-hidden rounded-2xl">
+          <Card className="bg-gradient-to-r from-emerald-600 to-emerald-700 border-none shadow-lg overflow-hidden rounded-2xl">
             <CardContent className="p-8 md:p-12">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -499,7 +499,7 @@ export default function HomePage() {
                 <Button
                   size="lg"
                   onClick={() => router.push("/dashboard")}
-                  className="bg-white text-amber-700 hover:bg-white/90 rounded-full px-8"
+                  className="bg-white text-emerald-700 hover:bg-white/90 rounded-full px-8"
                 >
                   Start Your Journey
                 </Button>
@@ -527,10 +527,10 @@ export default function HomePage() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
               >
-                <Card className="border border-amber-200 shadow-sm rounded-xl h-full">
+                <Card className="border border-emerald-200 shadow-sm rounded-xl h-full">
                   <CardContent className="pt-6 h-full flex flex-col">
                     <div className="flex flex-col items-center text-center h-full">
-                      <Avatar className="h-16 w-16 border-2 border-amber-200 mb-4">
+                      <Avatar className="h-16 w-16 border-2 border-emerald-200 mb-4">
                         <AvatarImage src={`https://api.dicebear.com/8.x/adventurer/svg?seed=${testimonial.avatar}`} />
                         <AvatarFallback>{testimonial.avatar}</AvatarFallback>
                       </Avatar>
@@ -542,7 +542,7 @@ export default function HomePage() {
                         </p>
                         <div className="flex mt-2 justify-center">
                           {[...Array(5)].map((_, i) => (
-                            <Star key={i} className="h-4 w-4 text-amber-500 fill-amber-500" />
+                            <Star key={i} className="h-4 w-4 text-emerald-500 fill-emerald-500" />
                           ))}
                         </div>
                       </div>
@@ -556,11 +556,11 @@ export default function HomePage() {
 
         {/* Newsletter Section */}
         <section className="mb-16">
-          <Card className="border border-amber-200 bg-gradient-to-br from-amber-50 to-amber-100 rounded-xl overflow-hidden">
+          <Card className="border border-emerald-200 bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-xl overflow-hidden">
             <CardContent className="p-8">
               <div className="grid md:grid-cols-2 gap-8 items-center">
                 <div>
-                  <Badge className="mb-2 bg-white text-amber-800 hover:bg-white/90 border-none">Stay Inspired</Badge>
+                  <Badge className="mb-2 bg-white text-emerald-800 hover:bg-white/90 border-none">Stay Inspired</Badge>
                   <h2 className="text-2xl font-bold text-stone-800 mb-3">Get Travel Inspiration Delivered</h2>
                   <p className="text-stone-600 mb-6">
                     Join our newsletter for personalized destination recommendations, travel tips, and exclusive deals.
@@ -569,9 +569,9 @@ export default function HomePage() {
                     <input
                       type="email"
                       placeholder="Your email address"
-                      className="flex h-10 w-full rounded-md border border-amber-200 bg-white px-3 py-2 text-sm ring-offset-white file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-stone-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="flex h-10 w-full rounded-md border border-emerald-200 bg-white px-3 py-2 text-sm ring-offset-white file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-stone-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                     />
-                    <Button className="bg-amber-700 hover:bg-amber-800 text-white">Subscribe</Button>
+                    <Button className="bg-emerald-700 hover:bg-emerald-800 text-white">Subscribe</Button>
                   </div>
                   <p className="text-xs text-stone-500 mt-3">We respect your privacy. Unsubscribe at any time.</p>
                 </div>
@@ -589,19 +589,19 @@ export default function HomePage() {
       </div>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-amber-200 py-12">
+      <footer className="bg-white border-t border-emerald-200 py-12">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div>
               <div className="flex items-center mb-4">
-                <Globe className="h-6 w-6 text-amber-700 mr-2" />
-                <span className="text-xl font-bold text-stone-800">HeritEdge</span>
+                <Globe className="h-6 w-6 text-emerald-700 mr-2" />
+                <span className="text-xl font-bold text-stone-800">GreenTrail</span>
               </div>
               <p className="text-stone-600 text-sm mb-4">
                 Discover the world with our AI-powered travel companion that makes every journey unforgettable.
               </p>
               <div className="flex space-x-4">
-                <a href="#" className="text-amber-700 hover:text-amber-600">
+                <a href="#" className="text-emerald-700 hover:text-emerald-600">
                   <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path
                       fillRule="evenodd"
@@ -610,12 +610,12 @@ export default function HomePage() {
                     />
                   </svg>
                 </a>
-                <a href="#" className="text-amber-700 hover:text-amber-600">
+                <a href="#" className="text-emerald-700 hover:text-emerald-600">
                   <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" />
                   </svg>
                 </a>
-                <a href="#" className="text-amber-700 hover:text-amber-600">
+                <a href="#" className="text-emerald-700 hover:text-emerald-600">
                   <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path
                       fillRule="evenodd"
@@ -631,22 +631,22 @@ export default function HomePage() {
               <h3 className="text-sm font-semibold text-stone-800 uppercase tracking-wider mb-4">Explore</h3>
               <ul className="space-y-2">
                 <li>
-                  <Link href="/destinations" className="text-stone-600 hover:text-amber-700">
+                  <Link href="/destinations" className="text-stone-600 hover:text-emerald-700">
                     Destinations
                   </Link>
                 </li>
                 <li>
-                  <Link href="/experiences" className="text-stone-600 hover:text-amber-700">
+                  <Link href="/experiences" className="text-stone-600 hover:text-emerald-700">
                     Experiences
                   </Link>
                 </li>
                 <li>
-                  <Link href="/tickets" className="text-stone-600 hover:text-amber-700">
+                  <Link href="/tickets" className="text-stone-600 hover:text-emerald-700">
                     Tickets
                   </Link>
                 </li>
                 <li>
-                  <Link href="/safety" className="text-stone-600 hover:text-amber-700">
+                  <Link href="/safety" className="text-stone-600 hover:text-emerald-700">
                     Safety Maps
                   </Link>
                 </li>
@@ -657,22 +657,22 @@ export default function HomePage() {
               <h3 className="text-sm font-semibold text-stone-800 uppercase tracking-wider mb-4">Company</h3>
               <ul className="space-y-2">
                 <li>
-                  <Link href="/about" className="text-stone-600 hover:text-amber-700">
+                  <Link href="/about" className="text-stone-600 hover:text-emerald-700">
                     About Us
                   </Link>
                 </li>
                 <li>
-                  <Link href="/careers" className="text-stone-600 hover:text-amber-700">
+                  <Link href="/careers" className="text-stone-600 hover:text-emerald-700">
                     Careers
                   </Link>
                 </li>
                 <li>
-                  <Link href="/blog" className="text-stone-600 hover:text-amber-700">
+                  <Link href="/blog" className="text-stone-600 hover:text-emerald-700">
                     Blog
                   </Link>
                 </li>
                 <li>
-                  <Link href="/contact" className="text-stone-600 hover:text-amber-700">
+                  <Link href="/contact" className="text-stone-600 hover:text-emerald-700">
                     Contact
                   </Link>
                 </li>
@@ -683,17 +683,17 @@ export default function HomePage() {
               <h3 className="text-sm font-semibold text-stone-800 uppercase tracking-wider mb-4">Legal</h3>
               <ul className="space-y-2">
                 <li>
-                  <Link href="/privacy" className="text-stone-600 hover:text-amber-700">
+                  <Link href="/privacy" className="text-stone-600 hover:text-emerald-700">
                     Privacy Policy
                   </Link>
                 </li>
                 <li>
-                  <Link href="/terms" className="text-stone-600 hover:text-amber-700">
+                  <Link href="/terms" className="text-stone-600 hover:text-emerald-700">
                     Terms of Service
                   </Link>
                 </li>
                 <li>
-                  <Link href="/cookies" className="text-stone-600 hover:text-amber-700">
+                  <Link href="/cookies" className="text-stone-600 hover:text-emerald-700">
                     Cookie Policy
                   </Link>
                 </li>
@@ -701,8 +701,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-8 pt-8 border-t border-amber-100 text-center text-stone-600 text-sm">
-            © {new Date().getFullYear()} HeritEdge. All rights reserved.
+          <div className="mt-8 pt-8 border-t border-emerald-100 text-center text-stone-600 text-sm">
+            © {new Date().getFullYear()} GreenTrail. All rights reserved.
           </div>
         </div>
       </footer>

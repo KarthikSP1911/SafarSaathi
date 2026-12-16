@@ -158,7 +158,7 @@ const SafetyMap: React.FC<SafetyMapProps> = ({ reports, onMapClick }) => {
         position={userLocation}
         icon={
           new DivIcon({
-            html: `<div class="pulse-marker" style="background-color: #d97706;"></div>`, // Amber color
+            html: `<div class="pulse-marker" style="background-color: #059669;"></div>`, // Green color
             className: "user-location-marker",
             iconSize: [20, 20],
           })
@@ -172,7 +172,7 @@ const SafetyMap: React.FC<SafetyMapProps> = ({ reports, onMapClick }) => {
       {selectedReport && popupPosition && (
         <Popup position={popupPosition}>
           <div className="space-y-1 text-sm">
-            <Badge variant="secondary" className="text-xs capitalize mb-1 bg-amber-100 text-amber-800 border-amber-200">
+            <Badge variant="secondary" className="text-xs capitalize mb-1 bg-emerald-100 text-emerald-800 border-emerald-200">
               {selectedReport.type.replace("_", " ")}
             </Badge>
             <p className="font-medium">{selectedReport.description || "No description"}</p>

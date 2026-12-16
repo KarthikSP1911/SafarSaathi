@@ -171,22 +171,22 @@ export default function TravelServices() {
   ]
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-stone-50 to-amber-50">
-      <header className="bg-white/80 backdrop-blur-sm border-b border-amber-100 sticky top-0 z-10">
+    <div className="min-h-screen bg-gradient-to-b from-stone-50 to-emerald-50">
+      <header className="bg-white/80 backdrop-blur-sm border-b border-emerald-100 sticky top-0 z-10">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Globe className="h-6 w-6 text-amber-700" />
-            <span className="font-semibold text-amber-900">HeritEdge</span>
+            <Globe className="h-6 w-6 text-emerald-700" />
+            <span className="font-semibold text-emerald-900">GreenTrail</span>
           </div>
 
           <div className="flex items-center gap-4">
-            <Link href="/destinations" className="text-amber-800 hover:text-amber-600 text-sm font-medium">
+            <Link href="/destinations" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
               Destinations
             </Link>
-            <Link href="/experiences" className="text-amber-800 hover:text-amber-600 text-sm font-medium">
+            <Link href="/experiences" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
               Experiences
             </Link>
-            <Link href="/dashboard" className="text-amber-800 hover:text-amber-600 text-sm font-medium">
+            <Link href="/dashboard" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
               Dashboard
             </Link>
           </div>
@@ -206,8 +206,8 @@ export default function TravelServices() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <Card className="sticky top-20 border border-amber-200">
-              <CardHeader className="bg-gradient-to-r from-amber-600 to-amber-700 text-white">
+            <Card className="sticky top-20 border border-emerald-200">
+              <CardHeader className="bg-gradient-to-r from-emerald-600 to-emerald-700 text-white">
                 <CardTitle className="flex items-center gap-2">
                   <Search className="h-5 w-5" />
                   Services
@@ -225,12 +225,12 @@ export default function TravelServices() {
                       }}
                       className={`flex items-center gap-3 p-3 text-left transition-colors ${
                         activeTab === category.id
-                          ? "bg-amber-50 text-amber-800 border-l-4 border-amber-600"
+                          ? "bg-emerald-50 text-emerald-800 border-l-4 border-emerald-600"
                           : "hover:bg-stone-100 border-l-4 border-transparent"
                       }`}
                     >
                       <div
-                        className={`p-2 rounded-full ${activeTab === category.id ? "bg-amber-100" : "bg-stone-100"}`}
+                        className={`p-2 rounded-full ${activeTab === category.id ? "bg-emerald-100" : "bg-stone-100"}`}
                       >
                         {category.icon}
                       </div>
@@ -249,9 +249,9 @@ export default function TravelServices() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.3 }}
           >
-            <Card className="shadow-md border border-amber-200">
-              <CardHeader className="border-b border-amber-100">
-                <CardTitle className="text-amber-900">
+            <Card className="shadow-md border border-emerald-200">
+              <CardHeader className="border-b border-emerald-100">
+                <CardTitle className="text-emerald-900">
                   {serviceCategories.find((cat) => cat.id === activeTab)?.label || "Travel Services"}
                 </CardTitle>
                 <CardDescription className="text-stone-600">Search for travel information and services</CardDescription>
@@ -266,13 +266,13 @@ export default function TravelServices() {
                     transition={{ duration: 0.3 }}
                   >
                     {RETIRED_TABS.includes(activeTab) && (
-                      <div className="p-4 bg-amber-50 border border-amber-200 rounded text-stone-700">
+                      <div className="p-4 bg-emerald-50 border border-emerald-200 rounded text-stone-700">
                         This service is unavailable. It ran on the Amadeus Self-Service APIs, which were shut down on
                         17 July 2026.
                       </div>
                     )}
                     {SIMULATED_TABS.includes(activeTab) && (
-                      <p className="mb-4 text-sm font-medium text-amber-800">
+                      <p className="mb-4 text-sm font-medium text-emerald-800">
                         Simulated: these results are sample data, not live offers.
                       </p>
                     )}
@@ -280,7 +280,7 @@ export default function TravelServices() {
                     {/* Flight Search (Aviation Stack) */}
                     {activeTab === "flights" && (
                       <div>
-                        <h2 className="text-2xl font-semibold mb-4 text-amber-900">Flight Search</h2>
+                        <h2 className="text-2xl font-semibold mb-4 text-emerald-900">Flight Search</h2>
                         <form onSubmit={handleFlightSearch} className="space-y-4">
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="space-y-2">
@@ -288,7 +288,7 @@ export default function TravelServices() {
                               <Input
                                 {...flightForm.register("depIata")}
                                 placeholder="e.g. JFK"
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                             <div className="space-y-2">
@@ -296,7 +296,7 @@ export default function TravelServices() {
                               <Input
                                 {...flightForm.register("arrIata")}
                                 placeholder="e.g. LAX"
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                             <div className="space-y-2">
@@ -305,7 +305,7 @@ export default function TravelServices() {
                                 type="number"
                                 {...flightForm.register("limit")}
                                 placeholder="10"
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                             <div className="space-y-2">
@@ -314,13 +314,13 @@ export default function TravelServices() {
                                 type="number"
                                 {...flightForm.register("offset")}
                                 placeholder="0"
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                           </div>
                           <Button
                             type="submit"
-                            className="bg-amber-700 hover:bg-amber-800 text-white"
+                            className="bg-emerald-700 hover:bg-emerald-800 text-white"
                             disabled={loading}
                           >
                             {loading ? (
@@ -342,7 +342,7 @@ export default function TravelServices() {
                     {/* Routes Search */}
                     {activeTab === "routes" && (
                       <div>
-                        <h2 className="text-2xl font-semibold mb-4 text-amber-900">Route Search</h2>
+                        <h2 className="text-2xl font-semibold mb-4 text-emerald-900">Route Search</h2>
                         <form onSubmit={handleRoutesSearch} className="space-y-4">
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="space-y-2">
@@ -350,7 +350,7 @@ export default function TravelServices() {
                               <Input
                                 {...routesForm.register("depIata")}
                                 placeholder="e.g. JFK"
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                             <div className="space-y-2">
@@ -358,7 +358,7 @@ export default function TravelServices() {
                               <Input
                                 {...routesForm.register("arrIata")}
                                 placeholder="e.g. LAX"
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                             <div className="space-y-2">
@@ -367,7 +367,7 @@ export default function TravelServices() {
                                 type="number"
                                 {...routesForm.register("limit")}
                                 placeholder="10"
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                             <div className="space-y-2">
@@ -376,13 +376,13 @@ export default function TravelServices() {
                                 type="number"
                                 {...routesForm.register("offset")}
                                 placeholder="0"
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                           </div>
                           <Button
                             type="submit"
-                            className="bg-amber-700 hover:bg-amber-800 text-white"
+                            className="bg-emerald-700 hover:bg-emerald-800 text-white"
                             disabled={loading}
                           >
                             {loading ? (
@@ -404,7 +404,7 @@ export default function TravelServices() {
                     {/* Airlines Search */}
                     {activeTab === "airlines" && (
                       <div>
-                        <h2 className="text-2xl font-semibold mb-4 text-amber-900">Airline Search</h2>
+                        <h2 className="text-2xl font-semibold mb-4 text-emerald-900">Airline Search</h2>
                         <form onSubmit={handleAirlinesSearch} className="space-y-4">
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="space-y-2">
@@ -412,7 +412,7 @@ export default function TravelServices() {
                               <Input
                                 {...airlinesForm.register("airlineName")}
                                 placeholder="e.g. American Airlines"
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                             <div className="space-y-2">
@@ -421,7 +421,7 @@ export default function TravelServices() {
                                 type="number"
                                 {...airlinesForm.register("limit")}
                                 placeholder="10"
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                             <div className="space-y-2">
@@ -430,13 +430,13 @@ export default function TravelServices() {
                                 type="number"
                                 {...airlinesForm.register("offset")}
                                 placeholder="0"
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                           </div>
                           <Button
                             type="submit"
-                            className="bg-amber-700 hover:bg-amber-800 text-white"
+                            className="bg-emerald-700 hover:bg-emerald-800 text-white"
                             disabled={loading}
                           >
                             {loading ? (
@@ -458,7 +458,7 @@ export default function TravelServices() {
                     {/* Hotel Search */}
                     {activeTab === "hotels" && (
                       <div>
-                        <h2 className="text-2xl font-semibold mb-4 text-amber-900">Hotel Search</h2>
+                        <h2 className="text-2xl font-semibold mb-4 text-emerald-900">Hotel Search</h2>
                         <form onSubmit={handleHotelSearch} className="space-y-4">
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="space-y-2">
@@ -466,7 +466,7 @@ export default function TravelServices() {
                               <Input
                                 {...hotelSearchForm.register("query")}
                                 placeholder="Paris Hotels"
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                             <div className="space-y-2">
@@ -476,7 +476,7 @@ export default function TravelServices() {
                                 {...hotelSearchForm.register("adults")}
                                 placeholder="2"
                                 defaultValue="2"
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                             <div className="space-y-2">
@@ -485,7 +485,7 @@ export default function TravelServices() {
                                 type="date"
                                 {...hotelSearchForm.register("checkInDate")}
                                 required
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                             <div className="space-y-2">
@@ -494,7 +494,7 @@ export default function TravelServices() {
                                 type="date"
                                 {...hotelSearchForm.register("checkOutDate")}
                                 required
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                             <div className="space-y-2">
@@ -503,10 +503,10 @@ export default function TravelServices() {
                                 defaultValue="USD"
                                 onValueChange={(value) => hotelSearchForm.setValue("currency", value)}
                               >
-                                <SelectTrigger className="border-amber-200 focus:ring-amber-500">
+                                <SelectTrigger className="border-emerald-200 focus:ring-emerald-500">
                                   <SelectValue placeholder="Select currency" />
                                 </SelectTrigger>
-                                <SelectContent className="border-amber-200">
+                                <SelectContent className="border-emerald-200">
                                   <SelectItem value="USD">USD</SelectItem>
                                   <SelectItem value="EUR">EUR</SelectItem>
                                   <SelectItem value="GBP">GBP</SelectItem>
@@ -520,7 +520,7 @@ export default function TravelServices() {
                           </div>
                           <Button
                             type="submit"
-                            className="bg-amber-700 hover:bg-amber-800 text-white"
+                            className="bg-emerald-700 hover:bg-emerald-800 text-white"
                             disabled={loading}
                           >
                             {loading ? (
@@ -542,7 +542,7 @@ export default function TravelServices() {
                     {/* Car Rental Search */}
                     {activeTab === "car-rental" && (
                       <div>
-                        <h2 className="text-2xl font-semibold mb-4 text-amber-900">Car Rental Search</h2>
+                        <h2 className="text-2xl font-semibold mb-4 text-emerald-900">Car Rental Search</h2>
                         <form onSubmit={handleCarRentalSearch} className="space-y-4">
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="space-y-2">
@@ -551,7 +551,7 @@ export default function TravelServices() {
                                 {...carRentalForm.register("pickupLocation")}
                                 placeholder="e.g. JFK"
                                 required
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                             <div className="space-y-2">
@@ -559,7 +559,7 @@ export default function TravelServices() {
                               <Input
                                 {...carRentalForm.register("dropOffLocation")}
                                 placeholder="Same as pickup if empty"
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                             <div className="space-y-2">
@@ -568,7 +568,7 @@ export default function TravelServices() {
                                 type="date"
                                 {...carRentalForm.register("pickupDate")}
                                 required
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                             <div className="space-y-2">
@@ -577,7 +577,7 @@ export default function TravelServices() {
                                 type="time"
                                 {...carRentalForm.register("pickupTime")}
                                 required
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                             <div className="space-y-2">
@@ -586,7 +586,7 @@ export default function TravelServices() {
                                 type="date"
                                 {...carRentalForm.register("dropOffDate")}
                                 required
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                             <div className="space-y-2">
@@ -595,7 +595,7 @@ export default function TravelServices() {
                                 type="time"
                                 {...carRentalForm.register("dropOffTime")}
                                 required
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                             <div className="space-y-2">
@@ -604,13 +604,13 @@ export default function TravelServices() {
                                 {...carRentalForm.register("currencyCode")}
                                 placeholder="USD"
                                 defaultValue="USD"
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                           </div>
                           <Button
                             type="submit"
-                            className="bg-amber-700 hover:bg-amber-800 text-white"
+                            className="bg-emerald-700 hover:bg-emerald-800 text-white"
                             disabled={loading}
                           >
                             {loading ? (
@@ -632,7 +632,7 @@ export default function TravelServices() {
                     {/* Transfer Search */}
                     {activeTab === "transfers" && (
                       <div>
-                        <h2 className="text-2xl font-semibold mb-4 text-amber-900">Transfer Search</h2>
+                        <h2 className="text-2xl font-semibold mb-4 text-emerald-900">Transfer Search</h2>
                         <form onSubmit={handleTransferSearch} className="space-y-4">
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="space-y-2">
@@ -641,7 +641,7 @@ export default function TravelServices() {
                                 {...transferForm.register("pickupLocation")}
                                 placeholder="e.g. JFK"
                                 required
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                             <div className="space-y-2">
@@ -650,7 +650,7 @@ export default function TravelServices() {
                                 {...transferForm.register("dropOffLocation")}
                                 placeholder="e.g. Manhattan"
                                 required
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                             <div className="space-y-2">
@@ -659,7 +659,7 @@ export default function TravelServices() {
                                 type="date"
                                 {...transferForm.register("date")}
                                 required
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                             <div className="space-y-2">
@@ -668,7 +668,7 @@ export default function TravelServices() {
                                 type="time"
                                 {...transferForm.register("time")}
                                 required
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                             <div className="space-y-2">
@@ -677,13 +677,13 @@ export default function TravelServices() {
                                 {...transferForm.register("currencyCode")}
                                 placeholder="USD"
                                 defaultValue="USD"
-                                className="border-amber-200 focus-visible:ring-amber-500"
+                                className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
                           </div>
                           <Button
                             type="submit"
-                            className="bg-amber-700 hover:bg-amber-800 text-white"
+                            className="bg-emerald-700 hover:bg-emerald-800 text-white"
                             disabled={loading}
                           >
                             {loading ? (
@@ -730,7 +730,7 @@ export default function TravelServices() {
                       className="mt-8 flex justify-center"
                     >
                       <div className="flex flex-col items-center">
-                        <Loader2 className="h-12 w-12 animate-spin text-amber-600" />
+                        <Loader2 className="h-12 w-12 animate-spin text-emerald-600" />
                         <p className="mt-4 text-stone-600">Searching for results...</p>
                       </div>
                     </motion.div>
@@ -743,8 +743,8 @@ export default function TravelServices() {
                       transition={{ duration: 0.5 }}
                       className="mt-8"
                     >
-                      <h3 className="text-xl font-semibold mb-4 text-amber-900">Results</h3>
-                      <div className="bg-white p-4 rounded-lg border border-amber-200 shadow-sm overflow-auto max-h-[600px]">
+                      <h3 className="text-xl font-semibold mb-4 text-emerald-900">Results</h3>
+                      <div className="bg-white p-4 rounded-lg border border-emerald-200 shadow-sm overflow-auto max-h-[600px]">
                         {/* Display Results based on active tab */}
                         {activeTab === "flights" && (
                           <div>
@@ -754,15 +754,15 @@ export default function TravelServices() {
                                 <div className="overflow-x-auto">
                                   <table className="w-full border-collapse">
                                     <thead>
-                                      <tr className="bg-amber-50">
-                                        <th className="border border-amber-200 p-2 text-left text-amber-900">Flight</th>
-                                        <th className="border border-amber-200 p-2 text-left text-amber-900">
+                                      <tr className="bg-emerald-50">
+                                        <th className="border border-emerald-200 p-2 text-left text-emerald-900">Flight</th>
+                                        <th className="border border-emerald-200 p-2 text-left text-emerald-900">
                                           Departure
                                         </th>
-                                        <th className="border border-amber-200 p-2 text-left text-amber-900">
+                                        <th className="border border-emerald-200 p-2 text-left text-emerald-900">
                                           Arrival
                                         </th>
-                                        <th className="border border-amber-200 p-2 text-left text-amber-900">Status</th>
+                                        <th className="border border-emerald-200 p-2 text-left text-emerald-900">Status</th>
                                       </tr>
                                     </thead>
                                     <tbody>
@@ -770,29 +770,29 @@ export default function TravelServices() {
                                         <motion.tr
                                           key={index}
                                           variants={itemVariants}
-                                          className="border-b border-amber-100 hover:bg-amber-50"
+                                          className="border-b border-emerald-100 hover:bg-emerald-50"
                                         >
-                                          <td className="border border-amber-200 p-2">
+                                          <td className="border border-emerald-200 p-2">
                                             {flight.airline?.name || "N/A"} {flight.flight?.iata || "N/A"}
                                           </td>
-                                          <td className="border border-amber-200 p-2">
+                                          <td className="border border-emerald-200 p-2">
                                             {flight.departure?.airport || "N/A"} ({flight.departure?.iata || "N/A"})
                                             <br />
                                             {flight.departure?.scheduled || "N/A"}
                                           </td>
-                                          <td className="border border-amber-200 p-2">
+                                          <td className="border border-emerald-200 p-2">
                                             {flight.arrival?.airport || "N/A"} ({flight.arrival?.iata || "N/A"})<br />
                                             {flight.arrival?.scheduled || "N/A"}
                                           </td>
-                                          <td className="border border-amber-200 p-2">
+                                          <td className="border border-emerald-200 p-2">
                                             <span
                                               className={`px-2 py-1 rounded-full text-xs ${
                                                 flight.flight_status === "scheduled"
-                                                  ? "bg-blue-100 text-blue-800"
+                                                  ? "bg-teal-100 text-teal-800"
                                                   : flight.flight_status === "active"
                                                     ? "bg-green-100 text-green-800"
                                                     : flight.flight_status === "landed"
-                                                      ? "bg-amber-100 text-amber-800"
+                                                      ? "bg-emerald-100 text-emerald-800"
                                                       : flight.flight_status === "cancelled"
                                                         ? "bg-red-100 text-red-800"
                                                         : "bg-stone-100 text-stone-800"
@@ -821,17 +821,17 @@ export default function TravelServices() {
                                 <div className="overflow-x-auto">
                                   <table className="w-full border-collapse">
                                     <thead>
-                                      <tr className="bg-amber-50">
-                                        <th className="border border-amber-200 p-2 text-left text-amber-900">
+                                      <tr className="bg-emerald-50">
+                                        <th className="border border-emerald-200 p-2 text-left text-emerald-900">
                                           Airline
                                         </th>
-                                        <th className="border border-amber-200 p-2 text-left text-amber-900">
+                                        <th className="border border-emerald-200 p-2 text-left text-emerald-900">
                                           Flight Number
                                         </th>
-                                        <th className="border border-amber-200 p-2 text-left text-amber-900">
+                                        <th className="border border-emerald-200 p-2 text-left text-emerald-900">
                                           Departure
                                         </th>
-                                        <th className="border border-amber-200 p-2 text-left text-amber-900">
+                                        <th className="border border-emerald-200 p-2 text-left text-emerald-900">
                                           Arrival
                                         </th>
                                       </tr>
@@ -841,18 +841,18 @@ export default function TravelServices() {
                                         <motion.tr
                                           key={index}
                                           variants={itemVariants}
-                                          className="border-b border-amber-100 hover:bg-amber-50"
+                                          className="border-b border-emerald-100 hover:bg-emerald-50"
                                         >
-                                          <td className="border border-amber-200 p-2">
+                                          <td className="border border-emerald-200 p-2">
                                             {route.airline?.name || "N/A"}
                                           </td>
-                                          <td className="border border-amber-200 p-2">
+                                          <td className="border border-emerald-200 p-2">
                                             {route.flight_number || "N/A"}
                                           </td>
-                                          <td className="border border-amber-200 p-2">
+                                          <td className="border border-emerald-200 p-2">
                                             {route.departure?.airport || "N/A"} ({route.departure?.iata || "N/A"})
                                           </td>
-                                          <td className="border border-amber-200 p-2">
+                                          <td className="border border-emerald-200 p-2">
                                             {route.arrival?.airport || "N/A"} ({route.arrival?.iata || "N/A"})
                                           </td>
                                         </motion.tr>
@@ -875,17 +875,17 @@ export default function TravelServices() {
                                 <div className="overflow-x-auto">
                                   <table className="w-full border-collapse">
                                     <thead>
-                                      <tr className="bg-amber-50">
-                                        <th className="border border-amber-200 p-2 text-left text-amber-900">
+                                      <tr className="bg-emerald-50">
+                                        <th className="border border-emerald-200 p-2 text-left text-emerald-900">
                                           Airline Name
                                         </th>
-                                        <th className="border border-amber-200 p-2 text-left text-amber-900">
+                                        <th className="border border-emerald-200 p-2 text-left text-emerald-900">
                                           IATA Code
                                         </th>
-                                        <th className="border border-amber-200 p-2 text-left text-amber-900">
+                                        <th className="border border-emerald-200 p-2 text-left text-emerald-900">
                                           ICAO Code
                                         </th>
-                                        <th className="border border-amber-200 p-2 text-left text-amber-900">
+                                        <th className="border border-emerald-200 p-2 text-left text-emerald-900">
                                           Country
                                         </th>
                                       </tr>
@@ -895,14 +895,14 @@ export default function TravelServices() {
                                         <motion.tr
                                           key={index}
                                           variants={itemVariants}
-                                          className="border-b border-amber-100 hover:bg-amber-50"
+                                          className="border-b border-emerald-100 hover:bg-emerald-50"
                                         >
-                                          <td className="border border-amber-200 p-2">
+                                          <td className="border border-emerald-200 p-2">
                                             {airline.airline_name || "N/A"}
                                           </td>
-                                          <td className="border border-amber-200 p-2">{airline.iata_code || "N/A"}</td>
-                                          <td className="border border-amber-200 p-2">{airline.icao_code || "N/A"}</td>
-                                          <td className="border border-amber-200 p-2">
+                                          <td className="border border-emerald-200 p-2">{airline.iata_code || "N/A"}</td>
+                                          <td className="border border-emerald-200 p-2">{airline.icao_code || "N/A"}</td>
+                                          <td className="border border-emerald-200 p-2">
                                             {airline.country_name || "N/A"}
                                           </td>
                                         </motion.tr>
@@ -928,7 +928,7 @@ export default function TravelServices() {
                                     <motion.div
                                       key={index}
                                       variants={itemVariants}
-                                      className="bg-white rounded-lg overflow-hidden shadow-md border border-amber-200"
+                                      className="bg-white rounded-lg overflow-hidden shadow-md border border-emerald-200"
                                     >
                                       {hotel.thumbnail && (
                                         <div className="h-48 overflow-hidden">
@@ -940,17 +940,17 @@ export default function TravelServices() {
                                         </div>
                                       )}
                                       <div className="p-4">
-                                        <h4 className="font-bold text-lg mb-2 text-amber-900">
+                                        <h4 className="font-bold text-lg mb-2 text-emerald-900">
                                           {hotel.name || "Unknown Hotel"}
                                         </h4>
                                         {hotel.rating && (
                                           <div className="flex items-center mb-2">
-                                            <Star className="h-4 w-4 text-amber-500 mr-1" />
+                                            <Star className="h-4 w-4 text-emerald-500 mr-1" />
                                             <span>{hotel.rating}</span>
                                           </div>
                                         )}
                                         {hotel.price && (
-                                          <p className="text-amber-600 font-semibold mb-2">{hotel.price}</p>
+                                          <p className="text-emerald-600 font-semibold mb-2">{hotel.price}</p>
                                         )}
                                         {hotel.address && (
                                           <p className="text-stone-600 text-sm mb-2">{hotel.address}</p>
@@ -965,7 +965,7 @@ export default function TravelServices() {
                                             href={hotel.link}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="inline-flex items-center px-3 py-1 bg-amber-600 text-white text-sm rounded hover:bg-amber-700"
+                                            className="inline-flex items-center px-3 py-1 bg-emerald-600 text-white text-sm rounded hover:bg-emerald-700"
                                           >
                                             View Details
                                           </a>
@@ -983,7 +983,7 @@ export default function TravelServices() {
 
                         {/* For other result types, add more display logic here */}
                         {!["flights", "routes", "airlines", "hotels"].includes(activeTab) && (
-                          <pre className="whitespace-pre-wrap bg-amber-50 p-4 rounded-md overflow-auto border border-amber-200 text-stone-700">
+                          <pre className="whitespace-pre-wrap bg-emerald-50 p-4 rounded-md overflow-auto border border-emerald-200 text-stone-700">
                             {JSON.stringify(results, null, 2)}
                           </pre>
                         )}
@@ -998,13 +998,13 @@ export default function TravelServices() {
       </div>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-amber-200 py-6 mt-12">
+      <footer className="bg-white border-t border-emerald-200 py-6 mt-12">
         <div className="container mx-auto px-4 text-center">
           <div className="flex items-center justify-center mb-4">
-            <Globe className="h-5 w-5 text-amber-700 mr-2" />
-            <span className="text-lg font-semibold text-stone-800">HeritEdge</span>
+            <Globe className="h-5 w-5 text-emerald-700 mr-2" />
+            <span className="text-lg font-semibold text-stone-800">GreenTrail</span>
           </div>
-          <p className="text-stone-600 text-sm">© {new Date().getFullYear()} HeritEdge. All rights reserved.</p>
+          <p className="text-stone-600 text-sm">© {new Date().getFullYear()} GreenTrail. All rights reserved.</p>
         </div>
       </footer>
     </div>

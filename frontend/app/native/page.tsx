@@ -120,9 +120,9 @@ export default function AnonymousChat() {
   };
 
   return (
-    <div className="flex flex-col h-screen bg-gradient-to-b from-blue-50 to-indigo-50">
+    <div className="flex flex-col h-screen bg-gradient-to-b from-teal-50 to-emerald-50">
       {/* Header */}
-      <header className="bg-gradient-to-r from-blue-600 to-indigo-700 text-white p-4 shadow-md">
+      <header className="bg-gradient-to-r from-teal-600 to-emerald-700 text-white p-4 shadow-md">
         <div className="container mx-auto flex justify-between items-center">
           <div className="flex items-center space-x-2">
             <Globe className="h-6 w-6" />
@@ -134,7 +134,7 @@ export default function AnonymousChat() {
             <div className="flex items-center space-x-2 bg-white/20 rounded-md p-2">
               <button
                 className={`px-3 py-1 rounded-md transition-colors ${
-                  userType === 'traveller' ? 'bg-white text-blue-700' : 'text-white'
+                  userType === 'traveller' ? 'bg-white text-teal-700' : 'text-white'
                 }`}
                 onClick={() => setUserType('traveller')}
               >
@@ -142,7 +142,7 @@ export default function AnonymousChat() {
               </button>
               <button
                 className={`px-3 py-1 rounded-md transition-colors ${
-                  userType === 'native' ? 'bg-white text-blue-700' : 'text-white'
+                  userType === 'native' ? 'bg-white text-teal-700' : 'text-white'
                 }`}
                 onClick={() => setUserType('native')}
               >
@@ -168,7 +168,7 @@ export default function AnonymousChat() {
                         key={code}
                         className={`flex items-center w-full px-4 py-2 text-sm text-left ${
                           selectedLanguage === code
-                            ? 'bg-blue-100 text-blue-700'
+                            ? 'bg-teal-100 text-teal-700'
                             : 'hover:bg-gray-100 text-gray-700'
                         }`}
                         onClick={() => selectLanguage(code)}
@@ -234,7 +234,7 @@ export default function AnonymousChat() {
                   <div
                     className={`max-w-xs md:max-w-md lg:max-w-lg rounded-lg p-3 ${
                       message.senderType === userType
-                        ? 'bg-blue-600 text-white'
+                        ? 'bg-teal-600 text-white'
                         : 'bg-gray-100 text-gray-800'
                     }`}
                   >
@@ -267,13 +267,13 @@ export default function AnonymousChat() {
                 value={newMessage}
                 onChange={(e) => setNewMessage(e.target.value)}
                 placeholder="Type your message..."
-                className="flex-1 border rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="flex-1 border rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500"
                 disabled={isLoading}
               />
               <button
                 type="submit"
-                className={`bg-blue-600 text-white rounded-md px-4 py-2 flex items-center ${
-                  isLoading ? 'opacity-70 cursor-not-allowed' : 'hover:bg-blue-700'
+                className={`bg-teal-600 text-white rounded-md px-4 py-2 flex items-center ${
+                  isLoading ? 'opacity-70 cursor-not-allowed' : 'hover:bg-teal-700'
                 }`}
                 disabled={isLoading}
               >

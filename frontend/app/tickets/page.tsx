@@ -420,7 +420,7 @@ export default function TicketsPage() {
       case "high":
         return "bg-red-100 text-red-800 border-red-200"
       case "medium":
-        return "bg-amber-100 text-amber-800 border-amber-200"
+        return "bg-emerald-100 text-emerald-800 border-emerald-200"
       case "low":
         return "bg-green-100 text-green-800 border-green-200"
       default:
@@ -429,30 +429,30 @@ export default function TicketsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-stone-50 to-amber-50">
-      <header className="bg-white/80 backdrop-blur-sm border-b border-amber-100 sticky top-0 z-10">
+    <div className="min-h-screen bg-gradient-to-b from-stone-50 to-emerald-50">
+      <header className="bg-white/80 backdrop-blur-sm border-b border-emerald-100 sticky top-0 z-10">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Globe className="h-6 w-6 text-amber-700" />
-            <span className="font-semibold text-amber-900">HeritEdge</span>
+            <Globe className="h-6 w-6 text-emerald-700" />
+            <span className="font-semibold text-emerald-900">GreenTrail</span>
           </div>
 
           {/* User points/rewards badge */}
           {username && (
-            <div className="flex items-center bg-amber-50 px-3 py-1 rounded-full border border-amber-200">
-              <Award className="h-4 w-4 text-amber-600 mr-2" />
-              <span className="text-sm font-medium text-amber-800">{points} points</span>
+            <div className="flex items-center bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+              <Award className="h-4 w-4 text-emerald-600 mr-2" />
+              <span className="text-sm font-medium text-emerald-800">{points} points</span>
             </div>
           )}
 
           <div className="flex items-center gap-4">
-            <Link href="/destinations" className="text-amber-800 hover:text-amber-600 text-sm font-medium">
+            <Link href="/destinations" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
               Destinations
             </Link>
-            <Link href="/experiences" className="text-amber-800 hover:text-amber-600 text-sm font-medium">
+            <Link href="/experiences" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
               Experiences
             </Link>
-            <Link href="/dashboard" className="text-amber-800 hover:text-amber-600 text-sm font-medium">
+            <Link href="/dashboard" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
               Dashboard
             </Link>
           </div>
@@ -469,10 +469,10 @@ export default function TicketsPage() {
               {userJourney.chatbotUsed && <span className="ml-1">✓</span>}
             </div>
             <span className="mx-1">→</span>
-            <div className="flex items-center gap-1 bg-amber-100 px-2 py-1 rounded-md text-amber-700 font-medium">
+            <div className="flex items-center gap-1 bg-emerald-100 px-2 py-1 rounded-md text-emerald-700 font-medium">
               <Ticket className="h-4 w-4" /> 
               <span>Book Tickets</span>
-              <Badge variant="outline" className="ml-1 h-5 bg-white text-amber-700 text-xs">Active</Badge>
+              <Badge variant="outline" className="ml-1 h-5 bg-white text-emerald-700 text-xs">Active</Badge>
             </div>
             <span className="mx-1">→</span>
             <div className={`flex items-center gap-1 px-2 py-1 rounded-md ${userJourney.memoriesUploaded > 0 ? 'bg-green-100 text-green-700' : 'bg-stone-100 text-stone-600'}`}>
@@ -498,10 +498,10 @@ export default function TicketsPage() {
         {/* User journey progress card */}
         {username && (
           <div className="max-w-4xl mx-auto mb-6">
-            <Card className="bg-white/70 border-amber-100">
+            <Card className="bg-white/70 border-emerald-100">
               <CardHeader className="pb-2">
                 <div className="flex justify-between items-center">
-                  <CardTitle className="text-md text-amber-900">Your Heritage Journey</CardTitle>
+                  <CardTitle className="text-md text-emerald-900">Your Heritage Journey</CardTitle>
                   <Link href="/dashboard">
                     <Button variant="ghost" size="sm" className="h-8 text-xs">View Full Journey</Button>
                   </Link>
@@ -511,9 +511,9 @@ export default function TicketsPage() {
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between items-center">
                     <span className="text-stone-600">Cultural Explorer Level</span>
-                    <span className="font-medium text-amber-700">{points < 50 ? 'Novice' : points < 100 ? 'Explorer' : points < 200 ? 'Expert' : 'Master'}</span>
+                    <span className="font-medium text-emerald-700">{points < 50 ? 'Novice' : points < 100 ? 'Explorer' : points < 200 ? 'Expert' : 'Master'}</span>
                   </div>
-                  <Progress value={Math.min((points % 50) / 50 * 100, 100)} className="h-2 bg-amber-100" />
+                  <Progress value={Math.min((points % 50) / 50 * 100, 100)} className="h-2 bg-emerald-100" />
                   <div className="flex justify-between text-xs text-stone-500 pt-1">
                     <span>{points} points</span>
                     <span>{Math.ceil(points / 50) * 50} points</span>
@@ -522,8 +522,8 @@ export default function TicketsPage() {
 
                 {/* Recent activity feed */}
                 {recentUserActivities.length > 0 && (
-                  <div className="mt-4 border-t border-amber-100 pt-3">
-                    <h4 className="text-sm font-medium text-amber-800 flex items-center gap-2 mb-2">
+                  <div className="mt-4 border-t border-emerald-100 pt-3">
+                    <h4 className="text-sm font-medium text-emerald-800 flex items-center gap-2 mb-2">
                       <History className="h-4 w-4" /> Recent Activities
                     </h4>
                     <div className="space-y-2">
@@ -543,10 +543,10 @@ export default function TicketsPage() {
 
         {/* Intro */}
         <div className="max-w-2xl mx-auto mb-8 text-center">
-          <div className="bg-white/70 rounded-lg p-4 shadow-sm border border-amber-100">
-            <p className="text-amber-900 font-semibold">
+          <div className="bg-white/70 rounded-lg p-4 shadow-sm border border-emerald-100">
+            <p className="text-emerald-900 font-semibold">
               Book tickets for attractions recommended by your AI assistant.
-              <span className="block text-amber-700 font-normal text-sm mt-1">
+              <span className="block text-emerald-700 font-normal text-sm mt-1">
                 Plan, book, visit, and capture memories—all in one seamless journey.
               </span>
             </p>
@@ -560,11 +560,11 @@ export default function TicketsPage() {
           transition={{ duration: 0.5 }}
           className="max-w-4xl mx-auto"
         >
-          <Card className="shadow-lg overflow-hidden border border-amber-200">
-            <CardHeader className="bg-gradient-to-r from-amber-600 to-amber-700 text-white">
+          <Card className="shadow-lg overflow-hidden border border-emerald-200">
+            <CardHeader className="bg-gradient-to-r from-emerald-600 to-emerald-700 text-white">
               <div className="flex justify-between items-center">
                 <Link href="/chatbot">
-                  <Button variant="ghost" className="text-white p-0 hover:bg-amber-700/50">
+                  <Button variant="ghost" className="text-white p-0 hover:bg-emerald-700/50">
                     <ArrowLeft className="h-5 w-5 mr-1" />
                     <span>Back</span>
                   </Button>
@@ -581,10 +581,10 @@ export default function TicketsPage() {
               <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-6">
                 <motion.div variants={itemVariants} className="relative">
                   <div className="flex items-center gap-2 mb-2">
-                    <MapPin className="h-5 w-5 text-amber-600" />
-                    <h3 className="font-medium text-amber-900">Search for Tourist Attractions</h3>
+                    <MapPin className="h-5 w-5 text-emerald-600" />
+                    <h3 className="font-medium text-emerald-900">Search for Tourist Attractions</h3>
                     {recommendedPlace && (
-                      <Badge variant="secondary" className="ml-2 bg-amber-100 text-amber-800 border-none">
+                      <Badge variant="secondary" className="ml-2 bg-emerald-100 text-emerald-800 border-none">
                         Recommended by Chatbot
                       </Badge>
                     )}
@@ -600,7 +600,7 @@ export default function TicketsPage() {
                         // Delay hiding suggestions to allow click on suggestion
                         setTimeout(() => setShowSuggestions(false), 200)
                       }}
-                      className="w-full border-amber-200 focus-visible:ring-amber-500"
+                      className="w-full border-emerald-200 focus-visible:ring-emerald-500"
                       onKeyDown={(e) => {
                         if (e.key === "Enter") {
                           e.preventDefault()
@@ -610,11 +610,11 @@ export default function TicketsPage() {
                     />
 
                     {showSuggestions && suggestions.length > 0 && (
-                      <div className="absolute z-10 w-full mt-1 bg-white rounded-md shadow-lg border border-amber-100 max-h-60 overflow-auto">
+                      <div className="absolute z-10 w-full mt-1 bg-white rounded-md shadow-lg border border-emerald-100 max-h-60 overflow-auto">
                         {suggestions.map((suggestion, index) => (
                           <div
                             key={index}
-                            className="px-4 py-2 hover:bg-amber-50 cursor-pointer transition-colors"
+                            className="px-4 py-2 hover:bg-emerald-50 cursor-pointer transition-colors"
                             onMouseDown={(e) => {
                               // Prevent input from losing focus before click is processed
                               e.preventDefault()
@@ -622,7 +622,7 @@ export default function TicketsPage() {
                             }}
                           >
                             <div className="flex items-center gap-2">
-                              <MapPin className="h-4 w-4 text-amber-600 flex-shrink-0" />
+                              <MapPin className="h-4 w-4 text-emerald-600 flex-shrink-0" />
                               <span>{suggestion.label}</span>
                             </div>
                           </div>
@@ -634,7 +634,7 @@ export default function TicketsPage() {
                   <Button
                     onClick={handleSearch}
                     disabled={loading || !searchQuery.trim()}
-                    className="w-full mt-3 bg-amber-700 hover:bg-amber-800 text-white"
+                    className="w-full mt-3 bg-emerald-700 hover:bg-emerald-800 text-white"
                   >
                     {loading ? (
                       <>
@@ -678,20 +678,20 @@ export default function TicketsPage() {
                       className="space-y-6"
                     >
                       <Tabs defaultValue="details" className="w-full">
-                        <TabsList className="mb-4 bg-amber-50 border border-amber-100">
+                        <TabsList className="mb-4 bg-emerald-50 border border-emerald-100">
                           <TabsTrigger value="details">Details & Map</TabsTrigger>
                           <TabsTrigger value="experience">Experience</TabsTrigger>
                           <TabsTrigger value="insights">Visitor Insights</TabsTrigger>
                         </TabsList>
                         <TabsContent value="details" className="space-y-4">
-                          <div className="bg-white rounded-lg shadow-sm p-6 border border-amber-100">
-                            <h3 className="text-xl font-semibold mb-4 flex items-center gap-2 text-amber-900">
-                              <MapPin className="h-5 w-5 text-amber-600" />
+                          <div className="bg-white rounded-lg shadow-sm p-6 border border-emerald-100">
+                            <h3 className="text-xl font-semibold mb-4 flex items-center gap-2 text-emerald-900">
+                              <MapPin className="h-5 w-5 text-emerald-600" />
                               {searchResult.name}
                             </h3>
 
                             {searchResult.location && (
-                              <div className="mt-4 rounded-md overflow-hidden border border-amber-200">
+                              <div className="mt-4 rounded-md overflow-hidden border border-emerald-200">
                                 <motion.div
                                   initial={{ opacity: 0, scale: 1.05 }}
                                   animate={{ opacity: 1, scale: 1 }}
@@ -712,34 +712,34 @@ export default function TicketsPage() {
                             )}
 
                             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
-                              <div className="bg-white p-4 rounded-lg border border-amber-100 shadow-sm">
+                              <div className="bg-white p-4 rounded-lg border border-emerald-100 shadow-sm">
                                 <div className="text-sm text-stone-500 mb-1">Crowd Density</div>
                                 <Badge variant="outline" className={getCrowdDensityBadgeClass(searchResult.crowd_density)}>
                                   {searchResult.crowd_density}
                                 </Badge>
                               </div>
 
-                              <div className="bg-white p-4 rounded-lg border border-amber-100 shadow-sm">
+                              <div className="bg-white p-4 rounded-lg border border-emerald-100 shadow-sm">
                                 <div className="text-sm text-stone-500 mb-1">Dynamic Price</div>
-                                <div className="text-lg font-semibold text-amber-700">
+                                <div className="text-lg font-semibold text-emerald-700">
                                   ₹{searchResult.dynamic_price.toFixed(2)}
                                 </div>
                               </div>
 
                               {(searchResult.route_info || routeInfo) && (
                                 <>
-                                  <div className="bg-white p-4 rounded-lg border border-amber-100 shadow-sm">
+                                  <div className="bg-white p-4 rounded-lg border border-emerald-100 shadow-sm">
                                     <div className="text-sm text-stone-500 mb-1">Distance</div>
-                                    <div className="flex items-center gap-1 font-medium text-amber-900">
-                                      <Navigation className="h-4 w-4 text-amber-600" />
+                                    <div className="flex items-center gap-1 font-medium text-emerald-900">
+                                      <Navigation className="h-4 w-4 text-emerald-600" />
                                       <span>{searchResult.route_info?.distance.text || routeInfo?.distance.text}</span>
                                     </div>
                                   </div>
 
-                                  <div className="bg-white p-4 rounded-lg border border-amber-100 shadow-sm">
+                                  <div className="bg-white p-4 rounded-lg border border-emerald-100 shadow-sm">
                                     <div className="text-sm text-stone-500 mb-1">Travel Time</div>
-                                    <div className="flex items-center gap-1 font-medium text-amber-900">
-                                      <Clock className="h-4 w-4 text-amber-600" />
+                                    <div className="flex items-center gap-1 font-medium text-emerald-900">
+                                      <Clock className="h-4 w-4 text-emerald-600" />
                                       <span>{searchResult.route_info?.duration.text || routeInfo?.duration.text}</span>
                                     </div>
                                   </div>
@@ -749,7 +749,7 @@ export default function TicketsPage() {
 
                             <div className="mt-6">
                               <div className="text-sm text-stone-500 mb-2">Expert Recommendation</div>
-                              <div className="bg-amber-50 border border-amber-100 rounded-md p-4 text-amber-800">
+                              <div className="bg-emerald-50 border border-emerald-100 rounded-md p-4 text-emerald-800">
                                 {searchResult.recommendation}
                               </div>
                             </div>
@@ -760,7 +760,7 @@ export default function TicketsPage() {
                                   href={`https://www.google.com/maps/dir/?api=1&origin=${userLocation.lat},${userLocation.lon}&destination=${searchResult.location.latitude},${searchResult.location.longitude}&travelmode=driving`}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center bg-amber-700 hover:bg-amber-800 text-white px-4 py-2 rounded-md transition-colors"
+                                  className="inline-flex items-center bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-md transition-colors"
                                 >
                                   <Navigation className="h-4 w-4 mr-2" /> Get Directions
                                 </a>
@@ -769,8 +769,8 @@ export default function TicketsPage() {
 
                             {/* Cross-links to other features - Enhanced with badges showing benefits */}
                             <div className="mt-8 space-y-3">
-                              <h4 className="font-medium text-amber-900 flex items-center gap-2">
-                                <Zap className="h-4 w-4 text-amber-600" />
+                              <h4 className="font-medium text-emerald-900 flex items-center gap-2">
+                                <Zap className="h-4 w-4 text-emerald-600" />
                                 Continue Your Journey
                               </h4>
                               <div className="flex flex-wrap gap-3">
@@ -778,7 +778,7 @@ export default function TicketsPage() {
                                   <Button
                                     variant="outline"
                                     size="sm"
-                                    className="border-amber-200 text-amber-700 hover:bg-amber-50"
+                                    className="border-emerald-200 text-emerald-700 hover:bg-emerald-50"
                                   >
                                     <MessageCircle className="h-4 w-4 mr-1" />
                                     Ask AI Guide
@@ -789,7 +789,7 @@ export default function TicketsPage() {
                                   <Button
                                     variant="outline"
                                     size="sm"
-                                    className="border-amber-200 text-amber-700 hover:bg-amber-50"
+                                    className="border-emerald-200 text-emerald-700 hover:bg-emerald-50"
                                   >
                                     <Shield className="h-4 w-4 mr-1" />
                                     Safety Info
@@ -800,7 +800,7 @@ export default function TicketsPage() {
                                   <Button
                                     variant="outline"
                                     size="sm"
-                                    className="border-amber-200 text-amber-700 hover:bg-amber-50"
+                                    className="border-emerald-200 text-emerald-700 hover:bg-emerald-50"
                                   >
                                     <CameraIcon className="h-4 w-4 mr-1" />
                                     Upload Memory
@@ -811,7 +811,7 @@ export default function TicketsPage() {
                                   <Button
                                     variant="outline"
                                     size="sm"
-                                    className="border-amber-200 text-amber-700 hover:bg-amber-50"
+                                    className="border-emerald-200 text-emerald-700 hover:bg-emerald-50"
                                   >
                                     <Lightbulb className="h-4 w-4 mr-1" />
                                     AR Guide
@@ -824,9 +824,9 @@ export default function TicketsPage() {
                         </TabsContent>
                         
                         <TabsContent value="experience" className="space-y-4">
-                          <div className="bg-white rounded-lg shadow-sm p-6 border border-amber-100">
-                            <h4 className="font-semibold mb-4 flex items-center gap-2 text-amber-900">
-                              <Camera className="h-5 w-5 text-amber-600" />
+                          <div className="bg-white rounded-lg shadow-sm p-6 border border-emerald-100">
+                            <h4 className="font-semibold mb-4 flex items-center gap-2 text-emerald-900">
+                              <Camera className="h-5 w-5 text-emerald-600" />
                               Experience in VR
                             </h4>
                             
@@ -835,10 +835,10 @@ export default function TicketsPage() {
                                 {searchResult.vr_videos.map((video, index) => (
                                   <div
                                     key={index}
-                                    className="border border-amber-200 rounded-md overflow-hidden shadow-sm"
+                                    className="border border-emerald-200 rounded-md overflow-hidden shadow-sm"
                                   >
-                                    <div className="bg-amber-50 p-3 border-b border-amber-200">
-                                      <h5 className="font-medium text-amber-900">{video.title}</h5>
+                                    <div className="bg-emerald-50 p-3 border-b border-emerald-200">
+                                      <h5 className="font-medium text-emerald-900">{video.title}</h5>
                                     </div>
                                     <div style={{ height: "400px" }}>
                                       <iframe
@@ -854,9 +854,9 @@ export default function TicketsPage() {
                                 ))}
                               </div>
                             ) : (
-                              <div className="text-center p-8 bg-amber-50 rounded-lg border border-amber-200">
-                                <p className="text-amber-700">No VR experiences available for this location yet.</p>
-                                <Button className="mt-4 bg-amber-600 hover:bg-amber-700">
+                              <div className="text-center p-8 bg-emerald-50 rounded-lg border border-emerald-200">
+                                <p className="text-emerald-700">No VR experiences available for this location yet.</p>
+                                <Button className="mt-4 bg-emerald-600 hover:bg-emerald-700">
                                   <Camera className="h-4 w-4 mr-2" />
                                   Upload Your Own VR Experience
                                 </Button>
@@ -864,10 +864,10 @@ export default function TicketsPage() {
                             )}
                             
                             {/* User memories integration */}
-                            <div className="mt-8 border-t border-amber-100 pt-6">
+                            <div className="mt-8 border-t border-emerald-100 pt-6">
                               <div className="flex justify-between items-center mb-4">
-                                <h4 className="font-semibold text-amber-900 flex items-center gap-2">
-                                  <BookOpen className="h-5 w-5 text-amber-600" />
+                                <h4 className="font-semibold text-emerald-900 flex items-center gap-2">
+                                  <BookOpen className="h-5 w-5 text-emerald-600" />
                                   Community Memories
                                 </h4>
                                 <Link href={`/memory?place=${encodeURIComponent(searchResult.name)}`}>
@@ -877,12 +877,12 @@ export default function TicketsPage() {
                               
                               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                 {/* This would show actual user memories for this location */}
-                                <div className="aspect-square bg-amber-50 rounded-md flex items-center justify-center border border-amber-200">
+                                <div className="aspect-square bg-emerald-50 rounded-md flex items-center justify-center border border-emerald-200">
                                   <div className="text-center p-4">
-                                    <CameraIcon className="h-8 w-8 text-amber-400 mx-auto mb-2" />
-                                    <p className="text-sm text-amber-700">Share your experience at this location</p>
+                                    <CameraIcon className="h-8 w-8 text-emerald-400 mx-auto mb-2" />
+                                    <p className="text-sm text-emerald-700">Share your experience at this location</p>
                                     <Link href={`/memory?place=${encodeURIComponent(searchResult.name)}`}>
-                                      <Button size="sm" className="mt-2 bg-amber-600 hover:bg-amber-700">
+                                      <Button size="sm" className="mt-2 bg-emerald-600 hover:bg-emerald-700">
                                         Upload Memory
                                       </Button>
                                     </Link>
@@ -894,25 +894,25 @@ export default function TicketsPage() {
                         </TabsContent>
                         
                         <TabsContent value="insights" className="space-y-4">
-                          <div className="bg-white rounded-lg shadow-sm p-6 border border-amber-100">
-                            <h4 className="font-semibold mb-4 flex items-center gap-2 text-amber-900">
-                              <Calendar className="h-5 w-5 text-amber-600" />
+                          <div className="bg-white rounded-lg shadow-sm p-6 border border-emerald-100">
+                            <h4 className="font-semibold mb-4 flex items-center gap-2 text-emerald-900">
+                              <Calendar className="h-5 w-5 text-emerald-600" />
                               Best Time to Visit
                             </h4>
                             
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                              <div className="bg-amber-50 p-4 rounded-lg border border-amber-100">
-                                <h5 className="text-sm font-medium text-amber-800 mb-2">Peak Season</h5>
+                              <div className="bg-emerald-50 p-4 rounded-lg border border-emerald-100">
+                                <h5 className="text-sm font-medium text-emerald-800 mb-2">Peak Season</h5>
                                 <p className="text-stone-600">October - March</p>
                                 <Badge className="mt-2 bg-red-100 text-red-700 border-none">High Crowd</Badge>
                               </div>
-                              <div className="bg-amber-50 p-4 rounded-lg border border-amber-100">
-                                <h5 className="text-sm font-medium text-amber-800 mb-2">Optimal Visit</h5>
+                              <div className="bg-emerald-50 p-4 rounded-lg border border-emerald-100">
+                                <h5 className="text-sm font-medium text-emerald-800 mb-2">Optimal Visit</h5>
                                 <p className="text-stone-600">January - February</p>
-                                <Badge className="mt-2 bg-amber-100 text-amber-700 border-none">Medium Crowd</Badge>
+                                <Badge className="mt-2 bg-emerald-100 text-emerald-700 border-none">Medium Crowd</Badge>
                               </div>
-                              <div className="bg-amber-50 p-4 rounded-lg border border-amber-100">
-                                <h5 className="text-sm font-medium text-amber-800 mb-2">Off Season</h5>
+                              <div className="bg-emerald-50 p-4 rounded-lg border border-emerald-100">
+                                <h5 className="text-sm font-medium text-emerald-800 mb-2">Off Season</h5>
                                 <p className="text-stone-600">June - September</p>
                                 <Badge className="mt-2 bg-green-100 text-green-700 border-none">Low Crowd</Badge>
                               </div>
@@ -920,25 +920,25 @@ export default function TicketsPage() {
                             
                             {/* Live crowd intelligence */}
                             {crowdInsights && (
-                              <div className="mt-6 border-t border-amber-100 pt-6">
+                              <div className="mt-6 border-t border-emerald-100 pt-6">
                                 <div className="flex justify-between items-center mb-4">
-                                  <h4 className="font-semibold text-amber-900 flex items-center gap-2">
-                                    <Zap className="h-5 w-5 text-amber-600" />
+                                  <h4 className="font-semibold text-emerald-900 flex items-center gap-2">
+                                    <Zap className="h-5 w-5 text-emerald-600" />
                                     Live Visitor Insights
                                   </h4>
-                                  <Badge className="bg-blue-100 text-blue-700 border-none">
+                                  <Badge className="bg-teal-100 text-teal-700 border-none">
                                     Live Data
                                   </Badge>
                                 </div>
                                 
-                                <div className="bg-blue-50 p-4 rounded-lg border border-blue-100 mb-4">
+                                <div className="bg-teal-50 p-4 rounded-lg border border-teal-100 mb-4">
                                   <div className="flex justify-between items-center">
                                     <div>
-                                      <h5 className="text-sm font-medium text-blue-800">Current Crowd</h5>
+                                      <h5 className="text-sm font-medium text-teal-800">Current Crowd</h5>
                                       <div className="flex items-center mt-1">
                                         <Badge className={`
                                           ${crowdInsights.status === 'low' ? 'bg-green-100 text-green-700' : 
-                                            crowdInsights.status === 'medium' ? 'bg-amber-100 text-amber-700' : 
+                                            crowdInsights.status === 'medium' ? 'bg-emerald-100 text-emerald-700' : 
                                             'bg-red-100 text-red-700'} 
                                           border-none mr-2`}
                                         >
@@ -962,14 +962,14 @@ export default function TicketsPage() {
                                 {/* Related safety alerts if any */}
                                 {crowdInsights.top_incidents && crowdInsights.top_incidents.length > 0 && (
                                   <div className="mt-4">
-                                    <h5 className="text-sm font-medium text-amber-800 mb-2">Active Alerts</h5>
+                                    <h5 className="text-sm font-medium text-emerald-800 mb-2">Active Alerts</h5>
                                     <div className="space-y-2">
                                       {crowdInsights.top_incidents.map((incident:any, i:any) => (
-                                        <Alert key={i} className="bg-amber-50 border-amber-200">
-                                          <AlertTitle className="text-amber-800 text-sm font-medium">
+                                        <Alert key={i} className="bg-emerald-50 border-emerald-200">
+                                          <AlertTitle className="text-emerald-800 text-sm font-medium">
                                             {incident.description}
                                           </AlertTitle>
-                                          <AlertDescription className="text-amber-700 text-xs">
+                                          <AlertDescription className="text-emerald-700 text-xs">
                                             {incident.fullDesc?.substring(0, 100) || "No additional details"}
                                           </AlertDescription>
                                         </Alert>
@@ -982,16 +982,16 @@ export default function TicketsPage() {
                             
                             {/* Related attractions nearby */}
                             {relatedAttractions.length > 0 && (
-                              <div className="mt-6 border-t border-amber-100 pt-6">
-                                <h4 className="font-semibold text-amber-900 mb-4 flex items-center gap-2">
-                                  <MapPin className="h-5 w-5 text-amber-600" />
+                              <div className="mt-6 border-t border-emerald-100 pt-6">
+                                <h4 className="font-semibold text-emerald-900 mb-4 flex items-center gap-2">
+                                  <MapPin className="h-5 w-5 text-emerald-600" />
                                   Nearby Attractions
                                 </h4>
                                 
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                   {relatedAttractions.map((attraction, i) => (
-                                    <div key={i} className="bg-white p-4 rounded-lg border border-amber-100 shadow-sm">
-                                      <h5 className="font-medium text-amber-900 mb-1">{attraction.name}</h5>
+                                    <div key={i} className="bg-white p-4 rounded-lg border border-emerald-100 shadow-sm">
+                                      <h5 className="font-medium text-emerald-900 mb-1">{attraction.name}</h5>
                                       <div className="text-xs text-stone-500 mb-2">{attraction.categories.join(', ')}</div>
                                       <Button 
                                         variant="outline" 
@@ -1013,9 +1013,9 @@ export default function TicketsPage() {
                         </TabsContent>
                       </Tabs>
 
-                      <div className="bg-white rounded-lg shadow-sm p-6 border border-amber-100">
-                        <h4 className="font-semibold mb-4 flex items-center gap-2 text-amber-900">
-                          <Ticket className="h-5 w-5 text-amber-600" />
+                      <div className="bg-white rounded-lg shadow-sm p-6 border border-emerald-100">
+                        <h4 className="font-semibold mb-4 flex items-center gap-2 text-emerald-900">
+                          <Ticket className="h-5 w-5 text-emerald-600" />
                           Book Your Ticket
                         </h4>
                         <div className="space-y-4">
@@ -1028,14 +1028,14 @@ export default function TicketsPage() {
                               placeholder="Enter your name"
                               value={userName}
                               onChange={(e) => setUserName(e.target.value)}
-                              className="border-amber-200 focus-visible:ring-amber-500"
+                              className="border-emerald-200 focus-visible:ring-emerald-500"
                             />
                           </div>
 
                           <Button
                             onClick={handleBookTicket}
                             disabled={loading || !userName.trim() || bookingComplete}
-                            className="w-full bg-amber-700 hover:bg-amber-800 text-white"
+                            className="w-full bg-emerald-700 hover:bg-emerald-800 text-white"
                           >
                             {loading ? (
                               <>
@@ -1078,7 +1078,7 @@ export default function TicketsPage() {
                                 </div>
                                 <div className="flex flex-col md:flex-row md:justify-between items-start md:items-center gap-3">
                                   <p className="text-sm">
-                                    QR ticket has been downloaded. Continue your journey with HeritEdge:
+                                    QR ticket has been downloaded. Continue your journey with GreenTrail:
                                   </p>
                                   <div className="flex space-x-2">
                                     <Link href="/memory">
@@ -1106,9 +1106,9 @@ export default function TicketsPage() {
               </motion.div>
             </CardContent>
 
-            <CardFooter className="border-t border-amber-100 p-4 text-sm text-stone-500 flex items-center justify-between">
+            <CardFooter className="border-t border-emerald-100 p-4 text-sm text-stone-500 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Star className="h-4 w-4 text-amber-500" />
+                <Star className="h-4 w-4 text-emerald-500" />
                 <span>Dynamic pricing based on real-time crowd density data. Prices may vary.</span>
               </div>
             </CardFooter>
@@ -1117,13 +1117,13 @@ export default function TicketsPage() {
       </div>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-amber-200 py-6 mt-12">
+      <footer className="bg-white border-t border-emerald-200 py-6 mt-12">
         <div className="container mx-auto px-4 text-center">
           <div className="flex items-center justify-center mb-4">
-            <Globe className="h-5 w-5 text-amber-700 mr-2" />
-            <span className="text-lg font-semibold text-stone-800">HeritEdge</span>
+            <Globe className="h-5 w-5 text-emerald-700 mr-2" />
+            <span className="text-lg font-semibold text-stone-800">GreenTrail</span>
           </div>
-          <p className="text-stone-600 text-sm">© {new Date().getFullYear()} HeritEdge. All rights reserved.</p>
+          <p className="text-stone-600 text-sm">© {new Date().getFullYear()} GreenTrail. All rights reserved.</p>
         </div>
       </footer>
     </div>

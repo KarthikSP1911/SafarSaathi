@@ -50,7 +50,7 @@ Set "destination" to the place the question is about, or the preferred destinati
     json: true,
     temperature: 0.7,
     system:
-      "You are HeritEdge, a friendly travel planner focused on heritage. Match recommendations to the stated budget, " +
+      "You are GreenTrail, a friendly travel planner focused on heritage. Match recommendations to the stated budget, " +
       "suggest budget options under 20000 and premium experiences over 50000, emphasise cultural heritage for Indian " +
       "destinations, and answer in the user's language.",
   });

@@ -1,5 +1,5 @@
 /**
- * API Service for CBC D-02 Frontend
+ * API Service for GreenTrail Frontend
  * Handles all backend API communications with optimized search endpoints
  */
 

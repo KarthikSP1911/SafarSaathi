@@ -101,12 +101,12 @@ export function DestinationCard({
 
           <div className="flex flex-wrap gap-2 mt-3">
             {price !== undefined && (
-              <Badge variant="outline" className="bg-white border-blue-200 text-blue-700">
+              <Badge variant="outline" className="bg-white border-teal-200 text-teal-700">
                 {currency} {price}
               </Badge>
             )}
             {timeToVisit && (
-              <Badge variant="outline" className="bg-white border-purple-200 text-purple-700">
+              <Badge variant="outline" className="bg-white border-green-200 text-green-700">
                 <Clock className="h-3 w-3 mr-1" />
                 {timeToVisit}
               </Badge>

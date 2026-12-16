@@ -91,7 +91,7 @@ export default function APITestPage() {
   return (
     <div className="container mx-auto p-6 space-y-6">
       <div className="text-center space-y-2">
-        <h1 className="text-3xl font-bold">CBC D-02 API Test Dashboard</h1>
+        <h1 className="text-3xl font-bold">GreenTrail API Test Dashboard</h1>
         <p className="text-gray-600">Testing the new optimized search and recommendation endpoints</p>
       </div>
 
@@ -210,17 +210,17 @@ export default function APITestPage() {
         <CardContent>
           {performanceStats ? (
             <div className="grid grid-cols-2 gap-4">
-              <div className="text-center p-3 bg-blue-50 rounded">
-                <div className="text-2xl font-bold text-blue-600">
+              <div className="text-center p-3 bg-teal-50 rounded">
+                <div className="text-2xl font-bold text-teal-600">
                   {performanceStats.performance_stats.total_places}
                 </div>
-                <div className="text-sm text-blue-800">Total Places</div>
+                <div className="text-sm text-teal-800">Total Places</div>
               </div>
-              <div className="text-center p-3 bg-purple-50 rounded">
-                <div className="text-2xl font-bold text-purple-600">
+              <div className="text-center p-3 bg-green-50 rounded">
+                <div className="text-2xl font-bold text-green-600">
                   {performanceStats.performance_stats.recommendation_users}
                 </div>
-                <div className="text-sm text-purple-800">Active Users</div>
+                <div className="text-sm text-green-800">Active Users</div>
               </div>
             </div>
           ) : (

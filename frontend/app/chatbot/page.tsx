@@ -163,7 +163,7 @@ export default function ChatbotPage() {
               id: "welcome",
               role: "assistant",
               content:
-                "Welcome to HeritEdge Travel Assistant! I'm here to help you plan your perfect trip. How can I assist you today?",
+                "Welcome to GreenTrail Travel Assistant! I'm here to help you plan your perfect trip. How can I assist you today?",
             },
             ...prev,
           ],
@@ -233,53 +233,53 @@ export default function ChatbotPage() {
 
   if (!userProfile) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-gradient-to-b from-stone-50 to-amber-50">
-        <Loader2 className="h-8 w-8 animate-spin text-amber-600" />
+      <div className="flex items-center justify-center min-h-screen bg-gradient-to-b from-stone-50 to-emerald-50">
+        <Loader2 className="h-8 w-8 animate-spin text-emerald-600" />
       </div>
     )
   }
 
   return (
     <>
-      <div className="min-h-screen bg-gradient-to-b from-stone-50 to-amber-50">
+      <div className="min-h-screen bg-gradient-to-b from-stone-50 to-emerald-50">
         {/* Header */}
-        <header className="bg-white/80 backdrop-blur-sm border-b border-amber-100 sticky top-0 z-10">
+        <header className="bg-white/80 backdrop-blur-sm border-b border-emerald-100 sticky top-0 z-10">
           <div className="container mx-auto px-4 py-3 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Globe className="h-6 w-6 text-amber-700" />
-              <Link href="/" className="font-semibold text-amber-900">
-                HeritEdge
+              <Globe className="h-6 w-6 text-emerald-700" />
+              <Link href="/" className="font-semibold text-emerald-900">
+                GreenTrail
               </Link>
             </div>
 
             {/* Mobile menu button */}
-            <button className="md:hidden text-amber-800" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+            <button className="md:hidden text-emerald-800" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
               <Menu className="h-6 w-6" />
             </button>
 
             {/* Desktop navigation */}
             <div className="hidden md:flex items-center gap-6">
-              <Link href="/destinations" className="text-amber-800 hover:text-amber-600 text-sm font-medium">
+              <Link href="/destinations" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
                 Destinations
               </Link>
-              <Link href="/experiences" className="text-amber-800 hover:text-amber-600 text-sm font-medium">
+              <Link href="/experiences" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
                 Experiences
               </Link>
-              <Link href="/about" className="text-amber-800 hover:text-amber-600 text-sm font-medium">
+              <Link href="/about" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
                 About
               </Link>
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => router.push("/preferences")}
-                className="text-amber-700 border-amber-200 hover:bg-amber-50"
+                className="text-emerald-700 border-emerald-200 hover:bg-emerald-50"
               >
                 Preferences
               </Button>
               <Button
                 size="sm"
                 onClick={() => router.push("/dashboard")}
-                className="bg-amber-700 hover:bg-amber-800 text-white"
+                className="bg-emerald-700 hover:bg-emerald-800 text-white"
               >
                 Dashboard
               </Button>
@@ -292,26 +292,26 @@ export default function ChatbotPage() {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="md:hidden bg-white border-b border-amber-100 py-3"
+              className="md:hidden bg-white border-b border-emerald-100 py-3"
             >
               <div className="container mx-auto px-4 flex flex-col space-y-3">
                 <Link
                   href="/destinations"
-                  className="text-amber-800 hover:text-amber-600 text-sm font-medium py-2"
+                  className="text-emerald-800 hover:text-emerald-600 text-sm font-medium py-2"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Destinations
                 </Link>
                 <Link
                   href="/experiences"
-                  className="text-amber-800 hover:text-amber-600 text-sm font-medium py-2"
+                  className="text-emerald-800 hover:text-emerald-600 text-sm font-medium py-2"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Experiences
                 </Link>
                 <Link
                   href="/about"
-                  className="text-amber-800 hover:text-amber-600 text-sm font-medium py-2"
+                  className="text-emerald-800 hover:text-emerald-600 text-sm font-medium py-2"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   About
@@ -324,7 +324,7 @@ export default function ChatbotPage() {
                       router.push("/preferences")
                       setMobileMenuOpen(false)
                     }}
-                    className="text-amber-700 border-amber-200 hover:bg-amber-50 flex-1"
+                    className="text-emerald-700 border-emerald-200 hover:bg-emerald-50 flex-1"
                   >
                     Preferences
                   </Button>
@@ -334,7 +334,7 @@ export default function ChatbotPage() {
                       router.push("/dashboard")
                       setMobileMenuOpen(false)
                     }}
-                    className="bg-amber-700 hover:bg-amber-800 text-white flex-1"
+                    className="bg-emerald-700 hover:bg-emerald-800 text-white flex-1"
                   >
                     Dashboard
                   </Button>
@@ -351,46 +351,46 @@ export default function ChatbotPage() {
             transition={{ duration: 0.5 }}
             className="max-w-4xl mx-auto"
           >
-            <Card className="shadow-lg overflow-hidden border border-amber-200 bg-white">
-              <CardHeader className="bg-amber-50 border-b border-amber-100">
-                <CardTitle className="flex items-center gap-2 text-amber-800">
-                  <Landmark className="h-5 w-5 text-amber-700" />
-                  HeritEdge Travel Assistant
+            <Card className="shadow-lg overflow-hidden border border-emerald-200 bg-white">
+              <CardHeader className="bg-emerald-50 border-b border-emerald-100">
+                <CardTitle className="flex items-center gap-2 text-emerald-800">
+                  <Landmark className="h-5 w-5 text-emerald-700" />
+                  GreenTrail Travel Assistant
                 </CardTitle>
               </CardHeader>
 
               <Tabs defaultValue="chat">
                 <div className="px-4 pt-4">
-                  <TabsList className="grid w-full grid-cols-5 bg-amber-50/50 border border-amber-100">
+                  <TabsList className="grid w-full grid-cols-5 bg-emerald-50/50 border border-emerald-100">
                     <TabsTrigger
                       value="chat"
-                      className="data-[state=active]:bg-amber-100 data-[state=active]:text-amber-900"
+                      className="data-[state=active]:bg-emerald-100 data-[state=active]:text-emerald-900"
                     >
                       Chat
                     </TabsTrigger>
                     <TabsTrigger
                       value="profile"
-                      className="data-[state=active]:bg-amber-100 data-[state=active]:text-amber-900"
+                      className="data-[state=active]:bg-emerald-100 data-[state=active]:text-emerald-900"
                     >
                       Your Profile
                     </TabsTrigger>
                     <TabsTrigger
                       value="tickets"
-                      className="data-[state=active]:bg-amber-100 data-[state=active]:text-amber-900"
+                      className="data-[state=active]:bg-emerald-100 data-[state=active]:text-emerald-900"
                     >
                       <Ticket className="h-4 w-4 mr-2" />
                       Tickets
                     </TabsTrigger>
                     <TabsTrigger
                       value="memories"
-                      className="data-[state=active]:bg-amber-100 data-[state=active]:text-amber-900"
+                      className="data-[state=active]:bg-emerald-100 data-[state=active]:text-emerald-900"
                     >
                       <Camera className="h-4 w-4 mr-2" />
                       Memories
                     </TabsTrigger>
                     <TabsTrigger
                       value="safety"
-                      className="data-[state=active]:bg-amber-100 data-[state=active]:text-amber-900"
+                      className="data-[state=active]:bg-emerald-100 data-[state=active]:text-emerald-900"
                     >
                       <Shield className="h-4 w-4 mr-2" />
                       Safety
@@ -410,8 +410,8 @@ export default function ChatbotPage() {
                           <div
                             className={`max-w-[80%] rounded-lg p-4 ${
                               message.role === "user"
-                                ? "bg-amber-600 text-white shadow-sm"
-                                : "bg-amber-50 shadow-sm text-stone-800 border border-amber-200"
+                                ? "bg-emerald-600 text-white shadow-sm"
+                                : "bg-emerald-50 shadow-sm text-stone-800 border border-emerald-200"
                             }`}
                           >
                             <div className="whitespace-pre-wrap">{message.content}</div>
@@ -419,7 +419,7 @@ export default function ChatbotPage() {
                             {message.details && Object.values(message.details).some(Boolean) && (
                               <div
                                 className={`mt-4 pt-3 ${
-                                  message.role === "user" ? "border-t border-white/20" : "border-t border-amber-200"
+                                  message.role === "user" ? "border-t border-white/20" : "border-t border-emerald-200"
                                 } space-y-3`}
                               >
                                 {message.details.destination && (
@@ -488,7 +488,7 @@ export default function ChatbotPage() {
                                 {message.details.itinerary && (
                                   <div
                                     className={`mt-2 pt-2 ${
-                                      message.role === "user" ? "border-t border-white/20" : "border-t border-amber-200"
+                                      message.role === "user" ? "border-t border-white/20" : "border-t border-emerald-200"
                                     }`}
                                   >
                                     <div className="flex items-center gap-2 mb-2 text-sm font-medium">
@@ -510,12 +510,12 @@ export default function ChatbotPage() {
                           animate={{ opacity: 1 }}
                           className="flex justify-start mb-4"
                         >
-                          <div className="bg-amber-50 rounded-lg p-4 shadow-sm border border-amber-200 flex items-center gap-2">
+                          <div className="bg-emerald-50 rounded-lg p-4 shadow-sm border border-emerald-200 flex items-center gap-2">
                             <div className="flex space-x-1">
                               <motion.div
                                 animate={{ y: [0, -5, 0] }}
                                 transition={{ duration: 0.5, repeat: Number.POSITIVE_INFINITY, repeatDelay: 0.1 }}
-                                className="h-2 w-2 bg-amber-500 rounded-full"
+                                className="h-2 w-2 bg-emerald-500 rounded-full"
                               />
                               <motion.div
                                 animate={{ y: [0, -5, 0] }}
@@ -525,7 +525,7 @@ export default function ChatbotPage() {
                                   repeatDelay: 0.2,
                                   delay: 0.1,
                                 }}
-                                className="h-2 w-2 bg-amber-500 rounded-full"
+                                className="h-2 w-2 bg-emerald-500 rounded-full"
                               />
                               <motion.div
                                 animate={{ y: [0, -5, 0] }}
@@ -535,10 +535,10 @@ export default function ChatbotPage() {
                                   repeatDelay: 0.3,
                                   delay: 0.2,
                                 }}
-                                className="h-2 w-2 bg-amber-500 rounded-full"
+                                className="h-2 w-2 bg-emerald-500 rounded-full"
                               />
                             </div>
-                            <span className="text-sm text-amber-700">Thinking...</span>
+                            <span className="text-sm text-emerald-700">Thinking...</span>
                           </div>
                         </motion.div>
                       )}
@@ -547,7 +547,7 @@ export default function ChatbotPage() {
                     </motion.div>
                   </CardContent>
 
-                  <CardFooter className="border-t border-amber-100 p-4 bg-amber-50/50">
+                  <CardFooter className="border-t border-emerald-100 p-4 bg-emerald-50/50">
                     <form onSubmit={handleSubmit} className="w-full space-y-4">
                       <div className="flex gap-2">
                         <Input
@@ -556,13 +556,13 @@ export default function ChatbotPage() {
                           onChange={(e) => setInput(e.target.value)}
                           placeholder="Ask about travel destinations, cultural sites, or plan your trip..."
                           disabled={!connected || isProcessing}
-                          className="flex-1 bg-white border-amber-200 text-stone-800 placeholder:text-stone-400 focus-visible:ring-amber-500"
+                          className="flex-1 bg-white border-emerald-200 text-stone-800 placeholder:text-stone-400 focus-visible:ring-emerald-500"
                         />
                         <Button
                           type="button"
                           onClick={() => setVoiceModalOpen(true)}
                           disabled={!connected || isProcessing}
-                          className="bg-amber-100 text-amber-700 hover:bg-amber-200 border border-amber-200"
+                          className="bg-emerald-100 text-emerald-700 hover:bg-emerald-200 border border-emerald-200"
                           title="Voice Input"
                         >
                           <Mic className="h-4 w-4" />
@@ -570,7 +570,7 @@ export default function ChatbotPage() {
                         <Button
                           type="submit"
                           disabled={!connected || isProcessing || !input.trim()}
-                          className="bg-amber-700 text-white hover:bg-amber-800"
+                          className="bg-emerald-700 text-white hover:bg-emerald-800"
                         >
                           {isProcessing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                         </Button>
@@ -587,7 +587,7 @@ export default function ChatbotPage() {
                             )
                           }
                           disabled={!connected || isProcessing}
-                          className="text-xs border-amber-200 text-amber-700 hover:bg-amber-50"
+                          className="text-xs border-emerald-200 text-emerald-700 hover:bg-emerald-50"
                         >
                           Cultural sites
                         </Button>
@@ -601,7 +601,7 @@ export default function ChatbotPage() {
                             )
                           }
                           disabled={!connected || isProcessing}
-                          className="text-xs border-amber-200 text-amber-700 hover:bg-amber-50"
+                          className="text-xs border-emerald-200 text-emerald-700 hover:bg-emerald-50"
                         >
                           3-day itinerary
                         </Button>
@@ -615,7 +615,7 @@ export default function ChatbotPage() {
                             )
                           }
                           disabled={!connected || isProcessing}
-                          className="text-xs border-amber-200 text-amber-700 hover:bg-amber-50"
+                          className="text-xs border-emerald-200 text-emerald-700 hover:bg-emerald-50"
                         >
                           Best time to visit
                         </Button>
@@ -629,7 +629,7 @@ export default function ChatbotPage() {
                             )
                           }
                           disabled={!connected || isProcessing}
-                          className="text-xs border-amber-200 text-amber-700 hover:bg-amber-50"
+                          className="text-xs border-emerald-200 text-emerald-700 hover:bg-emerald-50"
                         >
                           Local customs
                         </Button>
@@ -643,8 +643,8 @@ export default function ChatbotPage() {
                     {userProfile && (
                       <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-6">
                         <motion.div variants={itemVariants} className="flex items-center gap-4">
-                          <div className="h-16 w-16 rounded-full bg-amber-100 flex items-center justify-center border border-amber-200">
-                            <User className="h-8 w-8 text-amber-700" />
+                          <div className="h-16 w-16 rounded-full bg-emerald-100 flex items-center justify-center border border-emerald-200">
+                            <User className="h-8 w-8 text-emerald-700" />
                           </div>
                           <div>
                             <h3 className="text-xl font-semibold text-stone-800">{userProfile.username}</h3>
@@ -654,7 +654,7 @@ export default function ChatbotPage() {
                             </p>
                           </div>
                           <div className="ml-auto">
-                            <Badge variant="outline" className="bg-amber-50 text-amber-700 border-amber-200">
+                            <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-200">
                               {points} points
                             </Badge>
                           </div>
@@ -701,7 +701,7 @@ export default function ChatbotPage() {
                               <Badge
                                 key={index}
                                 variant="secondary"
-                                className="bg-amber-50 text-amber-700 border border-amber-200"
+                                className="bg-emerald-50 text-emerald-700 border border-emerald-200"
                               >
                                 {interest.trim()}
                               </Badge>
@@ -712,7 +712,7 @@ export default function ChatbotPage() {
                         <motion.div variants={itemVariants} className="pt-4">
                           <Button
                             onClick={() => router.push("/preferences")}
-                            className="bg-amber-700 hover:bg-amber-800 text-white"
+                            className="bg-emerald-700 hover:bg-emerald-800 text-white"
                           >
                             Edit Preferences
                           </Button>
@@ -726,15 +726,15 @@ export default function ChatbotPage() {
                   <CardContent className="p-6 text-center">
                     <motion.div variants={containerVariants} initial="hidden" animate="visible" className="space-y-6">
                       <motion.div variants={itemVariants}>
-                        <div className="inline-block p-3 bg-amber-100 rounded-full mb-4 border border-amber-200">
-                          <Ticket className="h-8 w-8 text-amber-700" />
+                        <div className="inline-block p-3 bg-emerald-100 rounded-full mb-4 border border-emerald-200">
+                          <Ticket className="h-8 w-8 text-emerald-700" />
                         </div>
                         <h3 className="text-xl font-semibold mb-2 text-stone-800">Book Attraction Tickets</h3>
                         <p className="text-stone-600 mb-6">
                           Search and book tickets for cultural attractions with dynamic pricing based on crowd density
                         </p>
                         <Link href="/tickets">
-                          <Button className="bg-amber-700 hover:bg-amber-800 text-white">
+                          <Button className="bg-emerald-700 hover:bg-emerald-800 text-white">
                             Go to Ticket Booking
                             <ArrowRight className="ml-2 h-4 w-4" />
                           </Button>
@@ -793,14 +793,14 @@ export default function ChatbotPage() {
         </div>
 
         {/* Footer */}
-        <footer className="bg-white border-t border-amber-200 py-8 mt-12">
+        <footer className="bg-white border-t border-emerald-200 py-8 mt-12">
           <div className="container mx-auto px-4">
             <div className="flex flex-col md:flex-row justify-between items-center">
               <div className="flex items-center mb-4 md:mb-0">
-                <Globe className="h-5 w-5 text-amber-700 mr-2" />
-                <span className="text-lg font-semibold text-stone-800">HeritEdge</span>
+                <Globe className="h-5 w-5 text-emerald-700 mr-2" />
+                <span className="text-lg font-semibold text-stone-800">GreenTrail</span>
               </div>
-              <div className="text-stone-600 text-sm">© {new Date().getFullYear()} HeritEdge. All rights reserved.</div>
+              <div className="text-stone-600 text-sm">© {new Date().getFullYear()} GreenTrail. All rights reserved.</div>
             </div>
           </div>
         </footer>
