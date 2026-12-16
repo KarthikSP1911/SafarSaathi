@@ -132,10 +132,10 @@ export default function HomePage() {
       {/* Header */}
       <header className="bg-white/80 backdrop-blur-sm border-b border-emerald-100 sticky top-0 z-10">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2">
             <Globe className="h-6 w-6 text-emerald-700" />
             <span className="font-semibold text-emerald-900">SafarSaathi</span>
-          </div>
+          </Link>
 
           {/* Mobile menu button */}
           <button className="md:hidden text-emerald-800" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
@@ -432,10 +432,10 @@ export default function HomePage() {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div>
-              <div className="flex items-center mb-4">
+              <Link href="/" className="flex items-center mb-4">
                 <Globe className="h-6 w-6 text-emerald-700 mr-2" />
                 <span className="text-xl font-bold text-stone-800">SafarSaathi</span>
-              </div>
+              </Link>
               <p className="text-stone-600 text-sm mb-4">
                 Discover the world with our AI-powered travel companion that makes every journey unforgettable.
               </p>

@@ -265,12 +265,12 @@ export default function DashboardPage() {
       {/* Header */}
       <header className="bg-white/80 backdrop-blur-sm border-b border-emerald-100 sticky top-0 z-10">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2">
             <Globe className="h-6 w-6 text-emerald-700" />
-            <Link href="/" className="font-semibold text-emerald-900">
+            <span className="font-semibold text-emerald-900">
               SafarSaathi
-            </Link>
-          </div>
+            </span>
+          </Link>
 
           {/* Mobile menu button */}
           <button className="md:hidden text-emerald-800" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
@@ -704,10 +704,10 @@ export default function DashboardPage() {
       <footer className="bg-white border-t border-emerald-200 py-8 mt-12">
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-center">
-            <div className="flex items-center mb-4 md:mb-0">
+            <Link href="/" className="flex items-center mb-4 md:mb-0">
               <Globe className="h-5 w-5 text-emerald-700 mr-2" />
               <span className="text-lg font-semibold text-stone-800">SafarSaathi</span>
-            </div>
+            </Link>
             <div className="text-stone-600 text-sm">© {new Date().getFullYear()} SafarSaathi. All rights reserved.</div>
           </div>
         </div>

@@ -13,7 +13,7 @@ export default function Footer() {
               <div className="h-9 w-9 rounded-full bg-primary flex items-center justify-center text-primary-foreground">
                 <Compass className="h-5 w-5" />
               </div>
-              <span className="font-display text-xl font-bold">Wanderlust</span>
+              <span className="font-display text-xl font-bold">SafarSaathi</span>
             </div>
             <p className="text-muted-foreground">
               Discover amazing destinations around the world. Let us guide you to your next unforgettable adventure.
@@ -94,7 +94,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 pt-6 border-t border-muted/50 text-center text-sm text-muted-foreground">
-          <p>© {new Date().getFullYear()} Wanderlust. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} SafarSaathi. All rights reserved.</p>
         </div>
       </div>
     </footer>
