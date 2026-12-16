@@ -1,41 +1,16 @@
 "use client"
 import { useState, useEffect, useRef } from 'react';
-import io from 'socket.io-client';
-import { Mic, MicOff, Send, Loader2 } from 'lucide-react';
+import { askVoiceGuide, playClips } from '@/lib/audio';
+import { Mic, MicOff, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function Home() {
     const [isRecording, setIsRecording] = useState(false);
     const [messages, setMessages] = useState<{ text: string, isUser: boolean }[]>([]);
     const [status, setStatus] = useState('idle');
-    const socketRef = useRef<any>(null);
     const mediaRecorderRef = useRef<MediaRecorder | null>(null);
     const audioChunksRef = useRef<Blob[]>([]);
     const messagesEndRef = useRef<HTMLDivElement>(null);
-
-    useEffect(() => {
-        socketRef.current = io('http://localhost:5000');
-        socketRef.current.on('connect', () => {
-            console.log('Connected to server');
-            setStatus('connected');
-        });
-        socketRef.current.on('response', (data: { original_text: string, text: string, audio_chunks: string[] }) => {
-            setMessages(prev => [
-                ...prev,
-                { text: data.original_text, isUser: true },
-                { text: data.text, isUser: false }
-            ]);
-            playAudioChunks(data.audio_chunks);
-            setStatus('idle');
-        });
-        socketRef.current.on('error', (error: { message: string }) => {
-            console.error('Error:', error);
-            setStatus('error');
-        });
-        return () => {
-            socketRef.current.disconnect();
-        };
-    }, []);
 
     useEffect(() => {
         scrollToBottom();
@@ -51,7 +26,7 @@ export default function Home() {
             mediaRecorderRef.current = new MediaRecorder(stream);
             mediaRecorderRef.current.ondataavailable = (event) => audioChunksRef.current.push(event.data);
             mediaRecorderRef.current.onstop = () => {
-                const audioBlob = new Blob(audioChunksRef.current, { type: 'audio/wav' });
+                const audioBlob = new Blob(audioChunksRef.current, { type: mediaRecorderRef.current?.mimeType });
                 audioChunksRef.current = [];
                 sendAudio(audioBlob);
                 stream.getTracks().forEach(track => track.stop());
@@ -74,39 +49,20 @@ export default function Home() {
     };
 
     const sendAudio = async (audioBlob: Blob) => {
-        const reader = new FileReader();
-        reader.readAsDataURL(audioBlob);
-        reader.onloadend = () => {
-            const base64Audio = (reader.result as string).split(',')[1];
-            socketRef.current.emit('audio_message', { audio: base64Audio, auto_detect: true });
-        };
-    };
-
-    const playAudioChunks = (audioChunks: string[]) => {
-        if (!audioChunks || audioChunks.length === 0) return;
-        let index = 0;
-        const playNext = () => {
-            if (index >= audioChunks.length) return;
-            const audioData = audioChunks[index];
-            const audioBlob = base64ToBlob(audioData, 'audio/wav');
-            const audioUrl = URL.createObjectURL(audioBlob);
-            const audio = new Audio(audioUrl);
-            audio.onended = () => {
-                index++;
-                playNext();
-            };
-            audio.play();
-        };
-        playNext();
-    };
-
-    const base64ToBlob = (base64: string, mime: string) => {
-        const byteCharacters = atob(base64);
-        const byteNumbers = new Uint8Array(byteCharacters.length);
-        for (let i = 0; i < byteCharacters.length; i++) {
-            byteNumbers[i] = byteCharacters.charCodeAt(i);
+        try {
+            const history = messages.map((m) => ({ role: m.isUser ? 'user' as const : 'assistant' as const, content: m.text }));
+            const reply = await askVoiceGuide(audioBlob, history);
+            setMessages(prev => [
+                ...prev,
+                { text: reply.original_text, isUser: true },
+                { text: reply.text, isUser: false }
+            ]);
+            playClips(reply.audio_chunks);
+            setStatus('idle');
+        } catch (error) {
+            console.error('Error:', error);
+            setStatus('error');
         }
-        return new Blob([byteNumbers], { type: mime });
     };
 
     const getStatusText = () => {

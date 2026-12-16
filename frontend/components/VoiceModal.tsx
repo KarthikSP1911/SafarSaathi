@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect, useRef } from "react"
-import { io, Socket } from "socket.io-client"
+import { askVoiceGuide, playClips } from "@/lib/audio"
 import { motion, AnimatePresence } from "framer-motion"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
@@ -11,186 +11,49 @@ interface Message {
   id: string
   role: "user" | "assistant"
   content: string
-  details?: any
 }
 
 interface VoiceModalProps {
   open: boolean
   onClose: () => void
-  onMessageReceived: (message: string) => void
-  username: string
-  socketInstance?: Socket | null
   addMessageToHistory?: (message: Message) => void
-  userProfile?: any
 }
 
-const VoiceModal: React.FC<VoiceModalProps> = ({ 
-  open, 
-  onClose, 
-  onMessageReceived, 
-  username, 
-  socketInstance,
-  addMessageToHistory,
-  userProfile
-}) => {
+const VoiceModal: React.FC<VoiceModalProps> = ({ open, onClose, addMessageToHistory }) => {
   const [recording, setRecording] = useState(false)
   const [processing, setProcessing] = useState(false)
   const [transcript, setTranscript] = useState("")
   const [response, setResponse] = useState("")
-  const [responseDetails, setResponseDetails] = useState<any>(null)
   const [audioUrl, setAudioUrl] = useState<string | null>(null)
-  const [connected, setConnected] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [language, setLanguage] = useState("en-IN") // Default to English
   const [recordingTime, setRecordingTime] = useState(0)
   const [permissionGranted, setPermissionGranted] = useState<boolean | null>(null)
   const [stoppingRecording, setStoppingRecording] = useState(false) // New state to track stop process
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null)
   const audioChunksRef = useRef<Blob[]>([])
-  const audioRef = useRef<HTMLAudioElement | null>(null)
   const recordingTimerRef = useRef<NodeJS.Timeout | null>(null)
-  const voiceSocketRef = useRef<Socket | null>(null)
+  const historyRef = useRef<Message[]>([])
+  const stopPlaybackRef = useRef<() => void>(() => {})
 
-  // Connect to voice bot server when modal opens
   useEffect(() => {
-    let socket: any = null;
     if (open) {
-      if (socketInstance && socketInstance.connected) {
-        console.log("Using shared socket connection");
-        setConnected(true);
-        setError(null);
-        socket = socketInstance;
-      } else {
-        console.log("Creating dedicated voice connection");
-        const voiceSocket = io(`${process.env.NEXT_PUBLIC_API_URL}`);
-        voiceSocketRef.current = voiceSocket;
-        socket = voiceSocket;
-        
-        voiceSocket.on("connect", () => {
-          console.log("Connected to voice bot server");
-          setConnected(true);
-          setError(null);
-        });
-
-        voiceSocket.on("disconnect", () => {
-          console.log("Disconnected from voice bot server");
-          setConnected(false);
-          if (recording) {
-            stopRecording(true); // Force stop recording if server disconnects
-          }
-        });
-      }
-
-      // Add listeners for voice-specific events
-      if (socket) {
-        socket.on("error", (data:any) => {
-          console.error("Voice bot error:", data);
-          setError(data.message || "An error occurred");
-          setProcessing(false);
-          if (recording) {
-            stopRecording(true);
-          }
-        });
-
-        socket.on("response", (data:any) => {
-          console.log("Voice bot response:", data);
-          setProcessing(false);
-          setTranscript(data.original_text);
-          setResponse(data.text);
-          
-          // Handle structured response fields if present
-          if (data.details) {
-            setResponseDetails(data.details);
-          }
-          
-          // Create audio from base64
-          if (data.audio) {
-            const audioBlob = base64ToBlob(data.audio, "audio/wav");
-            const audioUrl = URL.createObjectURL(audioBlob);
-            setAudioUrl(audioUrl);
-            
-            // Auto-play the response
-            if (audioRef.current) {
-              audioRef.current.src = audioUrl;
-              audioRef.current.play().catch(e => console.error("Audio playback error:", e));
-            }
-          }
-          
-          // Add message to chat history if function provided
-          if (addMessageToHistory) {
-            const botMessage: Message = {
-              id: Date.now().toString(),
-              role: "assistant",
-              content: data.text,
-              details: data.details
-            };
-            addMessageToHistory(botMessage);
-          }
-          
-          // Always notify parent component
-          onMessageReceived(data.original_text);
-        });
-
-        socket.on("detected_language", (data:any) => {
-          console.log("Detected language:", data);
-          setLanguage(data.language);
-        });
-      }
-      
-      // Check microphone permission
-      checkMicrophonePermission();
+      checkMicrophonePermission()
+      return
     }
-
-    // Clean up when component unmounts
-    return () => {
-      if (recording) {
-        stopRecording(true);
-      }
-      
-      if (voiceSocketRef.current) {
-        voiceSocketRef.current.disconnect();
-        voiceSocketRef.current = null;
-      }
-      
-      // Clean up event listeners on socketInstance if it exists
-      if (socketInstance) {
-        socketInstance.off("error");
-        socketInstance.off("response");
-        socketInstance.off("detected_language");
-      }
-
-      const cleanupSocket = socketInstance || voiceSocketRef.current;
-      if (cleanupSocket) {
-        cleanupSocket.off("error");
-        cleanupSocket.off("response");
-        cleanupSocket.off("connect");
-        cleanupSocket.off("disconnect");
-      }
-    };
-  }, [open, socketInstance, onMessageReceived, addMessageToHistory, recording]);
-
-  // Clean up when modal closes
-  useEffect(() => {
-    if (!open) {
-      if (recording) {
-        stopRecording(true);
-      }
-      setTranscript("");
-      setResponse("");
-      setResponseDetails(null);
-      setAudioUrl(null);
-      setError(null);
-      setRecordingTime(0);
-    }
-    
-    return () => {
-      if (recordingTimerRef.current) {
-        clearInterval(recordingTimerRef.current);
-        recordingTimerRef.current = null;
-      }
-    };
-  }, [open, recording]);
+    // Closing discards any recording in progress
+    audioChunksRef.current = []
+    mediaRecorderRef.current?.stream.getTracks().forEach((track) => track.stop())
+    mediaRecorderRef.current = null
+    stopPlaybackRef.current()
+    if (recordingTimerRef.current) clearInterval(recordingTimerRef.current)
+    setRecording(false)
+    setTranscript("")
+    setResponse("")
+    setAudioUrl(null)
+    setError(null)
+    setRecordingTime(0)
+  }, [open])
 
   // Check for microphone permission
   const checkMicrophonePermission = async () => {
@@ -247,7 +110,7 @@ const VoiceModal: React.FC<VoiceModalProps> = ({
         setStoppingRecording(false);
         
         if (audioChunksRef.current.length > 0 && !processing) {
-          const audioBlob = new Blob(audioChunksRef.current, { type: "audio/wav" });
+          const audioBlob = new Blob(audioChunksRef.current, { type: mediaRecorder.mimeType });
           console.log("Created audio blob, size:", audioBlob.size);
           sendAudioToServer(audioBlob);
         } else {
@@ -334,85 +197,35 @@ const VoiceModal: React.FC<VoiceModalProps> = ({
     }
   };
 
-  // Send audio to server
   const sendAudioToServer = async (audioBlob: Blob) => {
-    console.log("Sending audio to server, blob size:", audioBlob.size);
-    
-    const socket = socketInstance || voiceSocketRef.current;
-    if (!socket || !socket.connected) {
-      setError("Not connected to voice bot server");
-      setStoppingRecording(false);
-      return;
-    }
-
+    setProcessing(true)
+    setError(null)
+    stopPlaybackRef.current()
     try {
-      setProcessing(true);
-      console.log("Converting blob to base64...");
-      const base64Audio = await blobToBase64(audioBlob);
-      console.log("Base64 conversion complete, length:", base64Audio.length);
-      
-      // Send audio to server
-      console.log("Emitting audio_message event...");
-      socket.emit("audio_message", {
-        audio: base64Audio,
-        language: language,
-        auto_detect: true,
-        username: username,
-        user_profile: userProfile // Pass user profile for context if available
-      });
-      
-      console.log("Audio sent to server successfully");
+      const reply = await askVoiceGuide(audioBlob, historyRef.current)
+      setTranscript(reply.original_text)
+      setResponse(reply.text)
+      setAudioUrl(reply.audio_chunks[0] ? `data:audio/wav;base64,${reply.audio_chunks[0]}` : null)
+      stopPlaybackRef.current = playClips(reply.audio_chunks)
+
+      const turns: Message[] = [
+        { id: crypto.randomUUID(), role: "user", content: reply.original_text },
+        { id: crypto.randomUUID(), role: "assistant", content: reply.text },
+      ]
+      historyRef.current = [...historyRef.current, ...turns]
+      turns.forEach((turn) => addMessageToHistory?.(turn))
     } catch (err) {
-      console.error("Error sending audio:", err);
-      const errorMessage = err instanceof Error ? err.message : String(err);
-      setError("Failed to send audio to server: " + errorMessage);
-      setProcessing(false);
-      setStoppingRecording(false);
+      setError(err instanceof Error ? err.message : String(err))
+    } finally {
+      setProcessing(false)
     }
-  };
+  }
 
   // Format recording time
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;
     return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-  };
-
-  // Helper to convert blob to base64
-  const blobToBase64 = (blob: Blob): Promise<string> => {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        if (typeof reader.result === "string") {
-          const base64String = reader.result.split(",")[1];
-          resolve(base64String);
-        } else {
-          reject(new Error("Failed to convert blob to base64"));
-        }
-      };
-      reader.onerror = reject;
-      reader.readAsDataURL(blob);
-    });
-  };
-
-  // Helper to convert base64 to blob
-  const base64ToBlob = (base64: string, mimeType: string): Blob => {
-    const byteCharacters = atob(base64);
-    const byteArrays = [];
-    
-    for (let i = 0; i < byteCharacters.length; i += 512) {
-      const slice = byteCharacters.slice(i, i + 512);
-      const byteNumbers = new Array(slice.length);
-      
-      for (let j = 0; j < slice.length; j++) {
-        byteNumbers[j] = slice.charCodeAt(j);
-      }
-      
-      const byteArray = new Uint8Array(byteNumbers);
-      byteArrays.push(byteArray);
-    }
-    
-    return new Blob(byteArrays, { type: mimeType });
   };
 
   return (
@@ -426,7 +239,7 @@ const VoiceModal: React.FC<VoiceModalProps> = ({
           {/* Microphone button */}
           <div className="relative">
             <Button
-              disabled={processing || !connected || permissionGranted === false || stoppingRecording}
+              disabled={processing || permissionGranted === false || stoppingRecording}
               size="lg"
               className={`rounded-full p-8 ${
                 recording 
@@ -482,10 +295,8 @@ const VoiceModal: React.FC<VoiceModalProps> = ({
               </div>
             ) : permissionGranted === false ? (
               "Microphone access denied. Please enable microphone permissions."
-            ) : connected ? (
-              "Click the microphone to start speaking"
             ) : (
-              "Connecting to voice assistant..."
+              "Click the microphone to start speaking"
             )}
           </div>
           
@@ -508,25 +319,10 @@ const VoiceModal: React.FC<VoiceModalProps> = ({
               <p className="text-sm font-medium text-teal-700">Response:</p>
               <p className="text-sm">{response}</p>
               
-              {/* Structured details */}
-              {responseDetails && Object.values(responseDetails).some(Boolean) && (
-                <div className="mt-2 space-y-1 text-xs text-gray-600">
-                  {responseDetails.destination && (
-                    <p>Destination: {responseDetails.destination}</p>
-                  )}
-                  {responseDetails.price_range && (
-                    <p>Price Range: {responseDetails.price_range}</p>
-                  )}
-                  {responseDetails.weather_report && (
-                    <p>Weather: {responseDetails.weather_report}</p>
-                  )}
-                </div>
-              )}
-              
               {/* Audio player */}
               {audioUrl && (
                 <div className="mt-2">
-                  <audio ref={audioRef} controls src={audioUrl} className="w-full h-8" />
+                  <audio controls src={audioUrl} className="w-full h-8" />
                 </div>
               )}
             </div>

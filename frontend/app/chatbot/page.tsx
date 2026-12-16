@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/componen
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { io, type Socket } from "socket.io-client"
+import { apiUrl } from "@/lib/api-client"
 import {
   Loader2,
   MapPin,
@@ -66,8 +66,6 @@ interface UserProfile {
 
 export default function ChatbotPage() {
   const router = useRouter()
-  const [socket, setSocket] = useState<Socket | null>(null)
-  const [connected, setConnected] = useState(false)
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState("")
   const [isProcessing, setIsProcessing] = useState(false)
@@ -76,7 +74,6 @@ export default function ChatbotPage() {
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const [voiceModalOpen, setVoiceModalOpen] = useState(false)
-  const [apiUrl, setApiUrl] = useState<string | null>(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   // Animation variants
@@ -104,24 +101,6 @@ export default function ChatbotPage() {
 
   // Enhanced verification to ensure preferences are set
   useEffect(() => {
-    const url = process.env.NEXT_PUBLIC_API_URL
-    if (!url) {
-      console.error(
-        "FATAL: NEXT_PUBLIC_API_URL is not defined. WebSocket connection cannot be established. Please check your .env.local file and ensure it's correctly set and the Next.js server was restarted.",
-      )
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: "env-error",
-          role: "assistant",
-          content:
-            "Configuration Error: The application is not configured to connect to the server. Please check the console for more details or contact an administrator.",
-        },
-      ])
-      return
-    }
-    setApiUrl(url)
-
     let preferences = null
     let redirectNeeded = false
 
@@ -173,130 +152,30 @@ export default function ChatbotPage() {
     setUserProfile(preferences)
   }, [router])
 
-  // Effect for Socket.IO connection, dependent on apiUrl and userProfile
+  // Greet the user and load their points once preferences are known
   useEffect(() => {
-    if (!apiUrl || !userProfile) {
-      // Don't attempt to connect if API URL or userProfile is not ready
-      return
-    }
-
-    // Connect to Socket.IO server and continue with socket setup
-    const socketInstance = io(apiUrl, {
-      transports: ["websocket", "polling"], // Explicitly define transports, WebSocket preferred
-    })
-
-    socketInstance.on("connect", () => {
-      setConnected(true)
-      // Add welcome message, ensuring it's not duplicated on reconnects
-      // and clears any previous env-error message.
-      setMessages((prevMessages) => {
-        const hasWelcome = prevMessages.some((m) => m.id === "welcome")
-        const filteredMessages = prevMessages.filter((m) => m.id !== "env-error")
-        if (!hasWelcome) {
-          return [
+    if (!userProfile) return
+    setMessages((prev) =>
+      prev.some((m) => m.id === "welcome")
+        ? prev
+        : [
             {
               id: "welcome",
               role: "assistant",
               content:
                 "Welcome to HeritEdge Travel Assistant! I'm here to help you plan your perfect trip. How can I assist you today?",
             },
-            ...filteredMessages,
-          ]
-        }
-        return filteredMessages
-      })
+            ...prev,
+          ],
+    )
+    if (userProfile.username) fetchUserPoints(userProfile.username)
+  }, [userProfile])
 
-      // Send user profile to server
-      // Ensure userProfile and username are valid before emitting and fetching
-      if (userProfile && userProfile.username) {
-        socketInstance.emit("update_profile", userProfile)
-        fetchUserPoints(userProfile.username)
-      }
-    })
-
-    socketInstance.on("profile_updated", (data) => {
-      console.log("Profile updated:", data)
-    })
-
-    socketInstance.on("message_response", (data) => {
-      setIsProcessing(false)
-
-      if (data.status === "success") {
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: Date.now().toString(),
-            role: "assistant",
-            content: data.message,
-            details: data.details,
-          },
-        ])
-      } else {
-        // Handle other statuses or if message is directly in data
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: Date.now().toString(),
-            role: "assistant",
-            content: data.message || "Received an update from the server.",
-          },
-        ])
-      }
-    })
-
-    socketInstance.on("processing", () => {
-      setIsProcessing(true)
-    })
-
-    socketInstance.on("error", (data) => {
-      setIsProcessing(false)
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: Date.now().toString(),
-          role: "assistant",
-          content: `Error: ${data.message}`,
-        },
-      ])
-    })
-
-    socketInstance.on("disconnect", (reason) => {
-      console.log(`Socket disconnected: ${reason}`)
-      setConnected(false)
-      // Optionally, inform the user about the disconnection
-      // setMessages((prev) => [
-      //   ...prev,
-      //   {
-      //     id: `disconnect-${Date.now()}`,
-      //     role: "assistant",
-      //     content: `Connection lost: ${reason}. Attempting to reconnect...`,
-      //   },
-      // ]);
-    })
-
-    socketInstance.on("connect_error", (err) => {
-      console.error(`Socket connection error: ${err.message}`, err)
-      // Optionally, update UI to inform user about connection error
-      // setMessages((prev) => [
-      //   ...prev,
-      //   {
-      //     id: `connect-error-${Date.now()}`,
-      //     role: "assistant",
-      //     content: `Failed to connect: ${err.message}. Please check your connection.`,
-      //   },
-      // ]);
-    })
-
-    setSocket(socketInstance)
-
-    return () => {
-      socketInstance.disconnect()
-    }
-  }, [apiUrl, userProfile, router]) // router dependency kept if fetchUserPoints or other logic needs it
+  const connected = Boolean(userProfile)
 
   const fetchUserPoints = async (username: string) => {
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/users/${username}`)
+      const response = await fetch(apiUrl(`users/${username}`))
       if (response.ok) {
         const userData = await response.json()
         setPoints(userData.points || 0)
@@ -311,49 +190,34 @@ export default function ChatbotPage() {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
   }, [messages])
 
+  const sendMessage = async (content: string) => {
+    setMessages((prev) => [...prev, { id: crypto.randomUUID(), role: "user", content }])
+    setIsProcessing(true)
+    let reply: Pick<Message, "content" | "details">
+    try {
+      const response = await fetch(apiUrl("chatbot"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: content, profile: userProfile }),
+      })
+      const data = await response.json()
+      reply = response.ok ? { content: data.message, details: data.details } : { content: `Error: ${data.error}` }
+    } catch {
+      reply = { content: "Error: could not reach the server." }
+    }
+    setMessages((prev) => [...prev, { id: crypto.randomUUID(), role: "assistant", ...reply }])
+    setIsProcessing(false)
+  }
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-
-    if (!input.trim() || !socket || !connected) return
-
-    // Add user message
-    const userMessage = {
-      id: Date.now().toString(),
-      role: "user" as const,
-      content: input,
-    }
-
-    setMessages((prev) => [...prev, userMessage])
-
-    // Send message to server with profile attached to ensure context is maintained
-    socket.emit("send_message", {
-      message: input,
-      profile: userProfile,
-    })
-
+    if (!input.trim() || !connected || isProcessing) return
+    sendMessage(input)
     setInput("")
-    setIsProcessing(true)
   }
 
   const handleQuickPrompt = (prompt: string) => {
-    if (!socket || !connected) return
-
-    // Add user message
-    const userMessage = {
-      id: Date.now().toString(),
-      role: "user" as const,
-      content: prompt,
-    }
-
-    setMessages((prev) => [...prev, userMessage])
-
-    // Send message to server with profile attached
-    socket.emit("send_message", {
-      message: prompt,
-      profile: userProfile,
-    })
-
-    setIsProcessing(true)
+    if (connected && !isProcessing) sendMessage(prompt)
   }
 
   const focusInput = () => {
@@ -365,23 +229,6 @@ export default function ChatbotPage() {
   // Add a function to add messages directly to the chat history
   const addMessageToHistory = (message: Message) => {
     setMessages((prev) => [...prev, message])
-  }
-
-  // Update the voice message handler to support structured responses
-  const handleVoiceMessage = (message: string) => {
-    if (!message.trim() || !socket || !connected) return
-
-    // No need to add the message here as it will be added by the VoiceModal
-    // through the addMessageToHistory function
-
-    // Send message to server with profile attached
-    socket.emit("send_message", {
-      message: message,
-      profile: userProfile,
-      voice_mode: true, // Flag that this came from voice input
-    })
-
-    setIsProcessing(true)
   }
 
   if (!userProfile) {
@@ -961,11 +808,7 @@ export default function ChatbotPage() {
       <VoiceModal
         open={voiceModalOpen}
         onClose={() => setVoiceModalOpen(false)}
-        onMessageReceived={handleVoiceMessage}
-        username={userProfile?.username || "guest"}
-        socketInstance={socket} // Pass the socket instance for unified message handling
         addMessageToHistory={addMessageToHistory} // Pass function to add messages directly
-        userProfile={userProfile} // Pass user profile for context
       />
     </>
   )
