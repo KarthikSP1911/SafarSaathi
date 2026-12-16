@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import * as flights from "@/app/api/flights/route";
 import * as hotels from "@/app/api/serpapi_hotel_search/route";
-import * as cars from "@/app/api/amadeus_car_rental_search/route";
+import * as cars from "@/app/api/car_rental_search/route";
 import { call } from "./api";
 
 afterEach(() => {
@@ -34,7 +34,7 @@ describe("travel services", () => {
   });
 
   it("labels car rentals as simulated", async () => {
-    const res = await call(cars.GET, "/api/amadeus_car_rental_search?pickup_location=DEL&currency_code=INR");
+    const res = await call(cars.GET, "/api/car_rental_search?pickup_location=DEL&currency_code=INR");
     expect(res.body.note).toContain("simulated");
     expect(res.body.data[0].price.currency).toBe("INR");
   });

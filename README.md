@@ -2,14 +2,13 @@
 
 A travel assistant with destination search and booking, safety reports, carbon footprint tools, group expenses, photo memories, monument recognition, chat and voice.
 
-One Next.js app in [frontend/](frontend/): pages in `app/`, API route handlers in `app/api/`, server code in `lib/`.
+One Next.js app: pages in `app/`, API route handlers in `app/api/`, server code in `lib/`.
 
 ## Run locally
 
 Needs Node.js 24 and Docker.
 
 ```bash
-cd frontend
 npm install
 docker compose up -d
 cp .env.example .env.local
@@ -24,7 +23,7 @@ Open http://localhost:3000. `/api/health` shows the database state and which key
 
 ## Keys
 
-All are server-side and listed in [frontend/.env.example](frontend/.env.example). A missing key only disables its feature, which then returns a 503 naming the variable.
+All are server-side and listed in [.env.example](.env.example). A missing key only disables its feature, which then returns a 503 naming the variable.
 
 | Variable | Feature |
 |---|---|
@@ -52,4 +51,4 @@ npm test
 
 ## Deploy (Vercel)
 
-Set the root directory to `frontend/`, set `DATABASE_URL` to a Neon pooled connection string plus the keys above, and run `npm run db:migrate` once against that database.
+Set `DATABASE_URL` to a Neon pooled connection string plus the keys above, and run `npm run db:migrate` once against that database.

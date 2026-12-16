@@ -655,7 +655,7 @@ export default function ChatbotPage() {
                         <p className="text-stone-600 mb-6">
                           Capture and collect memories from heritage sites to earn points and unlock rewards
                         </p>
-                        <Link href="/memory">
+                        <Link href="/memories">
                           <Button className="bg-lime-700 hover:bg-lime-800 text-white">
                             Go to Memories
                             <ArrowRight className="ml-2 h-4 w-4" />

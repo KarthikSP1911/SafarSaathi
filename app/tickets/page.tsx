@@ -768,7 +768,7 @@ export default function TicketsPage() {
                                     <Badge className="ml-2 bg-green-100 text-green-700 border-none">+5 pts</Badge>
                                   </Button>
                                 </Link>
-                                <Link href={`/memory?place=${encodeURIComponent(searchResult.name)}`}>
+                                <Link href={`/memories?place=${encodeURIComponent(searchResult.name)}`}>
                                   <Button
                                     variant="outline"
                                     size="sm"
@@ -842,7 +842,7 @@ export default function TicketsPage() {
                                   <BookOpen className="h-5 w-5 text-emerald-600" />
                                   Community Memories
                                 </h4>
-                                <Link href={`/memory?place=${encodeURIComponent(searchResult.name)}`}>
+                                <Link href={`/memories?place=${encodeURIComponent(searchResult.name)}`}>
                                   <Button variant="outline" size="sm">View All</Button>
                                 </Link>
                               </div>
@@ -853,7 +853,7 @@ export default function TicketsPage() {
                                   <div className="text-center p-4">
                                     <CameraIcon className="h-8 w-8 text-emerald-400 mx-auto mb-2" />
                                     <p className="text-sm text-emerald-700">Share your experience at this location</p>
-                                    <Link href={`/memory?place=${encodeURIComponent(searchResult.name)}`}>
+                                    <Link href={`/memories?place=${encodeURIComponent(searchResult.name)}`}>
                                       <Button size="sm" className="mt-2 bg-emerald-600 hover:bg-emerald-700">
                                         Upload Memory
                                       </Button>
@@ -1053,7 +1053,7 @@ export default function TicketsPage() {
                                     QR ticket has been downloaded. Continue your journey with SafarSaathi:
                                   </p>
                                   <div className="flex space-x-2">
-                                    <Link href="/memory">
+                                    <Link href="/memories">
                                       <Button size="sm" variant="outline" className="border-green-200 hover:bg-green-100">
                                         <Camera className="h-3 w-3 mr-1" />
                                         Upload Memory

@@ -227,7 +227,7 @@ export default function DashboardPage() {
       icon: <Camera className="h-8 w-8 text-lime-700" />,
       color: "bg-gradient-to-br from-lime-50 to-lime-100 border-lime-200",
       textColor: "text-lime-800",
-      link: "/memory",
+      link: "/memories",
     },
     {
       title: "Crowd Analyzer",
@@ -253,7 +253,7 @@ export default function DashboardPage() {
       icon: <MessageSquare className="h-8 w-8 text-emerald-700" />,
       color: "bg-gradient-to-br from-emerald-50 to-emerald-100 border-emerald-200",
       textColor: "text-emerald-900",
-      link: "/native",
+      link: "/translate",
     }
   ]
 
@@ -506,7 +506,7 @@ export default function DashboardPage() {
                         variant="outline"
                         size="sm"
                         className="w-full border-stone-200 text-stone-700 hover:bg-stone-50"
-                        onClick={() => router.push("/memory")}
+                        onClick={() => router.push("/memories")}
                       >
                         <Camera className="h-4 w-4 mr-2" /> View Memories
                       </Button>

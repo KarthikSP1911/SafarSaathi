@@ -112,7 +112,7 @@ export default function HomePage() {
       icon: <Camera className="h-8 w-8 text-lime-700" />,
       color: "bg-gradient-to-br from-lime-50 to-lime-100 border-lime-200",
       textColor: "text-lime-800",
-      link: "/memory",
+      link: "/memories",
     },
     {
       title: "Travel Passport",

@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
       "/tickets": ["search", "map"],
       "/travel-services": ["experiences"],
       "/chatbot": ["assistant"],
+      "/memories": ["memory"],
+      "/translate": ["native"],
       "/": ["about", "blog", "careers", "contact", "cookies", "privacy", "terms"],
     };
     return Object.entries(targets).flatMap(([destination, names]) =>

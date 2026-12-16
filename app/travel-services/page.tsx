@@ -108,7 +108,7 @@ export default function TravelServices() {
 
   // Car rental search
   const handleCarRentalSearch = carRentalForm.handleSubmit(async (data) => {
-    await fetchData("amadeus_car_rental_search", {
+    await fetchData("car_rental_search", {
       pickup_location: data.pickupLocation,
       drop_off_location: data.dropOffLocation || data.pickupLocation,
       pickup_date: data.pickupDate,
@@ -121,7 +121,7 @@ export default function TravelServices() {
 
   // Transfer search
   const handleTransferSearch = transferForm.handleSubmit(async (data) => {
-    await fetchData("amadeus_transfer_search", {
+    await fetchData("transfer_search", {
       pickup_location: data.pickupLocation,
       drop_off_location: data.dropOffLocation,
       date: data.date,
