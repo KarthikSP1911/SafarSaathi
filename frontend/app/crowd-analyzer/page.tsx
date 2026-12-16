@@ -1,5 +1,6 @@
 "use client"
 
+import { apiUrl } from "@/lib/api-client"
 import { useState } from "react"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -29,7 +30,6 @@ interface CrowdData {
 }
 
 // API base URL - adjust based on environment
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"
 
 export default function CrowdAnalyzer() {
   const [latitude, setLatitude] = useState("")
@@ -72,7 +72,7 @@ export default function CrowdAnalyzer() {
       setError("")
       setMapLoaded(false)
 
-      const response = await fetch(`${API_BASE_URL}/api/check_activity?lat=${latitude}&lon=${longitude}`)
+      const response = await fetch(apiUrl(`check_activity?lat=${latitude}&lon=${longitude}`))
 
       if (!response.ok) {
         throw new Error(`Failed to fetch crowd data: ${response.status} ${response.statusText}`)
@@ -316,6 +316,7 @@ export default function CrowdAnalyzer() {
                     {crowdData.map_url ? (
                       <>
                         <Image
+                          unoptimized
                           src={crowdData.map_url || "/placeholder.svg"}
                           alt="Location Map"
                           fill

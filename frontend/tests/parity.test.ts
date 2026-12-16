@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { calculateEmissions, flightDistanceKm, type Mode } from "@/lib/domain/carbon";
 import { haversineKm, round2 } from "@/lib/domain/geo";
+import { nearbySearch, textSearch } from "@/lib/domain/search";
 import golden from "./fixtures/python-golden.json";
 
 describe("carbon matches the Python service", () => {
@@ -27,5 +28,21 @@ describe("carbon matches the Python service", () => {
     for (const { args, km } of golden.haversine) {
       expect(round2(haversineKm(args[0], args[1], args[2], args[3]))).toBe(km);
     }
+  });
+});
+
+describe("search matches the Python engine", () => {
+  const view = (rows: { name: string; score: number }[]) =>
+    rows.map((r) => `${r.name}:${r.score.toFixed(4)}`).sort();
+
+  it.each(golden.search)("text '$query' (limit $limit)", ({ query, limit, results }) => {
+    const mine = textSearch(query, limit).map((m) => ({ name: m.place.name, score: m.score }));
+    expect(view(mine)).toEqual(view(results));
+  });
+
+  it.each(golden.nearby)("nearby $lat,$lon", ({ lat, lon, radius, results }) => {
+    const mine = nearbySearch(lat, lon, radius, 15);
+    expect(mine.map((m) => m.place.name)).toEqual(results.map((r) => r.name));
+    mine.forEach((m, i) => expect(m.score).toBeCloseTo(results[i].score, 4));
   });
 });

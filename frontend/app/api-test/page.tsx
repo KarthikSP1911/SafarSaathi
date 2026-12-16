@@ -209,30 +209,18 @@ export default function APITestPage() {
         </CardHeader>
         <CardContent>
           {performanceStats ? (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 gap-4">
               <div className="text-center p-3 bg-blue-50 rounded">
                 <div className="text-2xl font-bold text-blue-600">
                   {performanceStats.performance_stats.total_places}
                 </div>
                 <div className="text-sm text-blue-800">Total Places</div>
               </div>
-              <div className="text-center p-3 bg-green-50 rounded">
-                <div className="text-2xl font-bold text-green-600">
-                  {(performanceStats.performance_stats.cache_hit_rate * 100).toFixed(1)}%
-                </div>
-                <div className="text-sm text-green-800">Cache Hit Rate</div>
-              </div>
               <div className="text-center p-3 bg-purple-50 rounded">
                 <div className="text-2xl font-bold text-purple-600">
                   {performanceStats.performance_stats.recommendation_users}
                 </div>
                 <div className="text-sm text-purple-800">Active Users</div>
-              </div>
-              <div className="text-center p-3 bg-orange-50 rounded">
-                <div className="text-2xl font-bold text-orange-600">
-                  {performanceStats.performance_stats.trie_nodes}
-                </div>
-                <div className="text-sm text-orange-800">Index Nodes</div>
               </div>
             </div>
           ) : (

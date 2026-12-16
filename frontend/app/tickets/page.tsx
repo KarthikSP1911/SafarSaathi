@@ -181,7 +181,7 @@ export default function TicketsPage() {
       }
 
       // Example: fetch tickets data
-      const ticketsResponse = await fetch(getApiUrl(`user/${user}/tickets`)).catch(() => null)
+      const ticketsResponse = await fetch(getApiUrl(`users/${user}/tickets`)).catch(() => null)
       if (ticketsResponse?.ok) {
         const ticketsData = await ticketsResponse.json()
         userJourneyData.ticketsBooked = ticketsData.count || 0
@@ -380,7 +380,7 @@ export default function TicketsPage() {
     fetch(getApiUrl(`book`), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ place: searchResult.name, user_name: userName }),
+      body: JSON.stringify({ place: searchResult.name, user_name: userName, user_id: username || undefined }),
     })
       .then((response) => {
         if (!response.ok) throw new Error("Booking failed")

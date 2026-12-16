@@ -31,12 +31,9 @@ export interface Recommendation {
 export interface SearchPerformanceStats {
   optimization_enabled: boolean;
   performance_stats: {
-    cache_hit_rate: number;
-    cache_size: number;
     popular_searches: [string, number][];
     recommendation_users: number;
     total_places: number;
-    trie_nodes: number;
   };
   status: string;
 }
