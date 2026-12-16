@@ -1,12 +1,10 @@
 'use client';
 
+import { apiUrl } from "@/lib/api-client";
 import { useState, useEffect, FormEvent, useRef } from 'react';
 import axios from 'axios';
 import { motion } from 'framer-motion';
 import { Globe, Send, MessageCircle, RefreshCw, ChevronDown, Check } from 'lucide-react';
-
-// API URL
-const API_URL = 'http://localhost:5000/api';
 
 // Types
 interface Message {
@@ -53,7 +51,7 @@ export default function AnonymousChat() {
   
   const fetchLanguages = async () => {
     try {
-      const response = await axios.get(`${API_URL}/supported-languages`);
+      const response = await axios.get(apiUrl(`supported-languages`));
       if (response.data.success) {
         setLanguages(response.data.languages);
       }
@@ -64,7 +62,7 @@ export default function AnonymousChat() {
   
   const fetchMessages = async () => {
     try {
-      const response = await axios.get(`${API_URL}/messages`);
+      const response = await axios.get(apiUrl(`messages`));
       if (response.data.success) {
         setMessages(response.data.messages);
       }
@@ -82,7 +80,7 @@ export default function AnonymousChat() {
       setIsLoading(true);
       
       const response = await axios.post(
-        `${API_URL}/messages`,
+        apiUrl(`messages`),
         {
           message: newMessage,
           originalLang: 'auto',

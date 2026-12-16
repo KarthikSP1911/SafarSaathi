@@ -2,6 +2,7 @@ import { sql } from "drizzle-orm";
 import { getDb } from "@/lib/db";
 import { optionalEnv } from "@/lib/env";
 import { route } from "@/lib/http";
+import { pinataStatus } from "@/lib/providers/pinata";
 
 export const dynamic = "force-dynamic";
 
@@ -30,6 +31,7 @@ export const GET = route(async () => {
     status: database === "healthy" ? "healthy" : "degraded",
     timestamp: new Date().toISOString(),
     database,
+    pinata: await pinataStatus(),
     configured: Object.fromEntries(KEYS.map((key) => [key, Boolean(optionalEnv(key))])),
   });
 });

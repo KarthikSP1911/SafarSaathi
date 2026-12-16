@@ -1,5 +1,6 @@
 "use client"
 
+import { apiUrl } from "@/lib/api-client"
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { useForm, useFieldArray, Controller } from "react-hook-form"
@@ -25,7 +26,6 @@ import { PlusCircle, Users2, Trash2, Edit3, Loader2, AlertCircle, Eye } from "lu
 import { Separator } from "@/components/ui/separator"
 
 // Base API URL
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api"
 
 // Interfaces
 interface MemberExpense {
@@ -117,7 +117,7 @@ export default function GroupExpensesPage() {
     setLoading(true)
     setError(null)
     try {
-      const response = await axios.get(`${API_BASE_URL}/groups`)
+      const response = await axios.get(apiUrl(`groups`))
       if (response.data.status === "success") {
         setGroups(response.data.data || [])
       } else {
@@ -142,9 +142,9 @@ export default function GroupExpensesPage() {
     setLoading(true)
     setError(null)
     try {
-      const response = await axios.post(`${API_BASE_URL}/groups`, { ...data, leader_id: currentUserLeaderId })
+      const response = await axios.post(apiUrl(`groups`), { ...data, leader_id: currentUserLeaderId })
       if (response.data.status === "success") {
-        setGroups(prev => [...prev, response.data.group_data])
+        setGroups(prev => [...prev, response.data.data])
         setIsCreateGroupOpen(false)
         createGroupForm.reset()
       } else {
@@ -162,7 +162,7 @@ export default function GroupExpensesPage() {
     setLoading(true)
     setError(null)
     try {
-      const response = await axios.post(`${API_BASE_URL}/groups/${selectedGroup.id}/members`, data)
+      const response = await axios.post(apiUrl(`groups/${selectedGroup.id}/members`), data)
       if (response.data.status === "success") {
         // Refresh selected group or update locally
         fetchGroupDetails(selectedGroup.id) // Re-fetch to get updated member list
@@ -183,7 +183,7 @@ export default function GroupExpensesPage() {
     setLoading(true)
     setError(null)
     try {
-      const response = await axios.post(`${API_BASE_URL}/groups/${selectedGroup.id}/expenses`, {
+      const response = await axios.post(apiUrl(`groups/${selectedGroup.id}/expenses`), {
         ...data,
         split_type: "equal", // For now
       })
@@ -205,7 +205,7 @@ export default function GroupExpensesPage() {
     setLoading(true)
     setError(null)
     try {
-      const response = await axios.get(`${API_BASE_URL}/groups/${groupId}/summary`)
+      const response = await axios.get(apiUrl(`groups/${groupId}/summary`))
       if (response.data.status === "success") {
         setSelectedGroup(response.data.data)
         // Update the group in the main list as well
@@ -227,7 +227,7 @@ export default function GroupExpensesPage() {
     setLoading(true);
     setError(null);
     try {
-      const response = await axios.delete(`${API_BASE_URL}/groups/${groupId}`);
+      const response = await axios.delete(apiUrl(`groups/${groupId}`));
       if (response.data.status === "success") {
         setGroups(prev => prev.filter(g => g.id !== groupId));
         if (selectedGroup?.id === groupId) {
@@ -248,7 +248,7 @@ export default function GroupExpensesPage() {
     setLoading(true);
     setError(null);
     try {
-      const response = await axios.delete(`${API_BASE_URL}/groups/${groupId}/members/${memberId}`);
+      const response = await axios.delete(apiUrl(`groups/${groupId}/members/${memberId}`));
       if (response.data.status === "success") {
         fetchGroupDetails(groupId); // Refresh group details
       } else {

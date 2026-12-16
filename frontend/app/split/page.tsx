@@ -1,6 +1,7 @@
 // app/devtracker/page.tsx
 'use client';
 
+import { apiUrl } from "@/lib/api-client";
 import React, { useState, useEffect, FormEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button'; // Assuming you have these
@@ -12,7 +13,6 @@ import { ScrollArea } from "@/components/ui/scroll-area"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { cn } from "@/lib/utils" // Utility for combining class names
 
-const API_BASE_URL = 'http://localhost:5000/api';
 
 // --- TypeScript Interfaces ---
 interface Member {
@@ -98,7 +98,7 @@ export default function DevTrackerPage() {
 
   const fetchGroups = async () => {
     try {
-      const response = await fetch(`${API_BASE_URL}/groups`);
+      const response = await fetch(apiUrl(`groups`));
       const result: ApiResponse<Group[]> = await response.json();
       if (result.status === 'success' && result.data) {
         setGroups(result.data);
@@ -132,7 +132,7 @@ export default function DevTrackerPage() {
       };
       setGroups(prevGroups => [...prevGroups, newGroup]);
 
-      const response = await fetch(`${API_BASE_URL}/groups`, {
+      const response = await fetch(apiUrl(`groups`), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -158,7 +158,7 @@ export default function DevTrackerPage() {
 
   const openGroupDetailsModal = async (groupId: string) => {
     try {
-      const response = await fetch(`${API_BASE_URL}/groups/${groupId}/summary`);
+      const response = await fetch(apiUrl(`groups/${groupId}/summary`));
       const result: ApiResponse<Group> = await response.json();
       if (result.status === 'success' && result.data) {
         setCurrentGroup(result.data);
@@ -198,7 +198,7 @@ export default function DevTrackerPage() {
         prevGroup ? { ...prevGroup, members: [...prevGroup.members, newMember] } : null
       );
 
-      const response = await fetch(`${API_BASE_URL}/groups/${currentGroup.id}/members`, {
+      const response = await fetch(apiUrl(`groups/${currentGroup.id}/members`), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: memberName, personal_budget: parseFloat(memberBudget) }),
@@ -241,7 +241,7 @@ export default function DevTrackerPage() {
         prevGroup ? { ...prevGroup, expenses: [...prevGroup.expenses, newExpense] } : null
       );
 
-      const response = await fetch(`${API_BASE_URL}/groups/${currentGroup.id}/expenses`, {
+      const response = await fetch(apiUrl(`groups/${currentGroup.id}/expenses`), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -289,7 +289,7 @@ export default function DevTrackerPage() {
         prevGroup ? { ...prevGroup, activities: [...prevGroup.activities, newActivity] } : null
       );
 
-      const response = await fetch(`${API_BASE_URL}/groups/${currentGroup.id}/activities`, {
+      const response = await fetch(apiUrl(`groups/${currentGroup.id}/activities`), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

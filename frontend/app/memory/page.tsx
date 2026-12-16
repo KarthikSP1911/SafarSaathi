@@ -1,4 +1,6 @@
 "use client"
+import { apiUrl } from "@/lib/api-client"
+import { preparePhoto } from "@/lib/photo"
 import React, { useState, useEffect } from "react"
 import { Camera, Map, Award, ImageIcon, Clipboard, Check, Loader2, ExternalLink } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
@@ -27,7 +29,7 @@ const MemoriesPage: React.FC = () => {
 
   // Check Pinata connection health on mount
   useEffect(() => {
-    fetch("http://localhost:5000/api/health")
+    fetch(apiUrl("health"))
       .then((res) => res.json())
       .then((data) => {
         setHealthStatus(data.pinata === "connected" ? "Connected" : "Disconnected")
@@ -37,7 +39,7 @@ const MemoriesPage: React.FC = () => {
 
   // Fetch memories on mount or username change
   useEffect(() => {
-    fetch(`http://localhost:5000/api/memories/${username}`)
+    fetch(apiUrl(`memories/${username}`))
       .then((res) => res.json())
       .then((data) => setMemories(data))
       .catch((err) => console.error("Error fetching memories:", err))
@@ -52,17 +54,22 @@ const MemoriesPage: React.FC = () => {
   }, [copied])
 
   // Handle image upload
-  const handleUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]
     if (!file) return
 
     setIsLoading(true)
     setUploadMessage("")
     const formData = new FormData()
-    formData.append("image", file)
+    const { image, coords } = await preparePhoto(file)
+    formData.append("image", image)
+    if (coords) {
+      formData.append("lat", String(coords.lat))
+      formData.append("lon", String(coords.lon))
+    }
     formData.append("username", username)
 
-    fetch("http://localhost:5000/api/upload", {
+    fetch(apiUrl("upload"), {
       method: "POST",
       body: formData,
     })
@@ -79,7 +86,7 @@ const MemoriesPage: React.FC = () => {
           setUploadMessage(message)
           setIpfsHash(data.ipfs_cid)
           // Refresh memories
-          fetch(`http://localhost:5000/api/memories/${username}`)
+          fetch(apiUrl(`memories/${username}`))
             .then((res) => res.json())
             .then((data) => setMemories(data))
         }
@@ -99,7 +106,7 @@ const MemoriesPage: React.FC = () => {
     setSelectedMemoryId(memoryId)
     console.log(`Fetching image for memory ID: ${memoryId}`)
 
-    fetch(`http://localhost:5000/api/memories/${username}/${memoryId}/image`)
+    fetch(apiUrl(`memories/${username}/${memoryId}/image`))
       .then((res) => {
         if (!res.ok) {
           throw new Error(`Server responded with status: ${res.status}`)
