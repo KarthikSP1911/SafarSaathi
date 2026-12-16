@@ -2,6 +2,18 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // The landing page and menus link to sections that were never built.
+  async redirects() {
+    const targets: Record<string, string[]> = {
+      "/tickets": ["destinations", "explore", "search", "map"],
+      "/travel-services": ["experiences"],
+      "/chatbot": ["assistant"],
+      "/": ["about", "blog", "careers", "contact", "cookies", "privacy", "terms"],
+    };
+    return Object.entries(targets).flatMap(([destination, names]) =>
+      names.map((name) => ({ source: `/${name}`, destination, permanent: false })),
+    );
+  },
   serverExternalPackages: ["@electric-sql/pglite"],
   outputFileTracingRoot: process.cwd(),
   images: {
