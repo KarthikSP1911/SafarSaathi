@@ -38,13 +38,13 @@ describe("search and booking without provider keys", () => {
 
   it("returns a clear error for an unknown place", async () => {
     const res = await call(search.GET, "/api/search?place=zzzzzzzz");
-    expect(res.body.error).toBe("No results found");
+    expect(res.body.error).toContain("No results found");
   });
 
   it("estimates crowding with no sources", async () => {
     const res = await call(activity.GET, "/api/check_activity?lat=12.9&lon=77.5");
-    expect(res.body.status).toBe("low");
-    expect(res.body.map_url).toBe("");
+    expect(res.status).toBe(503);
+    expect(res.body.error).toContain("MAPQUEST_API_KEY");
   });
 
   it("rates a busy area high", () => {

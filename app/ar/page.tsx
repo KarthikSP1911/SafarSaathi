@@ -91,7 +91,8 @@ export default function ARGuidePage() {
         })
         
         if (!response.ok) {
-          throw new Error(`Server error: ${response.status}`)
+          const failure = await response.json().catch(() => ({}))
+          throw new Error(failure.error || `Server error: ${response.status}`)
         }
         
         const data = await response.json()
@@ -99,7 +100,7 @@ export default function ARGuidePage() {
       }
     } catch (err) {
       console.error('Error capturing or analyzing image:', err)
-      setError('Error analyzing image. Please try again.')
+      setError(err instanceof Error ? err.message : 'Error analyzing image. Please try again.')
       toast({
         title: "Analysis Failed",
         description: "Could not analyze the image. Please try again.",

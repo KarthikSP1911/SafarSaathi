@@ -61,6 +61,8 @@ export default function Home() {
             setStatus('idle');
         } catch (error) {
             console.error('Error:', error);
+            const reason = error instanceof Error ? error.message : 'Voice request failed';
+            setMessages(prev => [...prev, { text: `Error: ${reason}`, isUser: false }]);
             setStatus('error');
         }
     };

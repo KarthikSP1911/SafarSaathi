@@ -473,6 +473,7 @@ export default function PreferencesPage() {
     let homeLat: number | null = null
     let homeLon: number | null = null
     let backendError = null
+    let locationNote = ""
 
     // 1. Register/Update User (optional, backend handles upsert)
     try {
@@ -572,14 +573,14 @@ export default function PreferencesPage() {
               console.error("Error reading geocode response:", e)
             }
 
-            console.error("Failed to geocode home location:", formData.home_location, errorText)
-            backendError = `Could not find coordinates for '${formData.home_location}'. Please try a different address or use detection.`
+            console.warn("Home location not looked up:", errorText)
+            locationNote = " Your home address could not be placed on the map."
           }
         }
       }
     } catch (geocodeErr) {
-      console.error("Error determining home location coordinates:", geocodeErr)
-      backendError = "An error occurred while processing your home location."
+      console.warn("Error determining home location coordinates:", geocodeErr)
+      locationNote = " Your home address could not be placed on the map."
     }
 
     // 3. Send Home Coordinates to Backend (if found)
@@ -638,7 +639,7 @@ export default function PreferencesPage() {
     if (backendError) {
       setSubmitStatus({ type: "error", message: backendError })
     } else {
-      setSubmitStatus({ type: "success", message: "Preferences saved successfully!" })
+      setSubmitStatus({ type: "success", message: "Preferences saved successfully!" + locationNote })
       // Navigate after a short delay to show success message
       setTimeout(() => {
         router.push(redirectPath)

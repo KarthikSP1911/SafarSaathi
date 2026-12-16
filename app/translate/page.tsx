@@ -27,6 +27,7 @@ export default function AnonymousChat() {
   const [languages, setLanguages] = useState<Record<string, string>>({});
   const [selectedLanguage, setSelectedLanguage] = useState('en-IN');
   const [isLoading, setIsLoading] = useState(false);
+  const [sendError, setSendError] = useState('');
   const [showLanguageDropdown, setShowLanguageDropdown] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   
@@ -78,6 +79,7 @@ export default function AnonymousChat() {
     
     try {
       setIsLoading(true);
+      setSendError('');
       
       const response = await axios.post(
         apiUrl(`messages`),
@@ -96,6 +98,7 @@ export default function AnonymousChat() {
       }
     } catch (err) {
       console.error('Failed to send message:', err);
+      setSendError((axios.isAxiosError(err) && err.response?.data?.error) || 'Message could not be sent.');
     } finally {
       setIsLoading(false);
     }
@@ -261,6 +264,7 @@ export default function AnonymousChat() {
           
           {/* Message input */}
           <div className="border-t p-3">
+            {sendError && <p role="alert" className="mb-2 rounded bg-red-50 px-3 py-2 text-sm text-red-700">{sendError}</p>}
             <form onSubmit={sendMessage} className="flex items-center space-x-2">
               <input
                 type="text"

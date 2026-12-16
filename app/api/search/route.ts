@@ -19,7 +19,9 @@ export const GET = route(async (request) => {
     : hasGeoapify()
       ? await places.findExternal(query)
       : undefined;
-  if (!place) return Response.json({ error: "No results found" });
+  if (!place) return Response.json({
+    error: hasGeoapify() ? "No results found" : "No results found. Only the built-in places can be searched until GEOAPIFY_API_KEY is set.",
+  });
   if (!(await places.isTouristAttraction(place))) throw new ApiError(`'${place.name}' isn't a tourist spot`);
 
   const userId = params.get("user_id");

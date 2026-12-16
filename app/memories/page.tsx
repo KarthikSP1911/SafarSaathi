@@ -16,7 +16,16 @@ interface Memory {
 }
 
 const MemoriesPage: React.FC = () => {
-  const [username] = useState<string>("testuser") // Static for demo; replace with auth logic
+  const [username, setUsername] = useState("")
+
+  // The name saved in Preferences; photos from visitors without one are filed under "guest".
+  useEffect(() => {
+    try {
+      setUsername(JSON.parse(localStorage.getItem("travelPreferences") || "{}").username || "guest")
+    } catch {
+      setUsername("guest")
+    }
+  }, [])
   const [memories, setMemories] = useState<Memory[]>([])
   const [imageUrl, setImageUrl] = useState<string | null>(null)
   const [healthStatus, setHealthStatus] = useState<string>("Checking...")
@@ -39,6 +48,7 @@ const MemoriesPage: React.FC = () => {
 
   // Fetch memories on mount or username change
   useEffect(() => {
+    if (!username) return
     fetch(apiUrl(`memories/${username}`))
       .then((res) => res.json())
       .then((data) => setMemories(data))

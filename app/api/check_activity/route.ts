@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { crowdEstimate } from "@/lib/domain/crowd";
 import { optionalEnv } from "@/lib/env";
+import { ApiError } from "@/lib/errors";
 import { readQuery, route } from "@/lib/http";
 import { hasGeoapify, places, type GeoFeature } from "@/lib/providers/geoapify";
 import { incidents, type Incident } from "@/lib/providers/mapquest";
@@ -10,6 +11,9 @@ const query = z.object({ lat: z.coerce.number().min(-90).max(90), lon: z.coerce.
 
 export const GET = route(async (request) => {
   const { lat, lon } = readQuery(request, query);
+  if (!optionalEnv("MAPQUEST_API_KEY") && !hasGeoapify()) {
+    throw new ApiError("Crowd levels need MAPQUEST_API_KEY or GEOAPIFY_API_KEY on the server", 503);
+  }
   const failed = (error: unknown) => {
     console.error(error);
     return [];

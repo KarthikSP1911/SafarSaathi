@@ -75,7 +75,8 @@ export default function CrowdAnalyzer() {
       const response = await fetch(apiUrl(`check_activity?lat=${latitude}&lon=${longitude}`))
 
       if (!response.ok) {
-        throw new Error(`Failed to fetch crowd data: ${response.status} ${response.statusText}`)
+        const failure = await response.json().catch(() => ({}))
+        throw new Error(failure.error || `Failed to fetch crowd data: ${response.status}`)
       }
 
       const data = await response.json()
