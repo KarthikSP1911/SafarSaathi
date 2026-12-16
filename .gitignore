@@ -1,0 +1,28 @@
+# Environment variables: only the example file is committed
+.env*
+!.env.example
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.vercel
+
+# Python (until backend/ is removed)
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Local data, logs, editors, OS
+*.db
+*.sqlite3
+*.log
+logs/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
