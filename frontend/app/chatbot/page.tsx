@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/componen
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { useLanguage } from "@/components/i18n"
 import { apiUrl } from "@/lib/api-client"
 import {
   Loader2,
@@ -74,7 +75,7 @@ export default function ChatbotPage() {
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const [voiceModalOpen, setVoiceModalOpen] = useState(false)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const { language } = useLanguage()
 
   // Animation variants
   const containerVariants = {
@@ -198,7 +199,7 @@ export default function ChatbotPage() {
       const response = await fetch(apiUrl("chatbot"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: content, profile: userProfile }),
+        body: JSON.stringify({ message: content, profile: userProfile, language }),
       })
       const data = await response.json()
       reply = response.ok ? { content: data.message, details: data.details } : { content: `Error: ${data.error}` }
@@ -242,107 +243,6 @@ export default function ChatbotPage() {
   return (
     <>
       <div className="min-h-screen bg-gradient-to-b from-stone-50 to-emerald-50">
-        {/* Header */}
-        <header className="bg-white/80 backdrop-blur-sm border-b border-emerald-100 sticky top-0 z-10">
-          <div className="container mx-auto px-4 py-3 flex items-center justify-between">
-            <Link href="/" className="flex items-center gap-2">
-              <Globe className="h-6 w-6 text-emerald-700" />
-              <span className="font-semibold text-emerald-900">
-                SafarSaathi
-              </span>
-            </Link>
-
-            {/* Mobile menu button */}
-            <button className="md:hidden text-emerald-800" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
-              <Menu className="h-6 w-6" />
-            </button>
-
-            {/* Desktop navigation */}
-            <div className="hidden md:flex items-center gap-6">
-              <Link href="/destinations" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
-                Destinations
-              </Link>
-              <Link href="/experiences" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
-                Experiences
-              </Link>
-              <Link href="/about" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
-                About
-              </Link>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => router.push("/preferences")}
-                className="text-emerald-700 border-emerald-200 hover:bg-emerald-50"
-              >
-                Preferences
-              </Button>
-              <Button
-                size="sm"
-                onClick={() => router.push("/dashboard")}
-                className="bg-emerald-700 hover:bg-emerald-800 text-white"
-              >
-                Dashboard
-              </Button>
-            </div>
-          </div>
-
-          {/* Mobile menu */}
-          {mobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              className="md:hidden bg-white border-b border-emerald-100 py-3"
-            >
-              <div className="container mx-auto px-4 flex flex-col space-y-3">
-                <Link
-                  href="/destinations"
-                  className="text-emerald-800 hover:text-emerald-600 text-sm font-medium py-2"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  Destinations
-                </Link>
-                <Link
-                  href="/experiences"
-                  className="text-emerald-800 hover:text-emerald-600 text-sm font-medium py-2"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  Experiences
-                </Link>
-                <Link
-                  href="/about"
-                  className="text-emerald-800 hover:text-emerald-600 text-sm font-medium py-2"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  About
-                </Link>
-                <div className="flex gap-3 pt-2">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => {
-                      router.push("/preferences")
-                      setMobileMenuOpen(false)
-                    }}
-                    className="text-emerald-700 border-emerald-200 hover:bg-emerald-50 flex-1"
-                  >
-                    Preferences
-                  </Button>
-                  <Button
-                    size="sm"
-                    onClick={() => {
-                      router.push("/dashboard")
-                      setMobileMenuOpen(false)
-                    }}
-                    className="bg-emerald-700 hover:bg-emerald-800 text-white flex-1"
-                  >
-                    Dashboard
-                  </Button>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </header>
 
         <div className="container mx-auto px-4 py-8">
           <motion.div
@@ -649,7 +549,7 @@ export default function ChatbotPage() {
                           <div>
                             <h3 className="text-xl font-semibold text-stone-800">{userProfile.username}</h3>
                             <p className="text-stone-600">
-                              {userProfile.group_type.charAt(0).toUpperCase() + userProfile.group_type.slice(1)}{" "}
+                              <span className="capitalize">{userProfile.group_type}</span>{" "}
                               Traveler
                             </p>
                           </div>
@@ -664,7 +564,7 @@ export default function ChatbotPage() {
                           <div className="space-y-1">
                             <p className="text-sm text-stone-500">Budget</p>
                             <p className="font-medium text-stone-800">
-                              {userProfile.budget.charAt(0).toUpperCase() + userProfile.budget.slice(1)}
+                              {userProfile.budget}
                             </p>
                           </div>
 
@@ -697,7 +597,7 @@ export default function ChatbotPage() {
                         <motion.div variants={itemVariants} className="space-y-2">
                           <p className="text-sm text-stone-500">Interests</p>
                           <div className="flex flex-wrap gap-2">
-                            {userProfile.interests.split(",").map((interest, index) => (
+                            {String(userProfile.interests ?? "").split(",").map((interest, index) => (
                               <Badge
                                 key={index}
                                 variant="secondary"
@@ -792,18 +692,6 @@ export default function ChatbotPage() {
           </motion.div>
         </div>
 
-        {/* Footer */}
-        <footer className="bg-white border-t border-emerald-200 py-8 mt-12">
-          <div className="container mx-auto px-4">
-            <div className="flex flex-col md:flex-row justify-between items-center">
-              <Link href="/" className="flex items-center mb-4 md:mb-0">
-                <Globe className="h-5 w-5 text-emerald-700 mr-2" />
-                <span className="text-lg font-semibold text-stone-800">SafarSaathi</span>
-              </Link>
-              <div className="text-stone-600 text-sm">© {new Date().getFullYear()} SafarSaathi. All rights reserved.</div>
-            </div>
-          </div>
-        </footer>
       </div>
       <VoiceModal
         open={voiceModalOpen}

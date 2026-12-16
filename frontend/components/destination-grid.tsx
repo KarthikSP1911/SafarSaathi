@@ -1,11 +1,13 @@
 "use client"
 
+import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { Calendar, Landmark, MapPin, Mountain, Castle, Sparkles } from "lucide-react"
+import { Calendar, Check, Landmark, Share2, Stamp, MapPin, Mountain, Castle, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import type { Destination } from "@/lib/data/destinations"
 import { PHOTOS } from "@/lib/data/photos"
+import { usePassport } from "@/components/passport"
 
 const STYLES = {
   Heritage: { icon: Landmark, banner: "from-emerald-600 to-emerald-800" },
@@ -16,6 +18,20 @@ const STYLES = {
 
 export function DestinationGrid({ destinations }: { destinations: readonly Destination[] }) {
   const router = useRouter()
+  const { visited, toggle } = usePassport()
+  const [copied, setCopied] = useState("")
+
+  const share = async (destination: Destination) => {
+    const text = `${destination.name}, ${destination.state}: ${destination.description} Best time: ${destination.bestTime}.`
+    const url = `${location.origin}/destinations`
+    try {
+      if (navigator.share) return await navigator.share({ title: destination.name, text, url })
+      await navigator.clipboard.writeText(`${text} ${url}`)
+      setCopied(destination.name)
+    } catch {
+      // The visitor closed the share sheet, or the browser blocked the clipboard.
+    }
+  }
 
   // The tickets page picks this up and fills its search box.
   const book = (name: string) => {
@@ -65,6 +81,24 @@ export function DestinationGrid({ destinations }: { destinations: readonly Desti
               >
                 Plan a visit
               </Button>
+              <div className="mt-2 flex gap-2">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  aria-pressed={visited.includes(destination.name)}
+                  className={`flex-1 border-emerald-200 ${
+                    visited.includes(destination.name) ? "bg-emerald-100 text-emerald-900" : "text-emerald-800"
+                  }`}
+                  onClick={() => toggle(destination.name)}
+                >
+                  {visited.includes(destination.name) ? <Check className="h-4 w-4 mr-1" /> : <Stamp className="h-4 w-4 mr-1" />}
+                  <span>{visited.includes(destination.name) ? "Stamped" : "I have been here"}</span>
+                </Button>
+                <Button size="sm" variant="outline" className="border-emerald-200 text-emerald-800" onClick={() => share(destination)}>
+                  <Share2 className="h-4 w-4 mr-1" />
+                  <span>{copied === destination.name ? "Copied" : "Share"}</span>
+                </Button>
+              </div>
             </CardContent>
           </Card>
         )

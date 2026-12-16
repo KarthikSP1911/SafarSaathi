@@ -39,3 +39,11 @@ export const DESTINATIONS: readonly Destination[] = [
   { name: "ISKCON Temple Bangalore", state: "Karnataka", city: "Bengaluru", category: "Spiritual", bestTime: "Oct to Mar", description: "A hilltop Krishna temple with gopurams of granite and glass." },
   { name: "Nandi Hills", state: "Karnataka", city: "Bengaluru", category: "Nature", bestTime: "Oct to Feb", description: "Sunrise above the clouds, a short drive from Bengaluru." },
 ];
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** `month` is 0 to 11. "Oct to Mar" wraps around the new year. */
+export function isGoodIn(destination: Destination, month: number) {
+  const [from, to] = destination.bestTime.split(" to ").map((name) => MONTHS.indexOf(name));
+  return from <= to ? month >= from && month <= to : month >= from || month <= to;
+}

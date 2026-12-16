@@ -5,7 +5,6 @@ import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { useForm, useFieldArray, Controller } from "react-hook-form"
 import axios from "axios"
-import Navbar from "@/components/navbar"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -270,7 +269,6 @@ export default function GroupExpensesPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-lime-50 to-lime-100">
-      <Navbar />
       <div className="container mx-auto px-4 py-8">
         <motion.div
           initial={{ opacity: 0, y: -20 }}

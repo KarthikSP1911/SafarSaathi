@@ -9,6 +9,7 @@ export const maxDuration = 60;
 const field = z.coerce.string().max(200).optional();
 const body = z.object({
   message: z.string().trim().min(1, "No message provided").max(2000),
+  language: z.enum(["en", "hi", "kn", "ta", "te", "mr", "bn"]).default("en"),
   profile: z
     .object({
       budget: field,
@@ -40,7 +41,7 @@ async function safetyContext() {
 }
 
 export const POST = route(async (request) => {
-  const { message, profile } = await readBody(request, body);
-  const answer = await answerTravelQuery(message, profile, await safetyContext());
+  const { message, profile, language } = await readBody(request, body);
+  const answer = await answerTravelQuery(message, profile, await safetyContext(), language);
   return Response.json({ status: "success", ...answer });
 });

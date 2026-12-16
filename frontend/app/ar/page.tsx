@@ -8,7 +8,6 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/componen
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Camera, Landmark, ArrowLeft, Loader2, Languages } from "lucide-react"
 import Link from "next/link"
-import Navbar from "@/components/navbar"
 import { useToast } from "@/hooks/use-toast"
 
 export default function ARGuidePage() {
@@ -123,7 +122,6 @@ export default function ARGuidePage() {
   
   return (
     <div className="min-h-screen bg-gray-50">
-      <Navbar />
       
       <div className="container mx-auto px-4 py-8">
         <div className="mb-6">

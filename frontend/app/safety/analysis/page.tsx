@@ -69,26 +69,6 @@ export default function SafetyAnalysisPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-stone-50 to-emerald-50">
-      <header className="bg-white/80 backdrop-blur-sm border-b border-emerald-100 sticky top-0 z-10">
-        <div className="container mx-auto px-4 py-3 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <Globe className="h-6 w-6 text-emerald-700" />
-            <span className="font-semibold text-emerald-900">SafarSaathi</span>
-          </Link>
-
-          <div className="flex items-center gap-4">
-            <Link href="/destinations" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
-              Destinations
-            </Link>
-            <Link href="/experiences" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
-              Experiences
-            </Link>
-            <Link href="/dashboard" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
-              Dashboard
-            </Link>
-          </div>
-        </div>
-      </header>
 
       <div className="container mx-auto px-4 py-8">
         <motion.div
@@ -209,16 +189,6 @@ export default function SafetyAnalysisPage() {
         </motion.div>
       </div>
 
-      {/* Footer */}
-      <footer className="bg-white border-t border-emerald-200 py-6 mt-12">
-        <div className="container mx-auto px-4 text-center">
-          <Link href="/" className="flex items-center justify-center mb-4">
-            <Globe className="h-5 w-5 text-emerald-700 mr-2" />
-            <span className="text-lg font-semibold text-stone-800">SafarSaathi</span>
-          </Link>
-          <p className="text-stone-600 text-sm">© {new Date().getFullYear()} SafarSaathi. All rights reserved.</p>
-        </div>
-      </footer>
     </div>
   );
 }

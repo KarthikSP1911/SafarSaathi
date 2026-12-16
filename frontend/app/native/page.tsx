@@ -123,13 +123,13 @@ export default function AnonymousChat() {
     <div className="flex flex-col h-screen bg-gradient-to-b from-teal-50 to-emerald-50">
       {/* Header */}
       <header className="bg-gradient-to-r from-teal-600 to-emerald-700 text-white p-4 shadow-md">
-        <div className="container mx-auto flex justify-between items-center">
+        <div className="container mx-auto flex flex-wrap justify-between items-center gap-3">
           <div className="flex items-center space-x-2">
             <Globe className="h-6 w-6" />
             <h1 className="text-xl font-bold">Live Translation Chat</h1>
           </div>
           
-          <div className="flex items-center space-x-4">
+          <div className="flex flex-wrap items-center gap-3">
             {/* User type selector */}
             <div className="flex items-center space-x-2 bg-white/20 rounded-md p-2">
               <button
@@ -198,7 +198,7 @@ export default function AnonymousChat() {
       
       {/* Name input */}
       <div className="bg-white shadow-sm p-3 border-b">
-        <div className="container mx-auto flex items-center">
+        <div className="container mx-auto flex flex-wrap items-center gap-y-2">
           <label className="text-gray-700 mr-2">Your Name:</label>
           <input
             type="text"

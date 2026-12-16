@@ -1,3 +1,4 @@
+import { LANGUAGES } from "../i18n/strings";
 import { chat, parseJsonReply } from "../providers/groq";
 import { getWeather } from "../providers/weather";
 
@@ -30,7 +31,8 @@ export interface TravelProfile {
 const asText = (value: unknown): string =>
   value == null ? "" : typeof value === "string" ? value : Array.isArray(value) ? value.map(asText).join("\n") : JSON.stringify(value);
 
-export async function answerTravelQuery(message: string, profile: TravelProfile, safety: string) {
+export async function answerTravelQuery(message: string, profile: TravelProfile, safety: string, language = "en") {
+  const replyIn = LANGUAGES.find(([code]) => code === language && code !== "en")?.[2];
   const prompt = `Travel profile:
 - Budget: ${profile.budget ?? "30000"} ${profile.currency ?? "INR"}
 - Group: ${profile.group_size ?? "2"} (${profile.group_type ?? "couple"})
@@ -52,7 +54,7 @@ Set "destination" to the place the question is about, or the preferred destinati
     system:
       "You are SafarSaathi, a friendly travel planner focused on heritage. Match recommendations to the stated budget, " +
       "suggest budget options under 20000 and premium experiences over 50000, emphasise cultural heritage for Indian " +
-      "destinations, and answer in the user's language.",
+      "destinations, and " + (replyIn ? `write every value in ${replyIn}, keeping "destination" in English.` : "answer in the user's language."),
   });
   const parsed = parseJsonReply(reply) ?? { response: reply };
   const details = Object.fromEntries(DETAIL_FIELDS.map((f) => [f, asText(parsed[f])])) as TravelDetails;

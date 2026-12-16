@@ -10,7 +10,6 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Shield, MapPin, AlertTriangle, Info, ArrowLeft, Loader2, MessageSquareWarning, UserCircle, Clock, Map, BarChart2, X, Globe } from 'lucide-react'
 import Link from "next/link"
-import Navbar from "@/components/navbar"
 import { useToast } from "@/hooks/use-toast"
 import { Textarea } from "@/components/ui/textarea"
 import FeatureRecommendations from "@/components/feature-recommendations"
@@ -271,30 +270,6 @@ export default function SafetyPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-stone-50 to-emerald-50">
-      <header className="bg-white/80 backdrop-blur-sm border-b border-emerald-100 sticky top-0 z-10">
-        <div className="container mx-auto px-4 py-3 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <Globe className="h-6 w-6 text-emerald-700" />
-            <span className="font-semibold text-emerald-900">SafarSaathi</span>
-          </Link>
-
-          <div className="flex items-center gap-4">
-            <Link href="/destinations" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
-              Destinations
-            </Link>
-            <Link href="/experiences" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
-              Experiences
-            </Link>
-            <Link href="/dashboard" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
-              Dashboard
-            </Link>
-            <div className="flex items-center gap-1 bg-emerald-100 px-3 py-1 rounded-full">
-              <UserCircle className="h-4 w-4 text-emerald-700" />
-              <span className="text-xs font-medium text-emerald-800">{points} points</span>
-            </div>
-          </div>
-        </div>
-      </header>
 
       <div className="container mx-auto px-4 py-8">
         <motion.div
@@ -303,12 +278,12 @@ export default function SafetyPage() {
           transition={{ duration: 0.5 }}
           className="max-w-6xl mx-auto"
         >
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div>
               <h1 className="text-3xl font-bold text-stone-800">Community Safety Map</h1>
               <p className="text-stone-600 mt-1">View and report safety information for travelers</p>
             </div>
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
               <Link href="/safety/analysis">
                 <Button variant="outline" className="border-emerald-300 text-emerald-700 hover:bg-emerald-100">
                   <BarChart2 className="h-4 w-4 mr-2" />
@@ -513,7 +488,7 @@ export default function SafetyPage() {
                     </div>
                     <h3 className="font-medium text-stone-800 mb-2">Offline Maps</h3>
                     <p className="text-stone-600 text-sm mb-4">Download safety maps for offline use during your travels.</p>
-                    <Button variant="outline" className="border-emerald-200 text-emerald-700 hover:bg-emerald-50">
+                    <Button disabled variant="outline" className="border-emerald-200 text-emerald-700">
                       Coming Soon
                     </Button>
                   </div>
@@ -524,16 +499,6 @@ export default function SafetyPage() {
         </motion.div>
       </div>
 
-      {/* Footer */}
-      <footer className="bg-white border-t border-emerald-200 py-6 mt-12">
-        <div className="container mx-auto px-4 text-center">
-          <Link href="/" className="flex items-center justify-center mb-4">
-            <Globe className="h-5 w-5 text-emerald-700 mr-2" />
-            <span className="text-lg font-semibold text-stone-800">SafarSaathi</span>
-          </Link>
-          <p className="text-stone-600 text-sm">© {new Date().getFullYear()} SafarSaathi. All rights reserved.</p>
-        </div>
-      </footer>
     </div>
   )
 }

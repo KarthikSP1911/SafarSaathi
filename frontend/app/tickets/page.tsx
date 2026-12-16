@@ -430,39 +430,11 @@ export default function TicketsPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-stone-50 to-emerald-50">
-      <header className="bg-white/80 backdrop-blur-sm border-b border-emerald-100 sticky top-0 z-10">
-        <div className="container mx-auto px-4 py-3 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <Globe className="h-6 w-6 text-emerald-700" />
-            <span className="font-semibold text-emerald-900">SafarSaathi</span>
-          </Link>
-
-          {/* User points/rewards badge */}
-          {username && (
-            <div className="flex items-center bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
-              <Award className="h-4 w-4 text-emerald-600 mr-2" />
-              <span className="text-sm font-medium text-emerald-800">{points} points</span>
-            </div>
-          )}
-
-          <div className="flex items-center gap-4">
-            <Link href="/destinations" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
-              Destinations
-            </Link>
-            <Link href="/experiences" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
-              Experiences
-            </Link>
-            <Link href="/dashboard" className="text-emerald-800 hover:text-emerald-600 text-sm font-medium">
-              Dashboard
-            </Link>
-          </div>
-        </div>
-      </header>
 
       <div className="container mx-auto px-4 py-8">
         {/* Journey Stepper with active state */}
         <div className="max-w-4xl mx-auto mb-6">
-          <div className="flex items-center justify-center gap-2 text-xs md:text-sm">
+          <div className="flex flex-wrap items-center justify-center gap-2 text-xs md:text-sm">
             <div className={`flex items-center gap-1 px-2 py-1 rounded-md ${userJourney.chatbotUsed ? 'bg-green-100 text-green-700' : 'bg-stone-100 text-stone-600'}`}>
               <MessageCircle className="h-4 w-4" /> 
               <span>Chatbot</span>
@@ -1116,16 +1088,6 @@ export default function TicketsPage() {
         </motion.div>
       </div>
 
-      {/* Footer */}
-      <footer className="bg-white border-t border-emerald-200 py-6 mt-12">
-        <div className="container mx-auto px-4 text-center">
-          <Link href="/" className="flex items-center justify-center mb-4">
-            <Globe className="h-5 w-5 text-emerald-700 mr-2" />
-            <span className="text-lg font-semibold text-stone-800">SafarSaathi</span>
-          </Link>
-          <p className="text-stone-600 text-sm">© {new Date().getFullYear()} SafarSaathi. All rights reserved.</p>
-        </div>
-      </footer>
     </div>
   )
 }
