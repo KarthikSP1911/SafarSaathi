@@ -7,7 +7,8 @@ import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { DestinationGrid } from "@/components/destination-grid"
+import { DESTINATIONS } from "@/lib/data/destinations"
 import {
   MessageSquare,
   MapPin,
@@ -16,7 +17,6 @@ import {
   Users,
   ArrowRight,
   Camera,
-  Star,
   Compass,
   Menu,
   Globe,
@@ -62,12 +62,12 @@ export default function HomePage() {
     },
     {
       sender: "user",
-      message: "I want to visit Bali next month. What should I know?",
+      message: "I want to visit Rajasthan next month. What should I see?",
     },
     {
       sender: "assistant",
       message:
-        "Great choice! Bali is beautiful in all seasons. For next month, expect warm weather and occasional afternoon showers. I recommend visiting Ubud, Seminyak, and the Nusa islands. Would you like specific hotel recommendations?",
+        "Great choice! Start in Jaipur with Amber Palace and Hawa Mahal, then head to Udaipur's lakes and the dunes of Jaisalmer. Would you like hotel suggestions?",
     },
   ]
 
@@ -87,7 +87,7 @@ export default function HomePage() {
       icon: <Compass className="h-8 w-8 text-emerald-700" />,
       color: "bg-gradient-to-br from-emerald-50 to-emerald-100 border-emerald-200",
       textColor: "text-emerald-800",
-      link: "/explorer",
+      link: "/destinations",
       badge: "New",
     },
     {
@@ -122,53 +122,6 @@ export default function HomePage() {
       textColor: "text-teal-800",
       link: "/crowd-analyzer",
       badge: "Live Data",
-    },
-  ]
-
-  // Popular destinations data
-  const popularDestinations = [
-    {
-      name: "Bali, Indonesia",
-      image: "/placeholder.svg?height=400&width=600",
-      description: "Tropical paradise with lush rice terraces and vibrant culture",
-      rating: 4.8,
-      category: "Beach & Culture",
-    },
-    {
-      name: "Kyoto, Japan",
-      image: "/placeholder.svg?height=400&width=600",
-      description: "Ancient temples and gardens steeped in tradition",
-      rating: 4.9,
-      category: "Historical",
-    },
-    {
-      name: "Marrakech, Morocco",
-      image: "/placeholder.svg?height=400&width=600",
-      description: "Colorful markets and stunning architecture in the desert",
-      rating: 4.7,
-      category: "Cultural",
-    },
-  ]
-
-  // Testimonials data
-  const testimonials = [
-    {
-      name: "Sarah Johnson",
-      location: "Paris, France",
-      quote: "The AI recommendations were spot on! Found amazing local restaurants I would have missed otherwise.",
-      avatar: "SJ",
-    },
-    {
-      name: "Michael Chen",
-      location: "Tokyo, Japan",
-      quote: "Helped me navigate language barriers and find hidden gems. A must-have for international travel.",
-      avatar: "MC",
-    },
-    {
-      name: "Elena Rodriguez",
-      location: "Barcelona, Spain",
-      quote: "The cultural insights made my trip so much more meaningful. I learned so much about local history.",
-      avatar: "ER",
     },
   ]
 
@@ -286,18 +239,18 @@ export default function HomePage() {
               transition={{ duration: 0.6 }}
               className="order-2 md:order-1"
             >
-              <Badge className="mb-4 bg-emerald-100 text-emerald-800 hover:bg-emerald-200 border-none">Explore with AI</Badge>
+              <Badge className="mb-4 bg-emerald-100 text-emerald-800 hover:bg-emerald-200 border-none">Discover India</Badge>
               <h1 className="text-4xl md:text-5xl font-bold text-stone-800 mb-4 leading-tight">
-                Your Journey, <span className="text-emerald-700">Reimagined</span>
+                Travel India, <span className="text-emerald-700">Your Way</span>
               </h1>
               <p className="text-lg text-stone-600 mb-6 max-w-xl">
-                Discover hidden gems, local secrets, and personalized adventures with our AI travel companion that knows
-                what makes your journey special.
+                Royal palaces, sacred temples, mountain valleys and quiet backwaters. Plan your trip with a travel
+                companion that helps you book, stay safe and tread lightly.
               </p>
               <div className="flex flex-wrap gap-4">
                 <Button
                   size="lg"
-                  onClick={() => router.push("/dashboard")}
+                  onClick={() => router.push("/destinations")}
                   className="bg-emerald-700 hover:bg-emerald-800 text-white rounded-full px-8"
                 >
                   Start Exploring
@@ -308,26 +261,8 @@ export default function HomePage() {
                   onClick={() => router.push("/preferences")}
                   className="border-emerald-300 text-emerald-700 hover:bg-emerald-100 rounded-full px-8"
                 >
-                  How It Works
+                  Set Preferences
                 </Button>
-              </div>
-              <div className="flex items-center mt-8">
-                <div className="flex -space-x-2">
-                  {[...Array(4)].map((_, i) => (
-                    <Avatar key={i} className="border-2 border-white">
-                      <AvatarImage src={`https://api.dicebear.com/8.x/adventurer/svg?seed=User${i}`} />
-                      <AvatarFallback>U{i}</AvatarFallback>
-                    </Avatar>
-                  ))}
-                </div>
-                <div className="ml-4">
-                  <div className="font-medium text-stone-800">10k+ Happy Travelers</div>
-                  <div className="flex mt-1">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="h-4 w-4 text-emerald-500 fill-emerald-500" />
-                    ))}
-                  </div>
-                </div>
               </div>
             </motion.div>
 
@@ -432,52 +367,34 @@ export default function HomePage() {
         {/* Popular Destinations Section */}
         <section className="mb-16">
           <div className="text-center mb-10">
-            <Badge className="mb-2 bg-lime-100 text-lime-800 hover:bg-lime-200 border-none">Popular Destinations</Badge>
-            <h2 className="text-3xl font-bold text-stone-800 mb-3">Where Will You Go Next?</h2>
+            <Badge className="mb-2 bg-lime-100 text-lime-800 hover:bg-lime-200 border-none">Incredible Places</Badge>
+            <h2 className="text-3xl font-bold text-stone-800 mb-3">Where in India Will You Go Next?</h2>
             <p className="text-stone-600 max-w-2xl mx-auto">
-              Discover trending destinations loved by our community of travelers
+              From the Himalaya to the backwaters, start with these favourites
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {popularDestinations.map((destination, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-              >
-                <Card className="overflow-hidden border-emerald-200 group">
-                  <div className="relative h-48 overflow-hidden">
-                    <img
-                      src={destination.image || "/placeholder.svg"}
-                      alt={destination.name}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    />
-                    <div className="absolute top-3 right-3 bg-white/80 backdrop-blur-sm rounded-full px-2 py-1 text-xs font-medium text-emerald-800 flex items-center">
-                      <Star className="h-3 w-3 text-emerald-500 fill-emerald-500 mr-1" />
-                      {destination.rating}
-                    </div>
-                    <div className="absolute bottom-3 left-3 bg-white/80 backdrop-blur-sm rounded-full px-2 py-1 text-xs font-medium text-stone-700">
-                      {destination.category}
-                    </div>
-                  </div>
-                  <CardContent className="p-4">
-                    <h3 className="font-semibold text-lg text-stone-800 mb-1">{destination.name}</h3>
-                    <p className="text-sm text-stone-600 mb-3">{destination.description}</p>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="w-full border-emerald-200 text-emerald-700 hover:bg-emerald-50"
-                    >
-                      Explore Destination
-                    </Button>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
+          <DestinationGrid destinations={DESTINATIONS.slice(0, 6)} />
+          <div className="text-center mt-8">
+            <Button
+              size="lg"
+              variant="outline"
+              onClick={() => router.push("/destinations")}
+              className="border-emerald-300 text-emerald-700 hover:bg-emerald-100 rounded-full px-8"
+            >
+              See all {DESTINATIONS.length} destinations
+            </Button>
           </div>
+        </section>
+
+        {/* Bengaluru */}
+        <section className="mb-16">
+          <div className="text-center mb-10">
+            <Badge className="mb-2 bg-emerald-100 text-emerald-800 hover:bg-emerald-200 border-none">Namma Bengaluru</Badge>
+            <h2 className="text-3xl font-bold text-stone-800 mb-3">Explore Bengaluru</h2>
+            <p className="text-stone-600 max-w-2xl mx-auto">Gardens, palaces and sunrise hills in the Garden City</p>
+          </div>
+          <DestinationGrid destinations={DESTINATIONS.filter((destination) => destination.city === "Bengaluru")} />
         </section>
 
         {/* Call to Action */}
@@ -508,84 +425,6 @@ export default function HomePage() {
           </Card>
         </section>
 
-        {/* Testimonials Section */}
-        <section className="mb-16">
-          <div className="text-center mb-10">
-            <Badge className="mb-2 bg-stone-100 text-stone-800 hover:bg-stone-200 border-none">Traveler Stories</Badge>
-            <h2 className="text-3xl font-bold text-stone-800 mb-3">Adventures Shared</h2>
-            <p className="text-stone-600 max-w-2xl mx-auto">
-              Hear from fellow explorers who discovered something special with our help
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {testimonials.map((testimonial, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-              >
-                <Card className="border border-emerald-200 shadow-sm rounded-xl h-full">
-                  <CardContent className="pt-6 h-full flex flex-col">
-                    <div className="flex flex-col items-center text-center h-full">
-                      <Avatar className="h-16 w-16 border-2 border-emerald-200 mb-4">
-                        <AvatarImage src={`https://api.dicebear.com/8.x/adventurer/svg?seed=${testimonial.avatar}`} />
-                        <AvatarFallback>{testimonial.avatar}</AvatarFallback>
-                      </Avatar>
-                      <p className="text-stone-600 italic mb-4">"{testimonial.quote}"</p>
-                      <div className="mt-auto">
-                        <p className="font-medium text-stone-800">{testimonial.name}</p>
-                        <p className="text-sm text-stone-500 flex items-center justify-center gap-1">
-                          <MapPin className="h-3 w-3" /> {testimonial.location}
-                        </p>
-                        <div className="flex mt-2 justify-center">
-                          {[...Array(5)].map((_, i) => (
-                            <Star key={i} className="h-4 w-4 text-emerald-500 fill-emerald-500" />
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-        </section>
-
-        {/* Newsletter Section */}
-        <section className="mb-16">
-          <Card className="border border-emerald-200 bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-xl overflow-hidden">
-            <CardContent className="p-8">
-              <div className="grid md:grid-cols-2 gap-8 items-center">
-                <div>
-                  <Badge className="mb-2 bg-white text-emerald-800 hover:bg-white/90 border-none">Stay Inspired</Badge>
-                  <h2 className="text-2xl font-bold text-stone-800 mb-3">Get Travel Inspiration Delivered</h2>
-                  <p className="text-stone-600 mb-6">
-                    Join our newsletter for personalized destination recommendations, travel tips, and exclusive deals.
-                  </p>
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <input
-                      type="email"
-                      placeholder="Your email address"
-                      className="flex h-10 w-full rounded-md border border-emerald-200 bg-white px-3 py-2 text-sm ring-offset-white file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-stone-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                    />
-                    <Button className="bg-emerald-700 hover:bg-emerald-800 text-white">Subscribe</Button>
-                  </div>
-                  <p className="text-xs text-stone-500 mt-3">We respect your privacy. Unsubscribe at any time.</p>
-                </div>
-                <div className="hidden md:block">
-                  <img
-                    src="/placeholder.svg?height=300&width=400"
-                    alt="Travel inspiration"
-                    className="w-full h-auto rounded-lg"
-                  />
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </section>
       </div>
 
       {/* Footer */}

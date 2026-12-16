@@ -139,10 +139,10 @@ export default function DashboardPage() {
     fetchUserPoints(preferences.username!) // Fetch points using the username
 
     // Mock data (replace with actual API calls later)
-    setRecentDestinations(["Paris, France", "Rome, Italy", "Barcelona, Spain"])
+    setRecentDestinations(["Bengaluru, Karnataka", "Mysuru, Karnataka", "Hampi, Karnataka"])
     setUpcomingTrips([
-      { destination: "Tokyo, Japan", dates: "Dec 15-25, 2024", status: "Confirmed" },
-      { destination: "Cairo, Egypt", dates: "Feb 10-20, 2025", status: "Planning" },
+      { destination: "Jaipur, Rajasthan", dates: "Jan 15-20, 2027", status: "Confirmed" },
+      { destination: "Munnar, Kerala", dates: "Feb 10-15, 2027", status: "Planning" },
     ])
 
     setLoading(false)

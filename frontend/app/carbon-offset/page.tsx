@@ -240,7 +240,7 @@ export default function CarbonOffset() {
                         <Label htmlFor="origin_airport">Origin Airport (IATA code)</Label>
                         <Input
                           id="origin_airport"
-                          placeholder="e.g. JFK, DEL"
+                          placeholder="e.g. BLR, DEL"
                           value={formData.origin_airport}
                           onChange={(e) => handleChange("origin_airport", e.target.value)}
                           className="border-emerald-200 focus-visible:ring-emerald-500"

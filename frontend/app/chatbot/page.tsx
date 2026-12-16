@@ -597,7 +597,7 @@ export default function ChatbotPage() {
                           size="sm"
                           onClick={() =>
                             handleQuickPrompt(
-                              "Suggest a 3-day itinerary for " + (userProfile?.default_location || "Paris"),
+                              "Suggest a 3-day itinerary for " + (userProfile?.default_location || "Bengaluru"),
                             )
                           }
                           disabled={!connected || isProcessing}

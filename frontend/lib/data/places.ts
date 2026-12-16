@@ -30,4 +30,11 @@ export const PLACES: readonly Place[] = [
   { name: "Goa Beaches", latitude: 15.2993, longitude: 74.124, category: "beach", rating: 4.3, popularity_score: 0.83, search_count: 11000 },
   { name: "Valley of Flowers", latitude: 30.7268, longitude: 79.6034, category: "nature", rating: 4.8, popularity_score: 0.71, search_count: 1800 },
   { name: "Ladakh", latitude: 34.1526, longitude: 77.5771, category: "nature", rating: 4.9, popularity_score: 0.88, search_count: 8500 },
+  // Bengaluru. Rating and popularity are placeholders, like the sample values above.
+  { name: "Lalbagh Botanical Garden", latitude: 12.95, longitude: 77.59, category: "nature", rating: 4.4, popularity_score: 0.65, search_count: 1500 },
+  { name: "Bangalore Palace", latitude: 12.9987, longitude: 77.592, category: "palace", rating: 4.4, popularity_score: 0.65, search_count: 1500 },
+  { name: "Vidhana Soudha", latitude: 12.9796, longitude: 77.5906, category: "monument", rating: 4.4, popularity_score: 0.65, search_count: 1500 },
+  { name: "Cubbon Park", latitude: 12.975, longitude: 77.5933, category: "nature", rating: 4.4, popularity_score: 0.65, search_count: 1500 },
+  { name: "ISKCON Temple Bangalore", latitude: 13.0098, longitude: 77.5511, category: "temple", rating: 4.4, popularity_score: 0.65, search_count: 1500 },
+  { name: "Nandi Hills", latitude: 13.3863, longitude: 77.7009, category: "nature", rating: 4.4, popularity_score: 0.65, search_count: 1500 },
 ];

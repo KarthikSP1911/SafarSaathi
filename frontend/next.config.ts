@@ -5,7 +5,8 @@ const nextConfig: NextConfig = {
   // The landing page and menus link to sections that were never built.
   async redirects() {
     const targets: Record<string, string[]> = {
-      "/tickets": ["destinations", "explore", "search", "map"],
+      "/destinations": ["explore"],
+      "/tickets": ["search", "map"],
       "/travel-services": ["experiences"],
       "/chatbot": ["assistant"],
       "/": ["about", "blog", "careers", "contact", "cookies", "privacy", "terms"],

@@ -102,7 +102,7 @@ export default function TravelServices() {
       check_in_date: data.checkInDate,
       check_out_date: data.checkOutDate,
       adults: data.adults || 2,
-      currency: data.currency || "USD",
+      currency: data.currency || "INR",
     })
   })
 
@@ -115,7 +115,7 @@ export default function TravelServices() {
       pickup_time: data.pickupTime,
       drop_off_date: data.dropOffDate,
       drop_off_time: data.dropOffTime,
-      currency_code: data.currencyCode || "USD",
+      currency_code: data.currencyCode || "INR",
     })
   })
 
@@ -126,7 +126,7 @@ export default function TravelServices() {
       drop_off_location: data.dropOffLocation,
       date: data.date,
       time: data.time,
-      currency_code: data.currencyCode || "USD",
+      currency_code: data.currencyCode || "INR",
     })
   })
 
@@ -287,7 +287,7 @@ export default function TravelServices() {
                               <Label className="text-stone-700">Departure Airport (IATA Code)</Label>
                               <Input
                                 {...flightForm.register("depIata")}
-                                placeholder="e.g. JFK"
+                                placeholder="e.g. BLR"
                                 className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
@@ -295,7 +295,7 @@ export default function TravelServices() {
                               <Label className="text-stone-700">Arrival Airport (IATA Code)</Label>
                               <Input
                                 {...flightForm.register("arrIata")}
-                                placeholder="e.g. LAX"
+                                placeholder="e.g. DEL"
                                 className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
@@ -349,7 +349,7 @@ export default function TravelServices() {
                               <Label className="text-stone-700">Departure Airport (IATA Code)</Label>
                               <Input
                                 {...routesForm.register("depIata")}
-                                placeholder="e.g. JFK"
+                                placeholder="e.g. BLR"
                                 className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
@@ -357,7 +357,7 @@ export default function TravelServices() {
                               <Label className="text-stone-700">Arrival Airport (IATA Code)</Label>
                               <Input
                                 {...routesForm.register("arrIata")}
-                                placeholder="e.g. LAX"
+                                placeholder="e.g. DEL"
                                 className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
@@ -462,10 +462,10 @@ export default function TravelServices() {
                         <form onSubmit={handleHotelSearch} className="space-y-4">
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div className="space-y-2">
-                              <Label className="text-stone-700">Search Query (e.g. "Paris Hotels")</Label>
+                              <Label className="text-stone-700">Search Query (e.g. "Bengaluru Hotels")</Label>
                               <Input
                                 {...hotelSearchForm.register("query")}
-                                placeholder="Paris Hotels"
+                                placeholder="Bengaluru Hotels"
                                 className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
@@ -500,7 +500,7 @@ export default function TravelServices() {
                             <div className="space-y-2">
                               <Label className="text-stone-700">Currency</Label>
                               <Select
-                                defaultValue="USD"
+                                defaultValue="INR"
                                 onValueChange={(value) => hotelSearchForm.setValue("currency", value)}
                               >
                                 <SelectTrigger className="border-emerald-200 focus:ring-emerald-500">
@@ -549,7 +549,7 @@ export default function TravelServices() {
                               <Label className="text-stone-700">Pickup Location</Label>
                               <Input
                                 {...carRentalForm.register("pickupLocation")}
-                                placeholder="e.g. JFK"
+                                placeholder="e.g. BLR"
                                 required
                                 className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
@@ -602,8 +602,8 @@ export default function TravelServices() {
                               <Label className="text-stone-700">Currency Code</Label>
                               <Input
                                 {...carRentalForm.register("currencyCode")}
-                                placeholder="USD"
-                                defaultValue="USD"
+                                placeholder="INR"
+                                defaultValue="INR"
                                 className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>
@@ -639,7 +639,7 @@ export default function TravelServices() {
                               <Label className="text-stone-700">Pickup Location</Label>
                               <Input
                                 {...transferForm.register("pickupLocation")}
-                                placeholder="e.g. JFK"
+                                placeholder="e.g. BLR"
                                 required
                                 className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
@@ -648,7 +648,7 @@ export default function TravelServices() {
                               <Label className="text-stone-700">Drop-off Location</Label>
                               <Input
                                 {...transferForm.register("dropOffLocation")}
-                                placeholder="e.g. Manhattan"
+                                placeholder="e.g. MG Road"
                                 required
                                 className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
@@ -675,8 +675,8 @@ export default function TravelServices() {
                               <Label className="text-stone-700">Currency Code</Label>
                               <Input
                                 {...transferForm.register("currencyCode")}
-                                placeholder="USD"
-                                defaultValue="USD"
+                                placeholder="INR"
+                                defaultValue="INR"
                                 className="border-emerald-200 focus-visible:ring-emerald-500"
                               />
                             </div>

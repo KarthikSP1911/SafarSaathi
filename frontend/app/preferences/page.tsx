@@ -27,8 +27,8 @@ export default function PreferencesPage() {
     group_type: "couple",
     interests: "culture, food, sightseeing",
     travel_dates: "flexible",
-    default_location: "Paris, France",
-    currency: "USD",
+    default_location: "Bengaluru, Karnataka",
+    currency: "INR",
     home_location: "", // Default to empty
   })
 
@@ -875,7 +875,7 @@ export default function PreferencesPage() {
                       id="default_location"
                       value={formData.default_location}
                       onChange={(e) => handleChange("default_location", e.target.value)}
-                      placeholder="e.g., Paris, France"
+                      placeholder="e.g., Bengaluru, Karnataka"
                       disabled={isSubmitting}
                       className="border-emerald-200 focus-visible:ring-emerald-500"
                     />

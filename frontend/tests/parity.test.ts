@@ -1,8 +1,14 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { calculateEmissions, flightDistanceKm, type Mode } from "@/lib/domain/carbon";
 import { haversineKm, round2 } from "@/lib/domain/geo";
 import { nearbySearch, textSearch } from "@/lib/domain/search";
 import golden from "./fixtures/python-golden.json";
+
+// The Python results cover the 20 places it had; the Bengaluru ones came later.
+vi.mock("@/lib/data/places", async (original) => {
+  const actual = await original<typeof import("@/lib/data/places")>();
+  return { ...actual, PLACES: actual.PLACES.slice(0, 20) };
+});
 
 describe("carbon matches the Python service", () => {
   it.each(golden.carbon)("$args", ({ args, result }) => {

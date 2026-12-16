@@ -304,7 +304,7 @@ export default function GroupExpensesPage() {
                   </div>
                   <div>
                     <Label htmlFor="groupName">Group Name</Label>
-                    <Input id="groupName" {...createGroupForm.register("name", { required: true })} placeholder="e.g., Bali Adventure 2024" />
+                    <Input id="groupName" {...createGroupForm.register("name", { required: true })} placeholder="e.g., Coorg Weekend 2027" />
                   </div>
                   <div>
                     <Label htmlFor="totalBudget">Total Group Budget</Label>
