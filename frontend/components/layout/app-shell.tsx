@@ -41,7 +41,7 @@ export function AppShell({ children, showMenu = true, points }: AppShellProps) {
 
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-b from-teal-50 to-teal-100">
-      <Navbar points={points} />
+      <Navbar />
 
       <div className="flex flex-1">
         {/* Desktop sidebar navigation */}

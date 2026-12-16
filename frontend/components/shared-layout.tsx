@@ -66,7 +66,7 @@ export default function SharedLayout({ children, showNavbar = true }: SharedLayo
   
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-400 via-pink-400 to-purple-500">
-      {showNavbar && !isHomePage && <Navbar points={points} />}
+      {showNavbar && !isHomePage && <Navbar />}
       
       <motion.div
         initial={{ opacity: 0 }}

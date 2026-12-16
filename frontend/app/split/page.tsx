@@ -3,7 +3,6 @@
 
 import React, { useState, useEffect, FormEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { v4 as uuidv4 } from 'uuid';
 import { Button } from '@/components/ui/button'; // Assuming you have these
 import { Input } from '@/components/ui/input';     //  and they are styled
 import { Label } from '@/components/ui/label';     //  to look modern.
@@ -119,7 +118,7 @@ export default function DevTrackerPage() {
     e.preventDefault();
     try {
       // Optimistic Update
-      const newGroupId = uuidv4();
+      const newGroupId = crypto.randomUUID();
       const newGroup = {
         id: newGroupId,
         name: groupName,
@@ -184,7 +183,7 @@ export default function DevTrackerPage() {
     if (!currentGroup) return;
 
     try {
-      const newMemberId = uuidv4();
+      const newMemberId = crypto.randomUUID();
       const newMember = {
         id: newMemberId,
         name: memberName,
@@ -228,7 +227,7 @@ export default function DevTrackerPage() {
     const paid_by_user = currentGroup.members.length > 0 ? currentGroup.members[0].id : 'group_funds';
 
     try {
-      const newExpenseId = uuidv4();
+      const newExpenseId = crypto.randomUUID();
       const newExpense = {
         id: newExpenseId,
         amount: parseFloat(expenseAmount),
@@ -276,7 +275,7 @@ export default function DevTrackerPage() {
     const activityParticipants = currentGroup.members.length > 0 ? [currentGroup.members[0].id] : [];
 
     try {
-      const newActivityId = uuidv4();
+      const newActivityId = crypto.randomUUID();
       const newActivity = {
         id: newActivityId,
         name: activityName,
