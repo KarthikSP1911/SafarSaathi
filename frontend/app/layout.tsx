@@ -6,7 +6,7 @@ import "./globals.css"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "GreenTrail - Cultural Travel Platform",
+  title: "SafarSaathi - Cultural Travel Platform",
   description: "Discover and explore cultural heritage sites around the world",
 }
 

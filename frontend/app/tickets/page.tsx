@@ -434,7 +434,7 @@ export default function TicketsPage() {
         <div className="container mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Globe className="h-6 w-6 text-emerald-700" />
-            <span className="font-semibold text-emerald-900">GreenTrail</span>
+            <span className="font-semibold text-emerald-900">SafarSaathi</span>
           </div>
 
           {/* User points/rewards badge */}
@@ -1078,7 +1078,7 @@ export default function TicketsPage() {
                                 </div>
                                 <div className="flex flex-col md:flex-row md:justify-between items-start md:items-center gap-3">
                                   <p className="text-sm">
-                                    QR ticket has been downloaded. Continue your journey with GreenTrail:
+                                    QR ticket has been downloaded. Continue your journey with SafarSaathi:
                                   </p>
                                   <div className="flex space-x-2">
                                     <Link href="/memory">
@@ -1121,9 +1121,9 @@ export default function TicketsPage() {
         <div className="container mx-auto px-4 text-center">
           <div className="flex items-center justify-center mb-4">
             <Globe className="h-5 w-5 text-emerald-700 mr-2" />
-            <span className="text-lg font-semibold text-stone-800">GreenTrail</span>
+            <span className="text-lg font-semibold text-stone-800">SafarSaathi</span>
           </div>
-          <p className="text-stone-600 text-sm">© {new Date().getFullYear()} GreenTrail. All rights reserved.</p>
+          <p className="text-stone-600 text-sm">© {new Date().getFullYear()} SafarSaathi. All rights reserved.</p>
         </div>
       </footer>
     </div>

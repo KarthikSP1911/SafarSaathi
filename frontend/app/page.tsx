@@ -181,7 +181,7 @@ export default function HomePage() {
         <div className="container mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Globe className="h-6 w-6 text-emerald-700" />
-            <span className="font-semibold text-emerald-900">GreenTrail</span>
+            <span className="font-semibold text-emerald-900">SafarSaathi</span>
           </div>
 
           {/* Mobile menu button */}
@@ -595,7 +595,7 @@ export default function HomePage() {
             <div>
               <div className="flex items-center mb-4">
                 <Globe className="h-6 w-6 text-emerald-700 mr-2" />
-                <span className="text-xl font-bold text-stone-800">GreenTrail</span>
+                <span className="text-xl font-bold text-stone-800">SafarSaathi</span>
               </div>
               <p className="text-stone-600 text-sm mb-4">
                 Discover the world with our AI-powered travel companion that makes every journey unforgettable.
@@ -702,7 +702,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-8 pt-8 border-t border-emerald-100 text-center text-stone-600 text-sm">
-            © {new Date().getFullYear()} GreenTrail. All rights reserved.
+            © {new Date().getFullYear()} SafarSaathi. All rights reserved.
           </div>
         </div>
       </footer>

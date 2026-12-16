@@ -163,7 +163,7 @@ export default function ChatbotPage() {
               id: "welcome",
               role: "assistant",
               content:
-                "Welcome to GreenTrail Travel Assistant! I'm here to help you plan your perfect trip. How can I assist you today?",
+                "Welcome to SafarSaathi Travel Assistant! I'm here to help you plan your perfect trip. How can I assist you today?",
             },
             ...prev,
           ],
@@ -248,7 +248,7 @@ export default function ChatbotPage() {
             <div className="flex items-center gap-2">
               <Globe className="h-6 w-6 text-emerald-700" />
               <Link href="/" className="font-semibold text-emerald-900">
-                GreenTrail
+                SafarSaathi
               </Link>
             </div>
 
@@ -355,7 +355,7 @@ export default function ChatbotPage() {
               <CardHeader className="bg-emerald-50 border-b border-emerald-100">
                 <CardTitle className="flex items-center gap-2 text-emerald-800">
                   <Landmark className="h-5 w-5 text-emerald-700" />
-                  GreenTrail Travel Assistant
+                  SafarSaathi Travel Assistant
                 </CardTitle>
               </CardHeader>
 
@@ -798,9 +798,9 @@ export default function ChatbotPage() {
             <div className="flex flex-col md:flex-row justify-between items-center">
               <div className="flex items-center mb-4 md:mb-0">
                 <Globe className="h-5 w-5 text-emerald-700 mr-2" />
-                <span className="text-lg font-semibold text-stone-800">GreenTrail</span>
+                <span className="text-lg font-semibold text-stone-800">SafarSaathi</span>
               </div>
-              <div className="text-stone-600 text-sm">© {new Date().getFullYear()} GreenTrail. All rights reserved.</div>
+              <div className="text-stone-600 text-sm">© {new Date().getFullYear()} SafarSaathi. All rights reserved.</div>
             </div>
           </div>
         </footer>

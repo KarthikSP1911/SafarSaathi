@@ -1,5 +1,5 @@
 /**
- * API Service for GreenTrail Frontend
+ * API Service for SafarSaathi Frontend
  * Handles all backend API communications with optimized search endpoints
  */
 

@@ -1,4 +1,4 @@
-# GreenTrail: Travel Assistant Platform
+# SafarSaathi: Travel Assistant Platform
 
 A travel assistant with destination search and booking, safety reports, carbon footprint tools, group expenses, photo memories, monument recognition, chat and voice.
 

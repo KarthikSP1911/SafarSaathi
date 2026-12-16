@@ -268,7 +268,7 @@ export default function DashboardPage() {
           <div className="flex items-center gap-2">
             <Globe className="h-6 w-6 text-emerald-700" />
             <Link href="/" className="font-semibold text-emerald-900">
-              GreenTrail
+              SafarSaathi
             </Link>
           </div>
 
@@ -706,9 +706,9 @@ export default function DashboardPage() {
           <div className="flex flex-col md:flex-row justify-between items-center">
             <div className="flex items-center mb-4 md:mb-0">
               <Globe className="h-5 w-5 text-emerald-700 mr-2" />
-              <span className="text-lg font-semibold text-stone-800">GreenTrail</span>
+              <span className="text-lg font-semibold text-stone-800">SafarSaathi</span>
             </div>
-            <div className="text-stone-600 text-sm">© {new Date().getFullYear()} GreenTrail. All rights reserved.</div>
+            <div className="text-stone-600 text-sm">© {new Date().getFullYear()} SafarSaathi. All rights reserved.</div>
           </div>
         </div>
       </footer>
